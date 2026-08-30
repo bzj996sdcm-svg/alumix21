@@ -1,7 +1,6 @@
 /**
- * ALUMEX Enterprise Portal & Closing Pipeline Report v3.0 - Logic & Data Engine
- * واجهة شركة ألوميكس المعمارية + منظومة متابعة العمليات والتقفيل
- * (مع دعم القائمة الجانبية Sidebar + ثيم الوضع الفاتح والداكن + منظومة الطباعة الشاملة A4)
+ * ALUMEX Decor Solutions Enterprise Portal v4.0 - Logic & Data Engine
+ * واجهة شركة ألوميكس للحلول الديكورية والمعمارية + منظومة متابعة العمليات والمصنع و CRM السوشيال ميديا
  */
 
 // Pipeline Stages Definition (8 Standard Stages)
@@ -10,10 +9,24 @@ const PIPELINE_STAGES = [
     { id: 2, name: "2. تحديد وتنسيق موعد المعاينة", short: "موعد معاينة", class: "stage-2" },
     { id: 3, name: "3. رفع المقاسات والمقايسة الفنية", short: "مقايسة وتسعير", class: "stage-3" },
     { id: 4, name: "4. اعتماد التعاقد وتأكيد الأوردر", short: "تعاقد وتأكيد", class: "stage-4" },
-    { id: 5, name: "5. جاري التصنيع بالمصنع", short: "تصنيع بالمصنع", class: "stage-5" },
+    { id: 5, name: "5. جاري التصنيع بالمصنع (10 محطات)", short: "تصنيع بالمصنع", class: "stage-5" },
     { id: 6, name: "6. جاهز للشحن والتوريد للموقع", short: "جاهز للتوريد", class: "stage-6" },
     { id: 7, name: "7. جاري التركيب والتشغيل بالموقع", short: "تركيب بالموقع", class: "stage-7" },
     { id: 8, name: "8. تم التسليم والتقفيل النهائي", short: "مغلق ومسلم ✅", class: "stage-8" }
+];
+
+// Factory 10 Detailed Production Stations
+const FACTORY_STATIONS = [
+    { id: 1, name: "التقطيع الآلي للقطاعات (CNC Cutting)", operator: "فني التقطيع (عماد)" },
+    { id: 2, name: "تفريز مزاريب الأمطار ومجاري المياه (Milling)", operator: "فني التفريز (أشرف)" },
+    { id: 3, name: "حديد التسليح المجلفن الداخلي (Steel Core)", operator: "فني التدعيم (رمضان)" },
+    { id: 4, name: "اللحام الحراري 4 رؤوس (Seamless Welding)", operator: "فني اللحام (سعيد)" },
+    { id: 5, name: "تنظيف وتنعيم الزوايا CNC (Corner Cleaning)", operator: "فني CNC (سيد)" },
+    { id: 6, name: "تركيب الكاوتش EPDM والإكسسوارات الأوروبية", operator: "فني الإكسسوار (ممدوح)" },
+    { id: 7, name: "تجميع وعزل الزجاج المزدوج الدبل 24مم (Glazing)", operator: "فني الزجاج (حسين)" },
+    { id: 8, name: "تجميع الشتر ومواتير Somfy واختبار العزم", operator: "فني الشتر (توفيق)" },
+    { id: 9, name: "الفحص الشامل ومراقبة الجودة QC والمطابقة", operator: "م. جودة المصنع" },
+    { id: 10, name: "التغليف بالفقاعات والتكويد بالباركود للشحن", operator: "مسؤول اللوجستيات" }
 ];
 
 // System Users Definition (For Login Gateway)
@@ -28,15 +41,16 @@ const SYSTEM_USERS = [
 // Tab Titles Mapping for Top Header
 const TAB_TITLES = {
     'tab-dashboard': '📊 لوحة التحكم وقمع العمليات',
+    'tab-social-crm': '📱 إدارة عملاء السوشيال ميديا وقسم المبيعات CRM',
     'tab-master-report': '📋 تقرير المتابعة والتقفيل الشامل',
-    'tab-factory-production': '🏭 أوامر تشغيل ومراحل إنتاج المصنع',
+    'tab-factory-production': '🏭 أوامر تشغيل ومراحل إنتاج المصنع (10 محطات CNC)',
     'tab-quotations': '📄 المقايسات الفنية وعروض الأسعار',
     'tab-contract-form': '📝 فورمة إخطار وتسجيل التعاقد',
     'tab-handovers': '📑 محاضر الاستلام والتقفيل والضمان',
     'tab-analytics': '📈 تحليلات الأداء والمدد الزمنية'
 };
 
-// Initial Realistic Mock Data (12 Projects spanning from Lead to Closed)
+// Initial Mock Projects Data
 const DEFAULT_PROJECTS = [
     {
         id: "ALX-101",
@@ -49,6 +63,7 @@ const DEFAULT_PROJECTS = [
         color: "أبيض كلاسيك (White)",
         units: "8 شبابيك + 2 باب بلكونة",
         stage: 8, // Closed & Handover Complete
+        factoryStation: 10,
         isClosed: true,
         contractDate: "2026-08-01",
         deliveryDate: "2026-08-18",
@@ -56,11 +71,11 @@ const DEFAULT_PROJECTS = [
         surveyEng: "م. مصطفى",
         notes: "تم الفحص النهائي وتسليم شهادة الضمان 10 سنوات واعتماد العميل.",
         history: [
-            { stage: 1, date: "2026-07-28", text: "تسجيل العميل من إعلانات فيسبوك", person: "أ. فتحي" },
+            { stage: 1, date: "2026-07-28", text: "استقبال العميل من إعلانات فيسبوك", person: "أ. فتحي" },
             { stage: 2, date: "2026-07-29", text: "تنسيق المعاينة الميدانية", person: "أ. فتحي" },
             { stage: 3, date: "2026-07-31", text: "رفع المقاسات وإرسال المقايسة المعتمدة", person: "م. مصطفى" },
             { stage: 4, date: "2026-08-01", text: "توقيع إخطار التعاقد وتأكيد الأوردر", person: "أ. فتحي" },
-            { stage: 5, date: "2026-08-04", text: "بدء التقطيع واللحام وتجميع الزجاج بالمصنع", person: "مهندس المصنع" },
+            { stage: 5, date: "2026-08-04", text: "بدء خطوط المصنع الآلية وتجميع الزجاج المزدوج", person: "مهندس المصنع" },
             { stage: 6, date: "2026-08-14", text: "انتهاء المصنع والتغليف واجتياز فحص QC", person: "م. الجودة" },
             { stage: 7, date: "2026-08-16", text: "توريد الهياكل وبدء التركيبات وضبط الإكسسوار", person: "م. حسام التركيبات" },
             { stage: 8, date: "2026-08-20", text: "التقفيل النهائي والفحص واعتماد محضر الاستلام والضمان", person: "م. حسام + العميل" }
@@ -76,7 +91,8 @@ const DEFAULT_PROJECTS = [
         product: "شتر حماية (Shutters)",
         color: "بيج كافيه (Beige)",
         units: "5 شتر مواتير Somfy مع ريموت",
-        stage: 8, // Closed
+        stage: 8,
+        factoryStation: 10,
         isClosed: true,
         contractDate: "2026-08-02",
         deliveryDate: "2026-08-19",
@@ -84,7 +100,7 @@ const DEFAULT_PROJECTS = [
         surveyEng: "م. كريم",
         notes: "تم تقفيل الأوردر واختبار المواتير والحساسات بنجاح.",
         history: [
-            { stage: 1, date: "2026-07-29", text: "تسجيل العميل عبر واتساب", person: "أ. حسام" },
+            { stage: 1, date: "2026-07-29", text: "استقبال العميل عبر واتساب بيزنس", person: "أ. حسام" },
             { stage: 3, date: "2026-08-01", text: "معاينة هندسية وإصدار مقايسة الشتر", person: "م. كريم" },
             { stage: 4, date: "2026-08-02", text: "اعتماد التعاقد", person: "أ. حسام" },
             { stage: 7, date: "2026-08-18", text: "تركيب المواتير والشرائح والريموتات", person: "فني الشتر" },
@@ -101,7 +117,8 @@ const DEFAULT_PROJECTS = [
         product: "كومبو (UPVC + شتر)",
         color: "رمادي مودرن (Anthracite)",
         units: "10 شبابيك كومبو قطاع 60 مم",
-        stage: 7, // Site Installation
+        stage: 7,
+        factoryStation: 10,
         isClosed: false,
         contractDate: "2026-08-08",
         deliveryDate: "2026-08-27",
@@ -109,7 +126,7 @@ const DEFAULT_PROJECTS = [
         surveyEng: "م. مصطفى",
         notes: "جاري تثبيت الحلق وتظبيط السيليكون والمقابض بالموقع اليوم.",
         history: [
-            { stage: 1, date: "2026-08-05", text: "تسجيل العميل", person: "أ. وائل" },
+            { stage: 1, date: "2026-08-05", text: "استقبال العميل من إعلانات إنستجرام", person: "أ. وائل" },
             { stage: 4, date: "2026-08-08", text: "اعتماد التعاقد", person: "أ. وائل" },
             { stage: 5, date: "2026-08-11", text: "تصنيع الهياكل وتجميع الزجاج المزدوج", person: "المصنع" },
             { stage: 6, date: "2026-08-22", text: "تجهيز الشحن للموقع", person: "إدارة التوريد" },
@@ -126,7 +143,8 @@ const DEFAULT_PROJECTS = [
         product: "شبابيك وأبواب UPVC",
         color: "خشابي ماهوجني (Wood)",
         units: "7 وحدات سحاب ومفصلي",
-        stage: 6, // Ready for Delivery
+        stage: 6,
+        factoryStation: 9,
         isClosed: false,
         contractDate: "2026-08-12",
         deliveryDate: "2026-08-28",
@@ -134,7 +152,7 @@ const DEFAULT_PROJECTS = [
         surveyEng: "م. كريم",
         notes: "تم الانتهاء من التغليف بالمصنع وجاهز للتوريد بسيارة الشحن غداً.",
         history: [
-            { stage: 1, date: "2026-08-10", text: "تسجيل العميل", person: "أ. مريم" },
+            { stage: 1, date: "2026-08-10", text: "استقبال العميل من رسائل فيسبوك", person: "أ. مريم" },
             { stage: 4, date: "2026-08-12", text: "توقيع العقد", person: "أ. مريم" },
             { stage: 5, date: "2026-08-15", text: "التصنيع وتجميع قطاع الخشابي", person: "المصنع" },
             { stage: 6, date: "2026-08-25", text: "جاهز للشحن والتنسيق مع العميل", person: "مسؤول اللوجستيات" }
@@ -150,15 +168,16 @@ const DEFAULT_PROJECTS = [
         product: "شبابيك وأبواب UPVC",
         color: "أبيض كلاسيك (White)",
         units: "12 شباك عازل للصوت دبل 24مم",
-        stage: 5, // In Production
+        stage: 5,
+        factoryStation: 4, // 4-Head Welding
         isClosed: false,
         contractDate: "2026-08-16",
         deliveryDate: "2026-09-02",
         closedDate: null,
         surveyEng: "م. سامح",
-        notes: "المرحلة الحالية بالمصنع: اللحام وتفريز مزاريب الأمطار.",
+        notes: "المرحلة الحالية بالمصنع: اللحام الحراري 4 رؤوس وتفريز مزاريب الأمطار.",
         history: [
-            { stage: 1, date: "2026-08-13", text: "تسجيل العميل", person: "أ. محمود" },
+            { stage: 1, date: "2026-08-13", text: "استقبال العميل من تيك توك", person: "أ. محمود" },
             { stage: 4, date: "2026-08-16", text: "اعتماد التعاقد", person: "أ. محمود" },
             { stage: 5, date: "2026-08-19", text: "إصدار أمر الشغل وتوزيع المهام على خط الإنتاج", person: "م. الإنتاج" }
         ]
@@ -173,17 +192,18 @@ const DEFAULT_PROJECTS = [
         product: "شيش حصير ألومنيوم / زجاج",
         color: "بيج كافيه (Beige)",
         units: "6 شبابيك شيش حصير إيطالي",
-        stage: 5, // In Production
+        stage: 5,
+        factoryStation: 8, // Shutter Assembly & Motors
         isClosed: false,
         contractDate: "2026-08-18",
         deliveryDate: "2026-09-05",
         closedDate: null,
         surveyEng: "م. كريم",
-        notes: "تم تقطيع الشرائح والعلب وجاري تجميع محاور الحركة.",
+        notes: "تم تقطيع الشرائح والعلب وجاري تجميع محاور الحركة ومواتير Somfy.",
         history: [
-            { stage: 1, date: "2026-08-15", text: "تسجيل العميل", person: "أ. رحمة" },
+            { stage: 1, date: "2026-08-15", text: "استقبال العميل من إعلانات جوجل", person: "أ. رحمة" },
             { stage: 4, date: "2026-08-18", text: "التعاقد", person: "أ. رحمة" },
-            { stage: 5, date: "2026-08-21", text: "بدء خط إنتاج الشيش", person: "المصنع" }
+            { stage: 5, date: "2026-08-21", text: "بدء خط إنتاج الشيش والمواتير", person: "المصنع" }
         ]
     },
     {
@@ -196,7 +216,8 @@ const DEFAULT_PROJECTS = [
         product: "شبابيك وأبواب UPVC",
         color: "أبيض كلاسيك (White)",
         units: "5 شبابيك عازل حراري",
-        stage: 4, // Contract Signed
+        stage: 4,
+        factoryStation: 1,
         isClosed: false,
         contractDate: "2026-08-22",
         deliveryDate: "2026-09-10",
@@ -204,7 +225,7 @@ const DEFAULT_PROJECTS = [
         surveyEng: "م. مصطفى",
         notes: "تم إرسال المقاسات المعتمدة للمصنع وجاري إصدار كارت التشغيل.",
         history: [
-            { stage: 1, date: "2026-08-18", text: "تسجيل العميل", person: "أ. فتحي" },
+            { stage: 1, date: "2026-08-18", text: "استقبال العميل من زيارة المعرض", person: "أ. فتحي" },
             { stage: 3, date: "2026-08-20", text: "رفع المقاسات", person: "م. مصطفى" },
             { stage: 4, date: "2026-08-22", text: "اعتماد التعاقد وتأكيد الأوردر", person: "أ. فتحي" }
         ]
@@ -219,7 +240,8 @@ const DEFAULT_PROJECTS = [
         product: "شتر حماية (Shutters)",
         color: "رمادي مودرن (Anthracite)",
         units: "4 شتر حماية واجهة الفيلا",
-        stage: 3, // Quotation & Survey Done
+        stage: 3,
+        factoryStation: 0,
         isClosed: false,
         contractDate: null,
         deliveryDate: null,
@@ -227,104 +249,96 @@ const DEFAULT_PROJECTS = [
         surveyEng: "م. كريم",
         notes: "تم إرسال المقايسة الفنية وبانتظار تحديد موعد التعاقد.",
         history: [
-            { stage: 1, date: "2026-08-20", text: "تسجيل العميل", person: "أ. حسام" },
+            { stage: 1, date: "2026-08-20", text: "استقبال العميل عبر واتساب", person: "أ. حسام" },
             { stage: 2, date: "2026-08-22", text: "المعاينة الميدانية", person: "م. كريم" },
             { stage: 3, date: "2026-08-24", text: "إصدار عرض السعر والمقايسة الفنية", person: "أ. حسام" }
-        ]
-    },
-    {
-        id: "ALX-109",
-        name: "أ. يوسف القاضي",
-        phone: "01044332211",
-        gov: "القليوبية",
-        location: "العبور، الحي السادس",
-        salesRep: "أ. محمود",
-        product: "شبابيك وأبواب UPVC",
-        color: "خشابي ماهوجني (Wood)",
-        units: "8 وحدات UPVC",
-        stage: 2, // Survey Scheduled
-        isClosed: false,
-        contractDate: null,
-        deliveryDate: null,
-        closedDate: null,
-        surveyEng: "م. سامح",
-        notes: "موعد المعاينة محدد غداً الساعة 2 ظهراً لرفع المقاسات.",
-        history: [
-            { stage: 1, date: "2026-08-23", text: "تسجيل العميل", person: "أ. محمود" },
-            { stage: 2, date: "2026-08-25", text: "تنسيق موعد المعاينة ورفع المقاسات", person: "أ. محمود" }
-        ]
-    },
-    {
-        id: "ALX-110",
-        name: "أ. علاء الدين",
-        phone: "01599887700",
-        gov: "الجيزة",
-        location: "حدائق الأهرام، البوابة الأولى",
-        salesRep: "أ. وائل",
-        product: "كومبو (UPVC + شتر)",
-        color: "أبيض كلاسيك (White)",
-        units: "4 شبابيك كومبو",
-        stage: 1, // New Lead
-        isClosed: false,
-        contractDate: null,
-        deliveryDate: null,
-        closedDate: null,
-        surveyEng: "-",
-        notes: "عميل مهتم بأنظمة العزل الصوتي للشتر، جاري التواصل لتحديد المعاينة.",
-        history: [
-            { stage: 1, date: "2026-08-26", text: "تسجيل العميل عبر الحملة الإعلانية", person: "أ. وائل" }
-        ]
-    },
-    {
-        id: "ALX-111",
-        name: "م. نهى سالم",
-        phone: "01144556677",
-        gov: "القاهرة",
-        location: "المقطم، الهضبة العليا",
-        salesRep: "أ. مريم",
-        product: "شبابيك وأبواب UPVC",
-        color: "أبيض كلاسيك (White)",
-        units: "9 شبابيك وأبواب UPVC",
-        stage: 8, // Closed
-        isClosed: true,
-        contractDate: "2026-07-25",
-        deliveryDate: "2026-08-12",
-        closedDate: "2026-08-15",
-        surveyEng: "م. مصطفى",
-        notes: "تم التقفيل والتسليم واعتماد محضر الفحص وتسليم شهادة الضمان.",
-        history: [
-            { stage: 1, date: "2026-07-20", text: "تسجيل العميل", person: "أ. مريم" },
-            { stage: 4, date: "2026-07-25", text: "التعاقد", person: "أ. مريم" },
-            { stage: 7, date: "2026-08-10", text: "التركيب بالموقع", person: "فريق التركيبات" },
-            { stage: 8, date: "2026-08-15", text: "التقفيل النهائي ومحضر الاستلام", person: "م. مصطفى" }
-        ]
-    },
-    {
-        id: "ALX-112",
-        name: "أ. أشرف قنديل",
-        phone: "01033445566",
-        gov: "القاهرة",
-        location: "مدينتي، B12 فيلا 44",
-        salesRep: "أ. رحمة",
-        product: "شتر حماية (Shutters)",
-        color: "رمادي مودرن (Anthracite)",
-        units: "6 شتر كهرباء مواتير فرنسية",
-        stage: 7, // Site Installation
-        isClosed: false,
-        contractDate: "2026-08-10",
-        deliveryDate: "2026-08-28",
-        closedDate: null,
-        surveyEng: "م. كريم",
-        notes: "جاري تركيب مواتير الشتر وضبط ميزان الحركة بالموقع.",
-        history: [
-            { stage: 1, date: "2026-08-06", text: "تسجيل العميل", person: "أ. رحمة" },
-            { stage: 4, date: "2026-08-10", text: "اعتماد التعاقد", person: "أ. رحمة" },
-            { stage: 7, date: "2026-08-25", text: "بدء التركيبات بالموقع", person: "فريق التركيبات" }
         ]
     }
 ];
 
-// Technical Quotations list
+// Initial Social Media Leads CRM Data
+const DEFAULT_SOCIAL_LEADS = [
+    {
+        id: "LEAD-501",
+        name: "د. سامح عبد الهادي",
+        phone: "01099112233",
+        channel: "Facebook",
+        campaign: "حملة عزل الصوت والتجمع",
+        product: "شبابيك وأبواب UPVC",
+        gov: "القاهرة - التجمع الخامس (الحي الثاني)",
+        date: "2026-08-29",
+        salesRep: "أ. فتحي",
+        status: "QUALIFIED",
+        notes: "مهتم بعزل الصوت لفيلا بالكامل، طلب موعد معاينة يوم الثلاثاء القادم."
+    },
+    {
+        id: "LEAD-502",
+        name: "م. هاني السعيد",
+        phone: "01144223355",
+        channel: "Instagram",
+        campaign: "ريلز شتر الحماية المصفح",
+        product: "شتر حماية (Shutters)",
+        gov: "الجيزة - الشيخ زايد",
+        date: "2026-08-29",
+        salesRep: "أ. حسام",
+        status: "CONTACTED",
+        notes: "يسأل عن أسعار مواتير Somfy مع سمارت هوم، تم إرسال الكتالوج عبر واتساب."
+    },
+    {
+        id: "LEAD-503",
+        name: "أ. نيفين جرجس",
+        phone: "01277889900",
+        channel: "WhatsApp",
+        campaign: "رسائل الصفحة المباشرة",
+        product: "كومبو (UPVC + شتر)",
+        gov: "القاهرة - مصر الجديدة",
+        date: "2026-08-28",
+        salesRep: "أ. وائل",
+        status: "NEW",
+        notes: "أرسلت مقاسات تقريبية لـ 4 شبابيك وتنتظر اتصال مسؤول المبيعات."
+    },
+    {
+        id: "LEAD-504",
+        name: "د. إبراهيم فوزي",
+        phone: "01555667788",
+        channel: "TikTok",
+        campaign: "فيديو اختبار عزل المياه والحرارة",
+        product: "شبابيك وأبواب UPVC",
+        gov: "الإسكندرية - كفر عبده",
+        date: "2026-08-28",
+        salesRep: "أ. محمود",
+        status: "QUALIFIED",
+        notes: "يرغب في قطاع رمادي مودرن عازل للصوت للشقة الساحلية."
+    },
+    {
+        id: "LEAD-505",
+        name: "أ. سارة الجمل",
+        phone: "01033441122",
+        channel: "Google",
+        campaign: "بحث جوجل - مصانع UPVC التجمع",
+        product: "شيش حصير ألومنيوم",
+        gov: "القاهرة - التجمع الأول",
+        date: "2026-08-27",
+        salesRep: "أ. مريم",
+        status: "CONTACTED",
+        notes: "تمت المكالمة الأولى، بانتظار استلام المقاسات الهندسية من مهندس الديكور."
+    },
+    {
+        id: "LEAD-506",
+        name: "أ. عصام النجار",
+        phone: "01188997744",
+        channel: "WalkIn",
+        campaign: "زيارة معرض التجمع الحي الثاني",
+        product: "شبابيك وأبواب UPVC",
+        gov: "القاهرة - الرحاب",
+        date: "2026-08-26",
+        salesRep: "أ. فتحي",
+        status: "CONVERTED",
+        notes: "تم عمل المعاينة والتعاقد رسمياً وتحويله لمشروع في المنظومة (ALX-101)."
+    }
+];
+
+// Quotations list
 let quotationsData = [
     { id: "QUOT-2026-01", name: "د. سحر المصري", phone: "01288776655", location: "الزقازيق، الشرقية", salesRep: "أ. حسام", product: "شتر حماية (Shutters)", units: "4 شتر ألومنيوم مصفح مواتير Somfy", date: "2026-08-24", status: "معتمد وجاهز للتعاقد" },
     { id: "QUOT-2026-02", name: "أ. منى الشريف", phone: "01122334455", location: "المنصورة، الدقهلية", salesRep: "أ. فتحي", product: "شبابيك وأبواب UPVC", units: "5 شبابيك قطاع 60 مم تركي دبل", date: "2026-08-20", status: "تم التعاقد" },
@@ -333,6 +347,7 @@ let quotationsData = [
 
 // Application State
 let projects = [];
+let socialLeads = [];
 let currentUser = null;
 let currentTheme = 'light';
 let charts = {};
@@ -341,6 +356,7 @@ let charts = {};
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     loadProjectsData();
+    loadSocialLeadsData();
     checkAuthSession();
     lucide.createIcons();
 });
@@ -396,6 +412,24 @@ function toggleSidebar() {
     const sidebar = document.getElementById('appSidebar');
     if (sidebar) {
         sidebar.classList.toggle('open');
+    }
+}
+
+// ==========================================
+// TABLE SCROLL NAVIGATION HELPER
+// ==========================================
+function scrollTable(containerId, direction, amount = 320) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    if (direction === 'left') {
+        container.scrollBy({ left: -amount, behavior: 'smooth' });
+    } else if (direction === 'right') {
+        container.scrollBy({ left: amount, behavior: 'smooth' });
+    } else if (direction === 'top') {
+        container.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (direction === 'bottom') {
+        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
     }
 }
 
@@ -498,12 +532,12 @@ function performLogout() {
 // DATA PERSISTENCE
 // ==========================================
 function loadProjectsData() {
-    const saved = localStorage.getItem('alumex_pipeline_projects_v3');
+    const saved = localStorage.getItem('alumex_pipeline_projects_v4');
     if (saved) {
         try {
             projects = JSON.parse(saved);
         } catch (e) {
-            console.error("Error reading saved projects:", e);
+            console.error("Error reading projects:", e);
             projects = [...DEFAULT_PROJECTS];
         }
     } else {
@@ -513,7 +547,26 @@ function loadProjectsData() {
 }
 
 function saveProjectsData() {
-    localStorage.setItem('alumex_pipeline_projects_v3', JSON.stringify(projects));
+    localStorage.setItem('alumex_pipeline_projects_v4', JSON.stringify(projects));
+}
+
+function loadSocialLeadsData() {
+    const saved = localStorage.getItem('alumex_social_leads_v4');
+    if (saved) {
+        try {
+            socialLeads = JSON.parse(saved);
+        } catch (e) {
+            console.error("Error reading leads:", e);
+            socialLeads = [...DEFAULT_SOCIAL_LEADS];
+        }
+    } else {
+        socialLeads = [...DEFAULT_SOCIAL_LEADS];
+        saveSocialLeadsData();
+    }
+}
+
+function saveSocialLeadsData() {
+    localStorage.setItem('alumex_social_leads_v4', JSON.stringify(socialLeads));
 }
 
 // ==========================================
@@ -528,7 +581,7 @@ function switchTab(tabId) {
         pane.classList.toggle('active', pane.id === tabId);
     });
 
-    const title = TAB_TITLES[tabId] || 'منظومة ألوميكس للعمليات';
+    const title = TAB_TITLES[tabId] || 'ألوميكس للحلول الديكورية والمعمارية';
     const headerTitleEl = document.getElementById('headerPageTitle');
     if (headerTitleEl) {
         headerTitleEl.textContent = title;
@@ -539,7 +592,9 @@ function switchTab(tabId) {
         sidebar.classList.remove('open');
     }
 
-    if (tabId === 'tab-master-report') {
+    if (tabId === 'tab-social-crm') {
+        renderSocialLeads();
+    } else if (tabId === 'tab-master-report') {
         renderMasterTable();
     } else if (tabId === 'tab-factory-production') {
         renderFactoryJobCards();
@@ -560,6 +615,7 @@ function switchTab(tabId) {
 
 function renderAllViews() {
     renderDashboardStats();
+    renderSocialLeads();
     renderMasterTable();
     renderFactoryJobCards();
     renderQuotationsTable();
@@ -571,17 +627,21 @@ function renderDashboardStats() {
     const total = projects.length;
     const closed = projects.filter(p => p.stage === 8).length;
     const active = total - closed;
-    const surveyPricing = projects.filter(p => p.stage >= 1 && p.stage <= 3).length;
+    const socialCount = socialLeads.length;
     const factoryActive = projects.filter(p => p.stage === 5 || p.stage === 6).length;
     const installActive = projects.filter(p => p.stage === 7).length;
 
+    // Header badges
     document.getElementById('headerClosedCount').textContent = closed;
     document.getElementById('headerActiveCount').textContent = active;
+    document.getElementById('headerSocialCount').textContent = socialCount;
     document.getElementById('badgeTotalProjects').textContent = total;
+    document.getElementById('badgeSocialLeads').textContent = socialCount;
 
+    // KPIs
     document.getElementById('kpiTotalProjects').textContent = total;
     document.getElementById('kpiTotalProjectsHint').textContent = `${closed} مقفل • ${active} جاري التنفيذ`;
-    document.getElementById('kpiSurveyPricing').textContent = surveyPricing;
+    document.getElementById('kpiSocialLeads').textContent = socialCount;
     document.getElementById('kpiFactoryActive').textContent = factoryActive;
     document.getElementById('kpiInstallActive').textContent = installActive;
     document.getElementById('kpiClosedProjects').textContent = closed;
@@ -589,6 +649,7 @@ function renderDashboardStats() {
     const closingRate = total > 0 ? ((closed / total) * 100).toFixed(1) : 0;
     document.getElementById('kpiClosingRate').textContent = `نسبة الإنجاز والتقفيل: ${closingRate}%`;
 
+    // Pipeline Stages Summary Breakdown
     const breakdownContainer = document.getElementById('pipelineStagesBreakdown');
     breakdownContainer.innerHTML = '';
 
@@ -611,6 +672,7 @@ function renderDashboardStats() {
         breakdownContainer.appendChild(row);
     });
 
+    // Alerts List
     const alertsList = document.getElementById('deliveryAlertsList');
     alertsList.innerHTML = '';
     const inProgressProjects = projects.filter(p => p.stage >= 4 && p.stage <= 7);
@@ -643,8 +705,251 @@ function renderDashboardStats() {
     }
 }
 
+// ==========================================
+// SOCIAL MEDIA LEADS & SALES CRM LOGIC
+// ==========================================
+function renderSocialLeads() {
+    const tbody = document.getElementById('socialLeadsTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    const query = (document.getElementById('leadSearchInput')?.value || '').trim().toLowerCase();
+    const filterChannel = document.getElementById('filterLeadChannel')?.value || 'ALL';
+    const filterStatus = document.getElementById('filterLeadStatus')?.value || 'ALL';
+    const filterRep = document.getElementById('filterLeadRep')?.value || 'ALL';
+
+    const filtered = socialLeads.filter(lead => {
+        if (query) {
+            const match = lead.id.toLowerCase().includes(query) ||
+                          lead.name.toLowerCase().includes(query) ||
+                          lead.phone.includes(query) ||
+                          (lead.campaign && lead.campaign.toLowerCase().includes(query)) ||
+                          (lead.gov && lead.gov.toLowerCase().includes(query));
+            if (!match) return false;
+        }
+
+        if (filterChannel !== 'ALL' && lead.channel !== filterChannel) return false;
+        if (filterStatus !== 'ALL' && lead.status !== filterStatus) return false;
+        if (filterRep !== 'ALL') {
+            if (filterRep === 'UNASSIGNED' && lead.salesRep) return false;
+            if (filterRep !== 'UNASSIGNED' && lead.salesRep !== filterRep) return false;
+        }
+
+        return true;
+    });
+
+    document.getElementById('socialLeadsCountText').textContent = `عرض ${filtered.length} من أصل ${socialLeads.length} عميل سوشيال ميديا`;
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="11" class="text-center p-4 text-muted">
+                    <i data-lucide="search-x" class="inline-block mb-1" style="width:24px;height:24px;"></i>
+                    <div>لا توجد نتائج مطابقة لبحث وفلاتر عملاء السوشيال ميديا.</div>
+                </td>
+            </tr>
+        `;
+        lucide.createIcons();
+        return;
+    }
+
+    filtered.forEach(lead => {
+        let chBadgeClass = 'ch-facebook';
+        let chIcon = 'share-2';
+        let chText = lead.channel;
+
+        if (lead.channel === 'Facebook') { chBadgeClass = 'ch-facebook'; chText = '📘 فيسبوك (Ads)'; }
+        else if (lead.channel === 'Instagram') { chBadgeClass = 'ch-instagram'; chText = '📸 إنستجرام'; }
+        else if (lead.channel === 'WhatsApp') { chBadgeClass = 'ch-whatsapp'; chText = '💬 واتساب'; }
+        else if (lead.channel === 'TikTok') { chBadgeClass = 'ch-tiktok'; chText = '🎵 تيك توك'; }
+        else if (lead.channel === 'Google') { chBadgeClass = 'ch-google'; chText = '🔍 جوجل'; }
+        else if (lead.channel === 'WalkIn') { chBadgeClass = 'ch-walkin'; chText = '🏢 المعرض'; }
+        else if (lead.channel === 'Referral') { chBadgeClass = 'ch-referral'; chText = '🤝 ترشيح'; }
+
+        let stBadgeClass = 'lead-st-new';
+        let stText = 'جديد';
+        if (lead.status === 'NEW') { stBadgeClass = 'lead-st-new'; stText = '⚡ جديد'; }
+        else if (lead.status === 'CONTACTED') { stBadgeClass = 'lead-st-contacted'; stText = '📞 تم الاتصال'; }
+        else if (lead.status === 'QUALIFIED') { stBadgeClass = 'lead-st-qualified'; stText = '🎯 مهتم للمعاينة'; }
+        else if (lead.status === 'CONVERTED') { stBadgeClass = 'lead-st-converted'; stText = '✅ تم التحويل لمشروع'; }
+        else if (lead.status === 'LOST') { stBadgeClass = 'lead-st-lost'; stText = '❌ مستبعد'; }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="sticky-first-col"><strong class="text-gold">${lead.id}</strong></td>
+            <td><div class="font-bold text-navy">${lead.name}</div></td>
+            <td>
+                <a href="tel:${lead.phone}" class="text-blue font-bold">${lead.phone}</a>
+                <a href="https://wa.me/2${lead.phone.replace(/[^0-9]/g, '')}" target="_blank" class="text-xs text-green block font-bold" title="مراسلة واتساب فورية">💬 فتح واتساب</a>
+            </td>
+            <td>
+                <span class="channel-pill ${chBadgeClass}">${chText}</span>
+                <small class="text-muted block text-xs mt-1">${lead.campaign || '-'}</small>
+            </td>
+            <td><span class="badge-neutral font-bold">${lead.product}</span></td>
+            <td><span class="text-xs">${lead.gov || 'القاهرة'}</span></td>
+            <td><span class="text-xs text-muted font-bold">${lead.date}</span></td>
+            <td>
+                <select class="form-control text-xs" style="min-width:130px;" onchange="assignLeadRep('${lead.id}', this.value)">
+                    <option value="أ. فتحي" ${lead.salesRep === 'أ. فتحي' ? 'selected' : ''}>أ. فتحي</option>
+                    <option value="أ. حسام" ${lead.salesRep === 'أ. حسام' ? 'selected' : ''}>أ. حسام</option>
+                    <option value="أ. وائل" ${lead.salesRep === 'أ. وائل' ? 'selected' : ''}>أ. وائل</option>
+                    <option value="أ. محمود" ${lead.salesRep === 'أ. محمود' ? 'selected' : ''}>أ. محمود</option>
+                    <option value="أ. مريم" ${lead.salesRep === 'أ. مريم' ? 'selected' : ''}>أ. مريم</option>
+                    <option value="أ. رحمة" ${lead.salesRep === 'أ. رحمة' ? 'selected' : ''}>أ. رحمة</option>
+                </select>
+            </td>
+            <td>
+                <select class="form-control text-xs ${stBadgeClass}" style="min-width:130px; font-weight:bold;" onchange="updateLeadStatus('${lead.id}', this.value)">
+                    <option value="NEW" ${lead.status === 'NEW' ? 'selected' : ''}>⚡ جديد</option>
+                    <option value="CONTACTED" ${lead.status === 'CONTACTED' ? 'selected' : ''}>📞 تم الاتصال</option>
+                    <option value="QUALIFIED" ${lead.status === 'QUALIFIED' ? 'selected' : ''}>🎯 مهتم للمعاينة</option>
+                    <option value="CONVERTED" ${lead.status === 'CONVERTED' ? 'selected' : ''}>✅ تم التحويل لمشروع</option>
+                    <option value="LOST" ${lead.status === 'LOST' ? 'selected' : ''}>❌ مستبعد</option>
+                </select>
+            </td>
+            <td style="max-width:200px; white-space:normal;" class="text-xs text-muted">${lead.notes || '-'}</td>
+            <td class="no-print">
+                <div class="cell-actions">
+                    ${lead.status !== 'CONVERTED' ? `
+                        <button class="btn-primary btn-sm" title="تحويل العميل فوراً إلى مشروع ومسار المعاينة والمصنع" onclick="convertLeadToProject('${lead.id}')">
+                            <i data-lucide="arrow-left-circle"></i>
+                            <span>تحويل لمشروع 🚀</span>
+                        </button>
+                    ` : `
+                        <span class="badge-neutral text-green font-bold text-xs">تم الترحيل للمشروعات</span>
+                    `}
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    lucide.createIcons();
+}
+
+function applySocialLeadsFilters() {
+    renderSocialLeads();
+}
+
+function resetSocialLeadsFilters() {
+    if (document.getElementById('leadSearchInput')) document.getElementById('leadSearchInput').value = '';
+    if (document.getElementById('filterLeadChannel')) document.getElementById('filterLeadChannel').value = 'ALL';
+    if (document.getElementById('filterLeadStatus')) document.getElementById('filterLeadStatus').value = 'ALL';
+    if (document.getElementById('filterLeadRep')) document.getElementById('filterLeadRep').value = 'ALL';
+    renderSocialLeads();
+}
+
+function openAddSocialLeadModal() {
+    document.getElementById('socLeadName').value = '';
+    document.getElementById('socLeadPhone').value = '';
+    document.getElementById('socLeadChannel').value = 'Facebook';
+    document.getElementById('socLeadCampaign').value = 'حملة عزل الصوت والتجمع';
+    document.getElementById('socLeadProduct').value = 'شبابيك وأبواب UPVC';
+    document.getElementById('socLeadGov').value = 'القاهرة - التجمع الخامس (الحي الثاني)';
+    document.getElementById('socLeadRep').value = 'أ. فتحي';
+    document.getElementById('socLeadStatus').value = 'NEW';
+    document.getElementById('socLeadNotes').value = '';
+
+    document.getElementById('socialLeadModal').classList.add('active');
+    lucide.createIcons();
+}
+
+function closeAddSocialLeadModal() {
+    document.getElementById('socialLeadModal').classList.remove('active');
+}
+
+function handleSaveSocialLead(e) {
+    e.preventDefault();
+    const nextLeadId = `LEAD-${500 + socialLeads.length + 1}`;
+    const newLead = {
+        id: nextLeadId,
+        name: document.getElementById('socLeadName').value.trim(),
+        phone: document.getElementById('socLeadPhone').value.trim(),
+        channel: document.getElementById('socLeadChannel').value,
+        campaign: document.getElementById('socLeadCampaign').value.trim(),
+        product: document.getElementById('socLeadProduct').value,
+        gov: document.getElementById('socLeadGov').value.trim(),
+        date: new Date().toISOString().split('T')[0],
+        salesRep: document.getElementById('socLeadRep').value,
+        status: document.getElementById('socLeadStatus').value,
+        notes: document.getElementById('socLeadNotes').value.trim()
+    };
+
+    socialLeads.unshift(newLead);
+    saveSocialLeadsData();
+    closeAddSocialLeadModal();
+    renderAllViews();
+    alert(`✅ تم بنجاح تسجيل عميل السوشيال ميديا (${newLead.name}) وتعيينه إلى (${newLead.salesRep})!`);
+}
+
+function updateLeadStatus(leadId, newStatus) {
+    const lead = socialLeads.find(l => l.id === leadId);
+    if (lead) {
+        lead.status = newStatus;
+        saveSocialLeadsData();
+        renderSocialLeads();
+    }
+}
+
+function assignLeadRep(leadId, rep) {
+    const lead = socialLeads.find(l => l.id === leadId);
+    if (lead) {
+        lead.salesRep = rep;
+        saveSocialLeadsData();
+        renderSocialLeads();
+    }
+}
+
+// Convert Social Lead directly into a full Project Pipeline Record
+function convertLeadToProject(leadId) {
+    const lead = socialLeads.find(l => l.id === leadId);
+    if (!lead) return;
+
+    const nextProjCode = `ALX-${100 + projects.length + 1}`;
+    const today = new Date().toISOString().split('T')[0];
+
+    const newProject = {
+        id: nextProjCode,
+        name: lead.name,
+        phone: lead.phone,
+        gov: lead.gov || "القاهرة",
+        location: lead.gov || "التجمع الخامس",
+        salesRep: lead.salesRep || "أ. فتحي",
+        product: lead.product || "شبابيك وأبواب UPVC",
+        color: "أبيض كلاسيك (White)",
+        units: "6 شبابيك (قيد المعاينة)",
+        stage: 2, // Survey Scheduled
+        factoryStation: 0,
+        isClosed: false,
+        contractDate: null,
+        deliveryDate: null,
+        closedDate: null,
+        surveyEng: "م. مصطفى",
+        notes: `عميل محول من السوشيال ميديا (${lead.channel} - ${lead.campaign || ''}). ملاحظات: ${lead.notes || ''}`,
+        history: [
+            { stage: 1, date: lead.date, text: `استقبال من ${lead.channel} (${lead.campaign || ''})`, person: lead.salesRep },
+            { stage: 2, date: today, text: "تحويل رسمي من السيلز إلى مسار المعاينة الهندسية", person: lead.salesRep }
+        ]
+    };
+
+    projects.unshift(newProject);
+    lead.status = 'CONVERTED';
+
+    saveProjectsData();
+    saveSocialLeadsData();
+    renderAllViews();
+
+    alert(`🎉 تم بنجاح تحويل العميل (${lead.name}) إلى مشروع نشط برقم (${nextProjCode}) وتم ترحيله لمسار المعاينة والمصنع!`);
+    switchTab('tab-master-report');
+}
+
+// ==========================================
+// MASTER REPORT LOGIC
+// ==========================================
 function renderMasterTable() {
     const tbody = document.getElementById('masterReportTableBody');
+    if (!tbody) return;
     tbody.innerHTML = '';
 
     const query = (document.getElementById('reportSearchInput')?.value || '').trim().toLowerCase();
@@ -703,7 +1008,7 @@ function renderMasterTable() {
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td><strong class="text-blue">${p.id}</strong></td>
+            <td class="sticky-first-col"><strong class="text-blue">${p.id}</strong></td>
             <td>
                 <div class="font-bold text-navy">${p.name}</div>
                 <small class="text-muted">${p.surveyEng !== '-' ? 'معاينة: ' + p.surveyEng : ''}</small>
@@ -776,12 +1081,11 @@ function resetReportFilters() {
     renderMasterTable();
 }
 
-// Print Master Operations Report
 function printMasterReport() {
     window.print();
 }
 
-// Quick One-Click Stage Advance
+// Quick Stage Advance
 function quickAdvanceStage(projectId) {
     const proj = projects.find(p => p.id === projectId);
     if (!proj) return;
@@ -809,7 +1113,6 @@ function quickAdvanceStage(projectId) {
     }
 }
 
-// Stage Advancement Modal
 function openAdvanceStageModal(projectId) {
     const proj = projects.find(p => p.id === projectId);
     if (!proj) return;
@@ -891,7 +1194,6 @@ function handleAdvanceStageSubmit(e) {
     alert(`✅ تم تحديث مرحلة المشروع ${proj.id} بنجاح!`);
 }
 
-// Add & Edit Lead / Project Modal
 function openAddLeadModal() {
     document.getElementById('formLeadId').value = '';
     document.getElementById('modalTitleText').textContent = 'تسجيل عميل / مشروع جديد في المنظومة';
@@ -901,7 +1203,7 @@ function openAddLeadModal() {
     document.getElementById('modalName').value = '';
     document.getElementById('modalPhone').value = '';
     document.getElementById('modalGov').value = 'القاهرة';
-    document.getElementById('modalLocation').value = '';
+    document.getElementById('modalLocation').value = 'التجمع الخامس - القاهرة الجديدة';
     document.getElementById('modalProduct').value = 'شبابيك وأبواب UPVC';
     document.getElementById('modalColor').value = 'أبيض كلاسيك (White)';
     document.getElementById('modalUnits').value = '6 شبابيك';
@@ -993,6 +1295,7 @@ function handleSaveLead(e) {
             color: color,
             units: units,
             stage: stage,
+            factoryStation: 1,
             isClosed: (stage === 8),
             contractDate: (stage >= 4 ? today : null),
             deliveryDate: deliveryDate,
@@ -1012,9 +1315,12 @@ function handleSaveLead(e) {
     alert(`✅ تم حفظ بيانات المشروع ${code} بنجاح!`);
 }
 
-// Render Factory Job Cards Table
+// ==========================================
+// FACTORY MANUFACTURING & JOB CARDS LOGIC
+// ==========================================
 function renderFactoryJobCards() {
     const tbody = document.getElementById('factoryJobCardsTableBody');
+    if (!tbody) return;
     tbody.innerHTML = '';
 
     const factoryProjects = projects.filter(p => p.stage >= 4);
@@ -1025,25 +1331,24 @@ function renderFactoryJobCards() {
     }
 
     factoryProjects.forEach((p, idx) => {
-        let phaseText = "قيد الجدولة والتجهيز";
-        let phaseClass = "badge-neutral";
-
-        if (p.stage === 4) { phaseText = "تم إرسال المقاسات - جاهز لخط التقطيع"; phaseClass = "stage-pill stage-4"; }
-        else if (p.stage === 5) { phaseText = "جاري التقطيع واللحام وتجميع الزجاج"; phaseClass = "stage-pill stage-5"; }
-        else if (p.stage === 6) { phaseText = "تم التصنيع والتغليف - فحص QC معتمد"; phaseClass = "stage-pill stage-6"; }
-        else if (p.stage >= 7) { phaseText = "تم التوريد للموقع بنجاح"; phaseClass = "stage-pill stage-8"; }
+        const stIndex = p.factoryStation || (p.stage === 4 ? 1 : (p.stage === 5 ? 5 : (p.stage === 6 ? 9 : 10)));
+        const stObj = FACTORY_STATIONS[stIndex - 1] || FACTORY_STATIONS[0];
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td><strong class="text-navy">JOB-${100 + idx + 1}</strong></td>
+            <td class="sticky-first-col"><strong class="text-navy">JOB-${100 + idx + 1}</strong></td>
             <td><strong class="text-blue">${p.id}</strong></td>
-            <td><span class="font-bold">${p.name}</span></td>
+            <td><span class="font-bold text-navy">${p.name}</span></td>
             <td>${p.product} - ${p.color}</td>
             <td><strong>${p.units}</strong></td>
             <td>${p.contractDate || '2026-08-15'}</td>
             <td><strong class="text-navy">${p.deliveryDate || '2026-09-01'}</strong></td>
-            <td><span class="${phaseClass}">${phaseText}</span></td>
-            <td>${p.surveyEng || 'م. مصطفى'}</td>
+            <td>
+                <span class="badge-neutral" style="background:#eff6ff; color:#2563eb; font-weight:bold;">
+                    محطة ${stIndex}/10: ${stObj.name}
+                </span>
+            </td>
+            <td>${stObj.operator}</td>
             <td class="no-print">
                 <button class="btn-primary btn-sm" onclick="printFactoryJobCard('${p.id}', 'JOB-${100 + idx + 1}')">
                     <i data-lucide="printer"></i>
@@ -1078,9 +1383,12 @@ function printFactoryJobCard(projectId, jobNo) {
     window.print();
 }
 
-// Render Quotations Table
+// ==========================================
+// QUOTATIONS LOGIC
+// ==========================================
 function renderQuotationsTable() {
     const tbody = document.getElementById('quotationsTableBody');
+    if (!tbody) return;
     tbody.innerHTML = '';
 
     quotationsData.forEach(q => {
@@ -1130,8 +1438,8 @@ function openAddQuotationModal() {
     document.getElementById('quotNoInput').value = nextNo;
     document.getElementById('quotClientName').value = '';
     document.getElementById('quotPhone').value = '';
-    document.getElementById('quotLocation').value = '';
-    document.getElementById('quotUnits').value = '6 شبابيك UPVC قطاع 60 مم';
+    document.getElementById('quotLocation').value = 'التجمع الخامس - القاهرة الجديدة';
+    document.getElementById('quotUnits').value = '6 شبابيك UPVC قطاع 60 مم دبل';
     document.getElementById('quotationModal').classList.add('active');
     lucide.createIcons();
 }
@@ -1160,7 +1468,9 @@ function handleSaveQuotation(e) {
     alert(`✅ تم حفظ المقايسة ${newQuot.id} بنجاح!`);
 }
 
-// Contract Form Tab Logic
+// ==========================================
+// CONTRACT FORM LOGIC
+// ==========================================
 function populateContractSelector() {
     const select = document.getElementById('formClientSelect');
     if (!select) return;
@@ -1193,7 +1503,7 @@ function loadProjectIntoContractForm(projectId) {
     document.getElementById('docInputUnitsCount').value = p.units;
     document.getElementById('docInputPromisedDate').value = p.deliveryDate || '';
     document.getElementById('docInputSurveyEng').value = p.surveyEng || 'م. مصطفى';
-    document.getElementById('docInputSource').value = 'إعلانات السوشيال ميديا';
+    document.getElementById('docInputSource').value = 'منصات السوشيال ميديا (ألوميكس)';
     document.getElementById('docInputNotes').value = p.notes || '';
 }
 
@@ -1222,7 +1532,9 @@ function saveContractForm() {
     }
 }
 
-// Handover & Warranty Signoff Sheet Logic
+// ==========================================
+// HANDOVER & WARRANTY LOGIC
+// ==========================================
 function populateHandoverSelector() {
     const select = document.getElementById('handoverProjectSelector');
     if (!select) return;
@@ -1301,11 +1613,13 @@ function exportMasterReportToExcel() {
     const maxProps = Object.keys(exportData[0] || {});
     worksheet['!cols'] = maxProps.map(() => ({ wch: 22 }));
 
-    const filename = `ALUMEX_Operations_Closing_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
+    const filename = `ALUMEX_Decor_Solutions_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
     XLSX.writeFile(workbook, filename);
 }
 
-// Render Operations & BI Analytics Charts (Chart.js)
+// ==========================================
+// OPERATIONS ANALYTICS (CHART.JS)
+// ==========================================
 function renderAnalyticsCharts() {
     Object.keys(charts).forEach(key => {
         if (charts[key]) charts[key].destroy();
