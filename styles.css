@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ALUMEX Decor Solutions Enterprise Portal v4.0 - Design System
-   واجهة شركة ألوميكس للحلول الديكورية والمعمارية + منظومة متابعة العمليات والمصنع والـ CRM
+   ALUMEX Global Enterprise Edition v5.0 - World-Class Architecture
+   منصة ألوميكس للحلول الديكورية والمعمارية - معايير عالمية متعددة اللغات والعملات
    ========================================================================== */
 
 /* ==========================================
@@ -153,13 +153,22 @@ html {
 
 body {
     font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    direction: rtl;
-    text-align: right;
     background-color: var(--bg-body);
     color: var(--text-main);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[dir="rtl"] body {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="ltr"] body {
+    direction: ltr;
+    text-align: left;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Utility Helpers */
@@ -183,6 +192,7 @@ body {
 .mb-6 { margin-bottom: 1.5rem; }
 .mt-1 { margin-top: 0.25rem; }
 .mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
 .mt-4 { margin-top: 1rem; }
 .p-2 { padding: 0.5rem; }
 .p-3 { padding: 0.75rem; }
@@ -250,6 +260,30 @@ body {
     object-fit: contain;
 }
 
+/* Global Language & Currency Selectors */
+.lang-toggle-btn, .currency-select-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.lang-toggle-btn:hover, .currency-select-btn:hover {
+    border-color: var(--brand-blue);
+    background-color: var(--brand-blue-light);
+    color: var(--brand-blue);
+}
+
 /* Theme Toggle Button */
 .theme-toggle-btn {
     display: inline-flex;
@@ -281,7 +315,7 @@ body {
 }
 
 /* Buttons */
-.btn-primary, .btn-secondary, .btn-outline, .btn-success, .btn-text, .btn-hero-primary, .btn-hero-secondary {
+.btn-primary, .btn-secondary, .btn-outline, .btn-success, .btn-text, .btn-hero-primary, .btn-hero-secondary, .btn-whatsapp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -326,6 +360,26 @@ body {
 
 .btn-outline:hover {
     background-color: var(--bg-card-subtle);
+}
+
+.btn-success {
+    background-color: var(--emerald);
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    background-color: var(--emerald-hover);
+}
+
+.btn-whatsapp {
+    background-color: #25d366;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
 }
 
 .btn-hero-primary {
@@ -397,10 +451,17 @@ body {
     height: 100vh;
     overflow-y: auto;
     z-index: 100;
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease;
     flex-shrink: 0;
+}
+
+[dir="rtl"] .app-sidebar {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[dir="ltr"] .app-sidebar {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-brand {
@@ -496,11 +557,11 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.65rem 0.75rem;
+    padding: 0.6rem 0.75rem;
     border-radius: var(--radius-md);
     color: #cbd5e1;
     text-decoration: none;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.18s ease;
@@ -641,7 +702,7 @@ body {
 }
 
 .header-current-title {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 800;
     color: var(--text-main);
     margin: 0;
@@ -650,7 +711,7 @@ body {
 .header-actions-group {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.55rem;
 }
 
 .system-badge {
@@ -685,6 +746,260 @@ body {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   INTERACTIVE 3D PRODUCT VISUALIZER & CONFIGURATOR
+   ========================================================================== */
+.visualizer-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 1.5rem;
+}
+
+.visualizer-display-stage {
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 1.5rem;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.window-simulator-frame {
+    width: 320px;
+    height: 360px;
+    border: 18px solid #ffffff;
+    border-radius: 12px;
+    background-color: rgba(56, 189, 248, 0.15);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.2);
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+/* Shutter housing box at top */
+.shutter-top-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    border-bottom: 2px solid #0f172a;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #38bdf8;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Motorized shutter slats curtain */
+.shutter-curtain-slats {
+    position: absolute;
+    top: 44px;
+    left: 0;
+    right: 0;
+    height: 0%;
+    background: repeating-linear-gradient(180deg, #475569, #475569 12px, #334155 12px, #334155 14px);
+    z-index: 8;
+    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.shutter-curtain-slats.closed {
+    height: calc(100% - 44px);
+}
+
+.window-glass-sash {
+    flex: 1;
+    height: 100%;
+    border: 8px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(56, 189, 248, 0.08) 100%);
+    backdrop-filter: blur(2px);
+    position: relative;
+    transition: transform 0.4s ease;
+}
+
+.window-glass-sash.open-slide {
+    transform: translateX(65%);
+}
+
+.window-handle-knob {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    width: 8px;
+    height: 28px;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.visualizer-palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+}
+
+.palette-swatch-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card-subtle);
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.palette-swatch-btn:hover {
+    border-color: var(--brand-blue-border);
+}
+
+.palette-swatch-btn.active {
+    border-color: var(--brand-blue);
+    background-color: var(--brand-blue-light);
+    color: var(--brand-blue);
+}
+
+.swatch-color-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ISO & DIN INTERNATIONAL STANDARDS MATRIX & AUDIT TRAIL
+   ========================================================================== */
+.iso-standards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.iso-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease;
+}
+
+.iso-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.iso-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background-color: var(--brand-blue-light);
+    color: var(--brand-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.iso-card h4 {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.2rem;
+}
+
+.iso-card p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Live Security Audit Trail Stream */
+.audit-feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.audit-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    transition: background-color 0.15s ease;
+}
+
+.audit-item:hover {
+    background-color: var(--bg-card-subtle);
+}
+
+.audit-user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-card-subtle);
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 0.75rem;
+}
+
+/* Digital Dynamic QR Code Stamp on Paper */
+.digital-qr-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+.digital-qr-svg {
+    width: 72px;
+    height: 72px;
+}
+
+.digital-qr-label {
+    font-size: 0.65rem;
+    color: #475569;
+    font-weight: 700;
+    margin-top: 0.25rem;
 }
 
 /* ==========================================================================
@@ -761,12 +1076,20 @@ body {
 }
 
 /* Sticky first column */
-.sticky-first-col {
+[dir="rtl"] .sticky-first-col {
     position: sticky;
     right: 0;
     background-color: var(--bg-card) !important;
     z-index: 5;
     box-shadow: -3px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+[dir="ltr"] .sticky-first-col {
+    position: sticky;
+    left: 0;
+    background-color: var(--bg-card) !important;
+    z-index: 5;
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.05);
 }
 
 th.sticky-first-col {
@@ -775,8 +1098,220 @@ th.sticky-first-col {
 }
 
 /* ==========================================================================
-   KPI CARDS & PANELS
+   SMART SETTINGS & SYSTEM CONFIGURATION PANELS
    ========================================================================== */
+.settings-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .settings-layout {
+        grid-template-columns: 240px 1fr;
+    }
+}
+
+.settings-nav-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: fit-content;
+}
+
+.settings-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-md);
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+[dir="rtl"] .settings-nav-btn { text-align: right; }
+[dir="ltr"] .settings-nav-btn { text-align: left; }
+
+.settings-nav-btn i {
+    width: 17px;
+    height: 17px;
+    color: var(--text-muted);
+}
+
+.settings-nav-btn:hover {
+    background-color: var(--bg-card-subtle);
+    color: var(--brand-blue);
+}
+
+.settings-nav-btn.active {
+    background-color: var(--brand-blue-light);
+    color: var(--brand-blue);
+    border: 1px solid var(--brand-blue-border);
+}
+
+.settings-nav-btn.active i {
+    color: var(--brand-blue);
+}
+
+.settings-pane {
+    display: none;
+}
+
+.settings-pane.active {
+    display: block;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.settings-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.25rem;
+}
+
+.settings-card-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.settings-card-header h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0;
+}
+
+/* ==========================================
+   SMART PRICING CALCULATOR STYLES
+   ========================================== */
+.calc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .calc-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+    }
+}
+
+.calc-box {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.calc-summary-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    border-radius: var(--radius-xl);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.calc-price-big {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #38bdf8;
+    margin: 0.5rem 0;
+}
+
+.calc-breakdown-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 1.25rem 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calc-breakdown-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+.calc-breakdown-list li strong {
+    color: #ffffff;
+}
+
+/* ==========================================
+   WHATSAPP QUICK TEMPLATES MODAL
+   ========================================== */
+.whatsapp-tpl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 1rem 0;
+}
+
+.whatsapp-tpl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+[dir="rtl"] .whatsapp-tpl-btn { text-align: right; }
+[dir="ltr"] .whatsapp-tpl-btn { text-align: left; }
+
+.whatsapp-tpl-btn:hover {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.whatsapp-preview-box {
+    background-color: #e5ddd5;
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-top: 1rem;
+    color: #111b21;
+    font-size: 0.88rem;
+    position: relative;
+    border: 1px solid #d1d7db;
+}
+
+.whatsapp-chat-bubble {
+    background-color: #ffffff;
+    border-radius: 8px 0px 8px 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    white-space: pre-line;
+    line-height: 1.6;
+}
+
+/* KPI CARDS & PANELS */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -938,7 +1473,7 @@ th.sticky-first-col {
     align-items: center;
 }
 
-.input-icon-wrap i {
+[dir="rtl"] .input-icon-wrap i {
     position: absolute;
     right: 0.75rem;
     color: var(--text-light);
@@ -947,7 +1482,16 @@ th.sticky-first-col {
     pointer-events: none;
 }
 
-.input-icon-wrap input {
+[dir="ltr"] .input-icon-wrap i {
+    position: absolute;
+    left: 0.75rem;
+    color: var(--text-light);
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+[dir="rtl"] .input-icon-wrap input {
     width: 100%;
     padding: 0.45rem 2.2rem 0.45rem 0.75rem;
     font-family: inherit;
@@ -960,9 +1504,17 @@ th.sticky-first-col {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.input-icon-wrap input:focus {
-    border-color: var(--brand-blue);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+[dir="ltr"] .input-icon-wrap input {
+    width: 100%;
+    padding: 0.45rem 0.75rem 0.45rem 2.2rem;
+    font-family: inherit;
+    font-size: 0.84rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    outline: none;
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-control {
@@ -1103,9 +1655,11 @@ th.sticky-first-col {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.82rem;
-    text-align: right;
     white-space: nowrap;
 }
+
+[dir="rtl"] .data-table { text-align: right; }
+[dir="ltr"] .data-table { text-align: left; }
 
 .data-table th {
     background-color: var(--bg-table-header);
@@ -1155,6 +1709,16 @@ th.sticky-first-col {
     background-color: var(--emerald-light);
     color: var(--emerald);
     border-color: var(--emerald-border);
+}
+
+.btn-icon-whatsapp {
+    color: #059669;
+}
+
+.btn-icon-whatsapp:hover {
+    background-color: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
 }
 
 /* Dash Split */
@@ -1410,14 +1974,33 @@ th.sticky-first-col {
     gap: 0.85rem;
 }
 
+[dir="ltr"] .stage-history-timeline {
+    border-right: none;
+    border-left: 2px solid var(--border-color);
+    padding-right: 0;
+    padding-left: 1.25rem;
+}
+
 .timeline-event {
     position: relative;
 }
 
-.timeline-event::before {
+[dir="rtl"] .timeline-event::before {
     content: '';
     position: absolute;
     right: -1.6rem;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--brand-blue);
+    border: 2px solid var(--bg-card);
+}
+
+[dir="ltr"] .timeline-event::before {
+    content: '';
+    position: absolute;
+    left: -1.6rem;
     top: 4px;
     width: 10px;
     height: 10px;
@@ -1751,6 +2334,11 @@ th.sticky-first-col {
     justify-content: center;
 }
 
+[dir="ltr"] .step-num-badge {
+    left: auto;
+    right: 1rem;
+}
+
 .workflow-step-card h4 {
     font-size: 1rem;
     font-weight: 800;
@@ -1924,6 +2512,11 @@ th.sticky-first-col {
     transition: background 0.2s ease;
 }
 
+[dir="ltr"] .login-close-btn {
+    left: auto;
+    right: 1rem;
+}
+
 .login-close-btn:hover {
     background: rgba(255, 255, 255, 0.25);
 }
@@ -1942,6 +2535,11 @@ th.sticky-first-col {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+[dir="ltr"] .btn-toggle-pw {
+    left: auto;
+    right: 0.75rem;
 }
 
 .login-error-alert {
@@ -2014,13 +2612,13 @@ th.sticky-first-col {
     gap: 1rem;
 }
 
-.doc-header-center {
-    text-align: center;
-}
-
 .doc-header-left {
     text-align: left;
     font-size: 0.8rem;
+}
+
+[dir="ltr"] .doc-header-left {
+    text-align: right;
 }
 
 .doc-company-title-main {
@@ -2094,8 +2692,10 @@ th.sticky-first-col {
 .inspection-table th, .inspection-table td {
     border: 1px solid #64748b;
     padding: 0.5rem 0.75rem;
-    text-align: right;
 }
+
+[dir="rtl"] .inspection-table th, [dir="rtl"] .inspection-table td { text-align: right; }
+[dir="ltr"] .inspection-table th, [dir="ltr"] .inspection-table td { text-align: left; }
 
 .inspection-table th {
     background-color: #f1f5f9;
@@ -2187,6 +2787,8 @@ th.sticky-first-col {
     .filters-card,
     .panel-header,
     .theme-toggle-btn,
+    .lang-toggle-btn,
+    .currency-select-btn,
     .btn-primary,
     .btn-secondary,
     .btn-outline,
@@ -2265,7 +2867,7 @@ th.sticky-first-col {
    RESPONSIVE MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1024px) {
-    .app-sidebar {
+    [dir="rtl"] .app-sidebar {
         position: fixed;
         right: -320px;
         top: 0;
@@ -2273,8 +2875,20 @@ th.sticky-first-col {
         z-index: 500;
     }
 
-    .app-sidebar.open {
+    [dir="rtl"] .app-sidebar.open {
         transform: translateX(-320px);
+    }
+
+    [dir="ltr"] .app-sidebar {
+        position: fixed;
+        left: -320px;
+        top: 0;
+        bottom: 0;
+        z-index: 500;
+    }
+
+    [dir="ltr"] .app-sidebar.open {
+        transform: translateX(320px);
     }
 
     .mobile-menu-toggle {

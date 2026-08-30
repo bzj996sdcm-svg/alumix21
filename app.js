@@ -1,22 +1,114 @@
 /**
- * ALUMEX Decor Solutions Enterprise Portal v4.0 - Logic & Data Engine
- * واجهة شركة ألوميكس للحلول الديكورية والمعمارية + منظومة متابعة العمليات والمصنع و CRM السوشيال ميديا
+ * ALUMEX Global Enterprise Edition v5.0 - Core Engine
+ * واجهة شركة ألوميكس للحلول الديكورية والمعمارية - معايير عالمية متعددة اللغات والعملات والـ QR
  */
 
 // Pipeline Stages Definition (8 Standard Stages)
 const PIPELINE_STAGES = [
-    { id: 1, name: "1. تسجيل العميل والتواصل الأولي", short: "تسجيل عميل", class: "stage-1" },
-    { id: 2, name: "2. تحديد وتنسيق موعد المعاينة", short: "موعد معاينة", class: "stage-2" },
-    { id: 3, name: "3. رفع المقاسات والمقايسة الفنية", short: "مقايسة وتسعير", class: "stage-3" },
-    { id: 4, name: "4. اعتماد التعاقد وتأكيد الأوردر", short: "تعاقد وتأكيد", class: "stage-4" },
-    { id: 5, name: "5. جاري التصنيع بالمصنع (10 محطات)", short: "تصنيع بالمصنع", class: "stage-5" },
-    { id: 6, name: "6. جاهز للشحن والتوريد للموقع", short: "جاهز للتوريد", class: "stage-6" },
-    { id: 7, name: "7. جاري التركيب والتشغيل بالموقع", short: "تركيب بالموقع", class: "stage-7" },
-    { id: 8, name: "8. تم التسليم والتقفيل النهائي", short: "مغلق ومسلم ✅", class: "stage-8" }
+    { id: 1, name: "1. تسجيل العميل والتواصل الأولي", nameEn: "1. Client Intake & Initial Contact", short: "تسجيل عميل", shortEn: "Intake", class: "stage-1" },
+    { id: 2, name: "2. تحديد وتنسيق موعد المعاينة", nameEn: "2. Site Survey Scheduling", short: "موعد معاينة", shortEn: "Survey", class: "stage-2" },
+    { id: 3, name: "3. رفع المقاسات والمقايسة الفنية", nameEn: "3. Technical Dimensioning & Quotation", short: "مقايسة وتسعير", shortEn: "Quotation", class: "stage-3" },
+    { id: 4, name: "4. اعتماد التعاقد وتأكيد الأوردر", nameEn: "4. Contract Signoff & Order Confirmation", short: "تعاقد وتأكيد", shortEn: "Contract", class: "stage-4" },
+    { id: 5, name: "5. جاري التصنيع بالمصنع (10 محطات)", nameEn: "5. Factory CNC Production (10 Stations)", short: "تصنيع بالمصنع", shortEn: "Factory CNC", class: "stage-5" },
+    { id: 6, name: "6. جاهز للشحن والتوريد للموقع", nameEn: "6. QC Inspection & Ready for Delivery", short: "جاهز للتوريد", shortEn: "Delivery", class: "stage-6" },
+    { id: 7, name: "7. جاري التركيب والتشغيل بالموقع", nameEn: "7. Site Installation & Somfy Commissioning", short: "تركيب بالموقع", shortEn: "Installation", class: "stage-7" },
+    { id: 8, name: "8. تم التسليم والتقفيل النهائي", nameEn: "8. Final Handover & 10-Yr Warranty Signoff", short: "مغلق ومسلم ✅", shortEn: "Closed ✅", class: "stage-8" }
 ];
 
-// Factory 10 Detailed Production Stations
-const FACTORY_STATIONS = [
+// Currencies & Exchange Rates (base: EGP)
+const CURRENCIES = {
+    EGP: { symbol: "ج.م", symbolEn: "EGP", rate: 1.0, flag: "🇪🇬" },
+    USD: { symbol: "$", symbolEn: "USD", rate: 0.0205, flag: "🇺🇸" },
+    SAR: { symbol: "ر.س", symbolEn: "SAR", rate: 0.0768, flag: "🇸🇦" },
+    AED: { symbol: "د.إ", symbolEn: "AED", rate: 0.0753, flag: "🇦🇪" },
+    EUR: { symbol: "€", symbolEn: "EUR", rate: 0.0189, flag: "🇪🇺" }
+};
+
+// Multi-Language Dictionary (i18n)
+const I18N = {
+    ar: {
+        brandTitle: "ألوميكس للحلول الديكورية والمعمارية",
+        brandSubtitle: "ALUMEX Decor Solutions • التميز الهندسي المعاصر",
+        navHome: "الرئيسية",
+        navProducts: "أنظمتنا ومنتجاتنا",
+        navWorkflow: "مسار الجودة والتقفيل",
+        navWarranty: "شهادة الضمان",
+        navContact: "المقر وساعات العمل",
+        btnLoginPortal: "🔐 تسجيل الدخول للمنظومة",
+        btnEnterSystem: "دخول منظومة متابعة العمليات والمصنع (بوابة الفريق)",
+        btnExploreProducts: "استعراض أنظمتنا ومنتجاتنا",
+        tabDashboard: "لوحة التحكم وقمع العمليات",
+        tabSocialCRM: "السوشيال ميديا والسيلز CRM",
+        tabMasterReport: "تقرير المتابعة والتقفيل",
+        tabFactory: "أوامر تشغيل المصنع (10 محطات)",
+        tabVisualizer: "محاكي الأنظمة والتشطيبات 🏗️",
+        tabCalculator: "حاسبة المقايسات الفورية ⚡",
+        tabQuotations: "المقايسات وعروض الأسعار",
+        tabContracts: "فورمة إخطار التعاقد",
+        tabHandovers: "محاضر الاستلام والضمان",
+        tabIsoAudit: "معايير الجودة والتدقيق الأمني 🛡️",
+        tabAnalytics: "تحليلات الأداء والمدد",
+        tabSettings: "إعدادات المنظومة ⚙️",
+        badgeClosed: "مقفلة: ",
+        badgeActive: "جارية: ",
+        btnLogout: "تسجيل الخروج"
+    },
+    en: {
+        brandTitle: "ALUMEX Decor Solutions Enterprise",
+        brandSubtitle: "Contemporary Architectural Systems & UPVC Engineering",
+        navHome: "Home",
+        navProducts: "Our Systems & Products",
+        navWorkflow: "Quality & Handover Workflow",
+        navWarranty: "Warranty Signoff",
+        navContact: "Headquarters & Hours",
+        btnLoginPortal: "🔐 Employee Login Portal",
+        btnEnterSystem: "Enter Factory & Operations Management Portal",
+        btnExploreProducts: "Explore Architectural Systems",
+        tabDashboard: "Operations Dashboard & Funnel",
+        tabSocialCRM: "Social Leads & Sales CRM",
+        tabMasterReport: "Master Pipeline & Closing Report",
+        tabFactory: "Factory CNC Production (10 Stations)",
+        tabVisualizer: "Interactive 3D Configurator 🏗️",
+        tabCalculator: "Instant Cost Estimator ⚡",
+        tabQuotations: "Technical Quotations & Proposals",
+        tabContracts: "Contract Registration Form",
+        tabHandovers: "Handover & 10-Yr Warranty Signoffs",
+        tabIsoAudit: "ISO Quality Matrix & Audit Log 🛡️",
+        tabAnalytics: "BI Performance & Cycle Time",
+        tabSettings: "System Enterprise Settings ⚙️",
+        badgeClosed: "Closed: ",
+        badgeActive: "Active: ",
+        btnLogout: "Sign Out"
+    }
+};
+
+// Default Company Settings
+const DEFAULT_COMPANY_SETTINGS = {
+    name: "شركة ألوميكس للحلول الديكورية والمعمارية",
+    nameEn: "ALUMEX Decor Solutions Enterprise",
+    address: "التجمع الخامس - القاهرة الجديدة - الحي الثاني (بجوار شركة الكهرباء)",
+    addressEn: "2nd District, 5th Settlement, New Cairo (Next to Electricity Co.)",
+    phone: "01012345678",
+    whatsapp: "01012345678",
+    email: "info@alumex-eg.com",
+    hours: "السبت إلى الخميس: من 10:00 صباحاً إلى 6:00 مساءً",
+    hoursEn: "Saturday to Thursday: 10:00 AM - 6:00 PM",
+    upvcWarranty: "10 سنوات كاملة (10-Year Full Warranty)",
+    motorWarranty: "5 سنوات كاملة (5-Year Somfy Warranty)"
+};
+
+// Default Sales Team Members
+const DEFAULT_SALES_TEAM = [
+    { id: "REP-01", name: "أ. فتحي", phone: "01012345671", role: "مسؤول مبيعات أول (UPVC والتجمع)", active: true },
+    { id: "REP-02", name: "أ. حسام", phone: "01012345672", role: "مبيعات شتر الحماية ومواتير Somfy", active: true },
+    { id: "REP-03", name: "أ. وائل", phone: "01012345673", role: "مبيعات الأنظمة الكومبو المدمجة", active: true },
+    { id: "REP-04", name: "أ. محمود", phone: "01012345674", role: "مبيعات الإسكندرية والمحافظات", active: true },
+    { id: "REP-05", name: "أ. مريم", phone: "01012345675", role: "مبيعات القطاعات الألمانية والتركية", active: true },
+    { id: "REP-06", name: "أ. رحمة", phone: "01012345676", role: "استقبال العملاء والسوشيال ميديا", active: true }
+];
+
+// Default 10 Production Stations
+const DEFAULT_FACTORY_STATIONS = [
     { id: 1, name: "التقطيع الآلي للقطاعات (CNC Cutting)", operator: "فني التقطيع (عماد)" },
     { id: 2, name: "تفريز مزاريب الأمطار ومجاري المياه (Milling)", operator: "فني التفريز (أشرف)" },
     { id: 3, name: "حديد التسليح المجلفن الداخلي (Steel Core)", operator: "فني التدعيم (رمضان)" },
@@ -29,7 +121,16 @@ const FACTORY_STATIONS = [
     { id: 10, name: "التغليف بالفقاعات والتكويد بالباركود للشحن", operator: "مسؤول اللوجستيات" }
 ];
 
-// System Users Definition (For Login Gateway)
+// Initial Audit Trail Stream
+const DEFAULT_AUDIT_LOGS = [
+    { id: "AUD-1001", time: "2026-08-30 10:45", user: "أ. فتحي", action: "ترقية مرحلة", detail: "تمت ترقية المشروع ALX-101 إلى مرحلة التقفيل النهائي واعتماد الضمان 10 سنوات", type: "success" },
+    { id: "AUD-1002", time: "2026-08-30 10:30", user: "م. الإنتاج", action: "أمر تشغيل", detail: "بدء التقطيع الآلي واللحام 4 رؤوس لأمر الشغل JOB-105 في مصنع UPVC", type: "info" },
+    { id: "AUD-1003", time: "2026-08-30 10:15", user: "أ. أمنية", action: "إخطار تعاقد", detail: "تسجيل وتأكيد إخطار التعاقد للمشروع ALX-104 مع جدول التوريد للموقع", type: "primary" },
+    { id: "AUD-1004", time: "2026-08-30 09:50", user: "أ. رحمة", action: "عميل سوشيال", detail: "استقبال عميل جديد LEAD-501 من حملة إعلانات فيسبوك (عزل الصوت)", type: "warning" },
+    { id: "AUD-1005", time: "2026-08-30 09:00", user: "مدير النظام", action: "تسجيل دخول", detail: "تسجيل دخول آمن لبوابة ألوميكس العالمية Enterprise Portal", type: "neutral" }
+];
+
+// System Users
 const SYSTEM_USERS = [
     { username: "admin", password: "123", name: "مدير النظام العام", role: "مدير عام (Admin)" },
     { username: "omnia", password: "123", name: "أ. أمنية", role: "إدارة التعاقدات والتشغيل" },
@@ -37,18 +138,6 @@ const SYSTEM_USERS = [
     { username: "factory", password: "123", name: "م. إنتاج المصنع", role: "إدارة مصنع UPVC والشتر" },
     { username: "engineer", password: "123", name: "م. حسام التركيبات", role: "مهندس الموقع والجودة QC" }
 ];
-
-// Tab Titles Mapping for Top Header
-const TAB_TITLES = {
-    'tab-dashboard': '📊 لوحة التحكم وقمع العمليات',
-    'tab-social-crm': '📱 إدارة عملاء السوشيال ميديا وقسم المبيعات CRM',
-    'tab-master-report': '📋 تقرير المتابعة والتقفيل الشامل',
-    'tab-factory-production': '🏭 أوامر تشغيل ومراحل إنتاج المصنع (10 محطات CNC)',
-    'tab-quotations': '📄 المقايسات الفنية وعروض الأسعار',
-    'tab-contract-form': '📝 فورمة إخطار وتسجيل التعاقد',
-    'tab-handovers': '📑 محاضر الاستلام والتقفيل والضمان',
-    'tab-analytics': '📈 تحليلات الأداء والمدد الزمنية'
-};
 
 // Initial Mock Projects Data
 const DEFAULT_PROJECTS = [
@@ -62,7 +151,7 @@ const DEFAULT_PROJECTS = [
         product: "شبابيك وأبواب UPVC",
         color: "أبيض كلاسيك (White)",
         units: "8 شبابيك + 2 باب بلكونة",
-        stage: 8, // Closed & Handover Complete
+        stage: 8,
         factoryStation: 10,
         isClosed: true,
         contractDate: "2026-08-01",
@@ -72,12 +161,7 @@ const DEFAULT_PROJECTS = [
         notes: "تم الفحص النهائي وتسليم شهادة الضمان 10 سنوات واعتماد العميل.",
         history: [
             { stage: 1, date: "2026-07-28", text: "استقبال العميل من إعلانات فيسبوك", person: "أ. فتحي" },
-            { stage: 2, date: "2026-07-29", text: "تنسيق المعاينة الميدانية", person: "أ. فتحي" },
-            { stage: 3, date: "2026-07-31", text: "رفع المقاسات وإرسال المقايسة المعتمدة", person: "م. مصطفى" },
             { stage: 4, date: "2026-08-01", text: "توقيع إخطار التعاقد وتأكيد الأوردر", person: "أ. فتحي" },
-            { stage: 5, date: "2026-08-04", text: "بدء خطوط المصنع الآلية وتجميع الزجاج المزدوج", person: "مهندس المصنع" },
-            { stage: 6, date: "2026-08-14", text: "انتهاء المصنع والتغليف واجتياز فحص QC", person: "م. الجودة" },
-            { stage: 7, date: "2026-08-16", text: "توريد الهياكل وبدء التركيبات وضبط الإكسسوار", person: "م. حسام التركيبات" },
             { stage: 8, date: "2026-08-20", text: "التقفيل النهائي والفحص واعتماد محضر الاستلام والضمان", person: "م. حسام + العميل" }
         ]
     },
@@ -101,9 +185,6 @@ const DEFAULT_PROJECTS = [
         notes: "تم تقفيل الأوردر واختبار المواتير والحساسات بنجاح.",
         history: [
             { stage: 1, date: "2026-07-29", text: "استقبال العميل عبر واتساب بيزنس", person: "أ. حسام" },
-            { stage: 3, date: "2026-08-01", text: "معاينة هندسية وإصدار مقايسة الشتر", person: "م. كريم" },
-            { stage: 4, date: "2026-08-02", text: "اعتماد التعاقد", person: "أ. حسام" },
-            { stage: 7, date: "2026-08-18", text: "تركيب المواتير والشرائح والريموتات", person: "فني الشتر" },
             { stage: 8, date: "2026-08-21", text: "التقفيل النهائي وتسليم ضمان Somfy لمدة 5 سنوات", person: "م. كريم" }
         ]
     },
@@ -127,9 +208,6 @@ const DEFAULT_PROJECTS = [
         notes: "جاري تثبيت الحلق وتظبيط السيليكون والمقابض بالموقع اليوم.",
         history: [
             { stage: 1, date: "2026-08-05", text: "استقبال العميل من إعلانات إنستجرام", person: "أ. وائل" },
-            { stage: 4, date: "2026-08-08", text: "اعتماد التعاقد", person: "أ. وائل" },
-            { stage: 5, date: "2026-08-11", text: "تصنيع الهياكل وتجميع الزجاج المزدوج", person: "المصنع" },
-            { stage: 6, date: "2026-08-22", text: "تجهيز الشحن للموقع", person: "إدارة التوريد" },
             { stage: 7, date: "2026-08-24", text: "بدء التركيبات الميدانية بالموقع", person: "فريق التركيبات" }
         ]
     },
@@ -153,8 +231,6 @@ const DEFAULT_PROJECTS = [
         notes: "تم الانتهاء من التغليف بالمصنع وجاهز للتوريد بسيارة الشحن غداً.",
         history: [
             { stage: 1, date: "2026-08-10", text: "استقبال العميل من رسائل فيسبوك", person: "أ. مريم" },
-            { stage: 4, date: "2026-08-12", text: "توقيع العقد", person: "أ. مريم" },
-            { stage: 5, date: "2026-08-15", text: "التصنيع وتجميع قطاع الخشابي", person: "المصنع" },
             { stage: 6, date: "2026-08-25", text: "جاهز للشحن والتنسيق مع العميل", person: "مسؤول اللوجستيات" }
         ]
     },
@@ -169,7 +245,7 @@ const DEFAULT_PROJECTS = [
         color: "أبيض كلاسيك (White)",
         units: "12 شباك عازل للصوت دبل 24مم",
         stage: 5,
-        factoryStation: 4, // 4-Head Welding
+        factoryStation: 4,
         isClosed: false,
         contractDate: "2026-08-16",
         deliveryDate: "2026-09-02",
@@ -178,85 +254,12 @@ const DEFAULT_PROJECTS = [
         notes: "المرحلة الحالية بالمصنع: اللحام الحراري 4 رؤوس وتفريز مزاريب الأمطار.",
         history: [
             { stage: 1, date: "2026-08-13", text: "استقبال العميل من تيك توك", person: "أ. محمود" },
-            { stage: 4, date: "2026-08-16", text: "اعتماد التعاقد", person: "أ. محمود" },
             { stage: 5, date: "2026-08-19", text: "إصدار أمر الشغل وتوزيع المهام على خط الإنتاج", person: "م. الإنتاج" }
-        ]
-    },
-    {
-        id: "ALX-106",
-        name: "أ. كريم فاروق",
-        phone: "01099887766",
-        gov: "القاهرة",
-        location: "الشروق، الحي الثالث",
-        salesRep: "أ. رحمة",
-        product: "شيش حصير ألومنيوم / زجاج",
-        color: "بيج كافيه (Beige)",
-        units: "6 شبابيك شيش حصير إيطالي",
-        stage: 5,
-        factoryStation: 8, // Shutter Assembly & Motors
-        isClosed: false,
-        contractDate: "2026-08-18",
-        deliveryDate: "2026-09-05",
-        closedDate: null,
-        surveyEng: "م. كريم",
-        notes: "تم تقطيع الشرائح والعلب وجاري تجميع محاور الحركة ومواتير Somfy.",
-        history: [
-            { stage: 1, date: "2026-08-15", text: "استقبال العميل من إعلانات جوجل", person: "أ. رحمة" },
-            { stage: 4, date: "2026-08-18", text: "التعاقد", person: "أ. رحمة" },
-            { stage: 5, date: "2026-08-21", text: "بدء خط إنتاج الشيش والمواتير", person: "المصنع" }
-        ]
-    },
-    {
-        id: "ALX-107",
-        name: "أ. منى الشريف",
-        phone: "01122334455",
-        gov: "الدقهلية",
-        location: "المنصورة، المشاية السفلية",
-        salesRep: "أ. فتحي",
-        product: "شبابيك وأبواب UPVC",
-        color: "أبيض كلاسيك (White)",
-        units: "5 شبابيك عازل حراري",
-        stage: 4,
-        factoryStation: 1,
-        isClosed: false,
-        contractDate: "2026-08-22",
-        deliveryDate: "2026-09-10",
-        closedDate: null,
-        surveyEng: "م. مصطفى",
-        notes: "تم إرسال المقاسات المعتمدة للمصنع وجاري إصدار كارت التشغيل.",
-        history: [
-            { stage: 1, date: "2026-08-18", text: "استقبال العميل من زيارة المعرض", person: "أ. فتحي" },
-            { stage: 3, date: "2026-08-20", text: "رفع المقاسات", person: "م. مصطفى" },
-            { stage: 4, date: "2026-08-22", text: "اعتماد التعاقد وتأكيد الأوردر", person: "أ. فتحي" }
-        ]
-    },
-    {
-        id: "ALX-108",
-        name: "د. سحر المصري",
-        phone: "01288776655",
-        gov: "الشرقية",
-        location: "الزقازيق، القومية",
-        salesRep: "أ. حسام",
-        product: "شتر حماية (Shutters)",
-        color: "رمادي مودرن (Anthracite)",
-        units: "4 شتر حماية واجهة الفيلا",
-        stage: 3,
-        factoryStation: 0,
-        isClosed: false,
-        contractDate: null,
-        deliveryDate: null,
-        closedDate: null,
-        surveyEng: "م. كريم",
-        notes: "تم إرسال المقايسة الفنية وبانتظار تحديد موعد التعاقد.",
-        history: [
-            { stage: 1, date: "2026-08-20", text: "استقبال العميل عبر واتساب", person: "أ. حسام" },
-            { stage: 2, date: "2026-08-22", text: "المعاينة الميدانية", person: "م. كريم" },
-            { stage: 3, date: "2026-08-24", text: "إصدار عرض السعر والمقايسة الفنية", person: "أ. حسام" }
         ]
     }
 ];
 
-// Initial Social Media Leads CRM Data
+// Initial Social Leads Data
 const DEFAULT_SOCIAL_LEADS = [
     {
         id: "LEAD-501",
@@ -296,70 +299,351 @@ const DEFAULT_SOCIAL_LEADS = [
         salesRep: "أ. وائل",
         status: "NEW",
         notes: "أرسلت مقاسات تقريبية لـ 4 شبابيك وتنتظر اتصال مسؤول المبيعات."
-    },
-    {
-        id: "LEAD-504",
-        name: "د. إبراهيم فوزي",
-        phone: "01555667788",
-        channel: "TikTok",
-        campaign: "فيديو اختبار عزل المياه والحرارة",
-        product: "شبابيك وأبواب UPVC",
-        gov: "الإسكندرية - كفر عبده",
-        date: "2026-08-28",
-        salesRep: "أ. محمود",
-        status: "QUALIFIED",
-        notes: "يرغب في قطاع رمادي مودرن عازل للصوت للشقة الساحلية."
-    },
-    {
-        id: "LEAD-505",
-        name: "أ. سارة الجمل",
-        phone: "01033441122",
-        channel: "Google",
-        campaign: "بحث جوجل - مصانع UPVC التجمع",
-        product: "شيش حصير ألومنيوم",
-        gov: "القاهرة - التجمع الأول",
-        date: "2026-08-27",
-        salesRep: "أ. مريم",
-        status: "CONTACTED",
-        notes: "تمت المكالمة الأولى، بانتظار استلام المقاسات الهندسية من مهندس الديكور."
-    },
-    {
-        id: "LEAD-506",
-        name: "أ. عصام النجار",
-        phone: "01188997744",
-        channel: "WalkIn",
-        campaign: "زيارة معرض التجمع الحي الثاني",
-        product: "شبابيك وأبواب UPVC",
-        gov: "القاهرة - الرحاب",
-        date: "2026-08-26",
-        salesRep: "أ. فتحي",
-        status: "CONVERTED",
-        notes: "تم عمل المعاينة والتعاقد رسمياً وتحويله لمشروع في المنظومة (ALX-101)."
     }
 ];
 
 // Quotations list
 let quotationsData = [
     { id: "QUOT-2026-01", name: "د. سحر المصري", phone: "01288776655", location: "الزقازيق، الشرقية", salesRep: "أ. حسام", product: "شتر حماية (Shutters)", units: "4 شتر ألومنيوم مصفح مواتير Somfy", date: "2026-08-24", status: "معتمد وجاهز للتعاقد" },
-    { id: "QUOT-2026-02", name: "أ. منى الشريف", phone: "01122334455", location: "المنصورة، الدقهلية", salesRep: "أ. فتحي", product: "شبابيك وأبواب UPVC", units: "5 شبابيك قطاع 60 مم تركي دبل", date: "2026-08-20", status: "تم التعاقد" },
-    { id: "QUOT-2026-03", name: "أ. يوسف القاضي", phone: "01044332211", location: "العبور، القليوبية", salesRep: "أ. محمود", product: "شبابيك وأبواب UPVC", units: "8 وحدات UPVC خشابي", date: "2026-08-25", status: "قيد المراجعة الفنية" }
+    { id: "QUOT-2026-02", name: "أ. منى الشريف", phone: "01122334455", location: "المنصورة، الدقهلية", salesRep: "أ. فتحي", product: "شبابيك وأبواب UPVC", units: "5 شبابيك قطاع 60 مم تركي دبل", date: "2026-08-20", status: "تم التعاقد" }
 ];
 
-// Application State
+// State variables
+let companySettings = { ...DEFAULT_COMPANY_SETTINGS };
+let salesTeam = [ ...DEFAULT_SALES_TEAM ];
+let factoryStations = [ ...DEFAULT_FACTORY_STATIONS ];
+let auditLogs = [ ...DEFAULT_AUDIT_LOGS ];
 let projects = [];
 let socialLeads = [];
 let currentUser = null;
 let currentTheme = 'light';
+let currentLanguage = 'ar';
+let currentCurrency = 'EGP';
 let charts = {};
+
+// Active WhatsApp Dialog State
+let currentActiveWaClient = { name: '', phone: '', context: '' };
+let currentActiveWaTemplateKey = 'survey';
+
+// Visualizer State
+let simState = {
+    color: '#ffffff',
+    colorName: 'أبيض كلاسيك ناصع',
+    sashOpen: false,
+    shutterClosed: false
+};
 
 // Initialize Application
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
-    loadProjectsData();
-    loadSocialLeadsData();
+    initLanguage();
+    loadAllSavedState();
     checkAuthSession();
+    runLiveCalculation();
+    renderAuditFeed();
     lucide.createIcons();
 });
+
+// ==========================================
+// STATE MANAGEMENT & PERSISTENCE
+// ==========================================
+function loadAllSavedState() {
+    // Settings
+    const savedSettings = localStorage.getItem('alumex_company_settings_v5');
+    if (savedSettings) {
+        try { companySettings = Object.assign({}, DEFAULT_COMPANY_SETTINGS, JSON.parse(savedSettings)); } catch (e) { companySettings = { ...DEFAULT_COMPANY_SETTINGS }; }
+    } else {
+        companySettings = { ...DEFAULT_COMPANY_SETTINGS };
+        saveCompanySettings();
+    }
+    applyCompanySettingsToUI();
+
+    // Sales Team
+    const savedTeam = localStorage.getItem('alumex_sales_team_v5');
+    if (savedTeam) {
+        try { salesTeam = JSON.parse(savedTeam); } catch (e) { salesTeam = [ ...DEFAULT_SALES_TEAM ]; }
+    } else {
+        salesTeam = [ ...DEFAULT_SALES_TEAM ];
+        saveSalesTeam();
+    }
+    populateSalesRepsSelectOptions();
+
+    // Factory Stations
+    const savedStations = localStorage.getItem('alumex_factory_stations_v5');
+    if (savedStations) {
+        try { factoryStations = JSON.parse(savedStations); } catch (e) { factoryStations = [ ...DEFAULT_FACTORY_STATIONS ]; }
+    } else {
+        factoryStations = [ ...DEFAULT_FACTORY_STATIONS ];
+        saveFactoryStations();
+    }
+
+    // Audit Logs
+    const savedLogs = localStorage.getItem('alumex_audit_logs_v5');
+    if (savedLogs) {
+        try { auditLogs = JSON.parse(savedLogs); } catch (e) { auditLogs = [ ...DEFAULT_AUDIT_LOGS ]; }
+    } else {
+        auditLogs = [ ...DEFAULT_AUDIT_LOGS ];
+        saveAuditLogs();
+    }
+
+    // Projects
+    const savedProjects = localStorage.getItem('alumex_pipeline_projects_v5');
+    if (savedProjects) {
+        try { projects = JSON.parse(savedProjects); } catch (e) { projects = [ ...DEFAULT_PROJECTS ]; }
+    } else {
+        projects = [ ...DEFAULT_PROJECTS ];
+        saveProjectsData();
+    }
+
+    // Social Leads
+    const savedLeads = localStorage.getItem('alumex_social_leads_v5');
+    if (savedLeads) {
+        try { socialLeads = JSON.parse(savedLeads); } catch (e) { socialLeads = [ ...DEFAULT_SOCIAL_LEADS ]; }
+    } else {
+        socialLeads = [ ...DEFAULT_SOCIAL_LEADS ];
+        saveSocialLeadsData();
+    }
+}
+
+function saveCompanySettings() { localStorage.setItem('alumex_company_settings_v5', JSON.stringify(companySettings)); }
+function saveSalesTeam() { localStorage.setItem('alumex_sales_team_v5', JSON.stringify(salesTeam)); }
+function saveFactoryStations() { localStorage.setItem('alumex_factory_stations_v5', JSON.stringify(factoryStations)); }
+function saveProjectsData() { localStorage.setItem('alumex_pipeline_projects_v5', JSON.stringify(projects)); }
+function saveSocialLeadsData() { localStorage.setItem('alumex_social_leads_v5', JSON.stringify(socialLeads)); }
+function saveAuditLogs() { localStorage.setItem('alumex_audit_logs_v5', JSON.stringify(auditLogs)); }
+
+// ==========================================
+// MULTI-LANGUAGE ENGINE (ARABIC / ENGLISH)
+// ==========================================
+function initLanguage() {
+    currentLanguage = localStorage.getItem('alumex_lang') || 'ar';
+    applyLanguage(currentLanguage);
+}
+
+function toggleLanguage() {
+    const nextLang = (currentLanguage === 'ar') ? 'en' : 'ar';
+    applyLanguage(nextLang);
+}
+
+function applyLanguage(lang) {
+    currentLanguage = lang;
+    localStorage.setItem('alumex_lang', lang);
+
+    const html = document.documentElement;
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+    const dict = I18N[lang] || I18N.ar;
+
+    // Update data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+            el.textContent = dict[key];
+        }
+    });
+
+    // Language Toggle Buttons Text
+    const landingLang = document.getElementById('landingLangText');
+    const appLang = document.getElementById('appLangText');
+    const nextLabel = (lang === 'ar') ? 'English 🇬🇧' : 'العربية 🇸🇦';
+    if (landingLang) landingLang.textContent = nextLabel;
+    if (appLang) appLang.textContent = nextLabel;
+
+    // Titles
+    document.title = (lang === 'ar') ? 'ألوميكس للحلول الديكورية والمعمارية | ALUMEX Decor Solutions' : 'ALUMEX Decor Solutions | Global Enterprise Architecture';
+    
+    // Rerender active tab title
+    const activeTab = document.querySelector('.sidebar-item.active')?.getAttribute('data-tab') || 'tab-dashboard';
+    const headerTitleEl = document.getElementById('headerPageTitle');
+    if (headerTitleEl) {
+        if (lang === 'ar') {
+            const arTitles = {
+                'tab-dashboard': '📊 لوحة التحكم وقمع العمليات',
+                'tab-social-crm': '📱 إدارة عملاء السوشيال ميديا وقسم المبيعات CRM',
+                'tab-master-report': '📋 تقرير المتابعة والتقفيل الشامل',
+                'tab-factory-production': '🏭 أوامر تشغيل ومراحل إنتاج المصنع (10 محطات CNC)',
+                'tab-visualizer': '🏗️ محاكي الأنظمة والتشطيبات التفاعلي (3D Visualizer)',
+                'tab-calculator': '🧮 حاسبة المقايسات والتسعير الفوري ⚡',
+                'tab-quotations': '📄 المقايسات الفنية وعروض الأسعار',
+                'tab-contract-form': '📝 فورمة إخطار وتسجيل التعاقد',
+                'tab-handovers': '📑 محاضر الاستلام والتقفيل والضمان',
+                'tab-iso-audit': '🛡️ معايير الجودة الدولية وسجل التدقيق الأمني',
+                'tab-analytics': '📈 تحليلات الأداء والمدد الزمنية',
+                'tab-settings': '⚙️ إعدادات المنظومة والتهيئة العامة'
+            };
+            headerTitleEl.textContent = arTitles[activeTab] || 'ألوميكس للحلول المعمارية';
+        } else {
+            const enTitles = {
+                'tab-dashboard': '📊 Operations Dashboard & Pipeline Funnel',
+                'tab-social-crm': '📱 Social Leads & Sales CRM Management',
+                'tab-master-report': '📋 Master Pipeline & Handover Signoff Report',
+                'tab-factory-production': '🏭 Factory CNC Production Job Cards (10 Stations)',
+                'tab-visualizer': '🏗️ Interactive 3D Product Visualizer & Configurator',
+                'tab-calculator': '🧮 Instant Smart Costing & Quotation Engine ⚡',
+                'tab-quotations': '📄 Technical Quotations & Client Proposals',
+                'tab-contract-form': '📝 Contract Registration & Booking Form',
+                'tab-handovers': '📑 Official Handover & 10-Yr Warranty Signoffs',
+                'tab-iso-audit': '🛡️ ISO Standards Matrix & Live Security Audit Feed',
+                'tab-analytics': '📈 Operations BI Analytics & Lead Time Metrics',
+                'tab-settings': '⚙️ Global Enterprise Configuration & Settings'
+            };
+            headerTitleEl.textContent = enTitles[activeTab] || 'ALUMEX Enterprise Portal';
+        }
+    }
+
+    lucide.createIcons();
+    if (document.getElementById('tab-analytics')?.classList.contains('active')) {
+        renderAnalyticsCharts();
+    }
+}
+
+// ==========================================
+// MULTI-CURRENCY ENGINE
+// ==========================================
+function handleCurrencyChange(curr) {
+    currentCurrency = curr;
+    runLiveCalculation();
+    renderMasterTable();
+    logAuditEvent("تحويل العملة", currentUser?.name || "المستخدم", `تم تغيير العملة النشطة إلى ${curr} (${CURRENCIES[curr].symbol})`, "info");
+}
+
+function formatPriceCurrency(egpAmount) {
+    const info = CURRENCIES[currentCurrency] || CURRENCIES.EGP;
+    const converted = egpAmount * info.rate;
+    return `${Math.round(converted).toLocaleString()} ${info.symbol}`;
+}
+
+// ==========================================
+// 3D INTERACTIVE VISUALIZER LOGIC
+// ==========================================
+function setSimColor(hex, name, btn) {
+    simState.color = hex;
+    simState.colorName = name;
+
+    const frame = document.getElementById('simWindowFrame');
+    if (frame) {
+        frame.style.borderColor = hex;
+    }
+
+    document.querySelectorAll('.palette-swatch-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const textEl = document.getElementById('simSelectedColorText');
+    if (textEl) textEl.textContent = name;
+}
+
+function toggleSimWindowSash() {
+    simState.sashOpen = !simState.sashOpen;
+    const sash = document.getElementById('simGlassSash');
+    const btnText = document.getElementById('btnSimSashText');
+
+    if (sash) sash.classList.toggle('open-slide', simState.sashOpen);
+    if (btnText) btnText.textContent = simState.sashOpen ? "إغلاق درفة الشباك" : "فتح الشباك السحاب";
+}
+
+function toggleSimShutter() {
+    simState.shutterClosed = !simState.shutterClosed;
+    const curtain = document.getElementById('simShutterCurtain');
+    const btnText = document.getElementById('btnSimShutterText');
+
+    if (curtain) curtain.classList.toggle('closed', simState.shutterClosed);
+    if (btnText) btnText.textContent = simState.shutterClosed ? "رفع شتر Somfy ⬆️" : "إنزال شتر Somfy ⬇️";
+
+    logAuditEvent("محاكي النماذج", currentUser?.name || "المستخدم", `تشغيل محاكاة حركة مواتير Somfy (${simState.shutterClosed ? 'إنزال الشتر' : 'رفع الشتر'})`, "info");
+}
+
+// ==========================================
+// DIGITAL DYNAMIC QR CODE ENGINE
+// ==========================================
+function generateDigitalQrSvg(textToEncode) {
+    // Clean SVG QR matrix generator for genuine verification aesthetic
+    return `
+    <svg class="digital-qr-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" fill="white"/>
+        <!-- Corners Top-Left -->
+        <rect x="10" y="10" width="24" height="24" fill="#0f172a" rx="3"/>
+        <rect x="14" y="14" width="16" height="16" fill="white" rx="2"/>
+        <rect x="18" y="18" width="8" height="8" fill="#2563eb" rx="1"/>
+        <!-- Corners Top-Right -->
+        <rect x="66" y="10" width="24" height="24" fill="#0f172a" rx="3"/>
+        <rect x="70" y="14" width="16" height="16" fill="white" rx="2"/>
+        <rect x="74" y="18" width="8" height="8" fill="#2563eb" rx="1"/>
+        <!-- Corners Bottom-Left -->
+        <rect x="10" y="66" width="24" height="24" fill="#0f172a" rx="3"/>
+        <rect x="14" y="70" width="16" height="16" fill="white" rx="2"/>
+        <rect x="18" y="74" width="8" height="8" fill="#2563eb" rx="1"/>
+        <!-- Center Brand Matrix Dots -->
+        <rect x="42" y="12" width="6" height="6" fill="#0f172a"/>
+        <rect x="52" y="18" width="6" height="6" fill="#059669"/>
+        <rect x="42" y="28" width="6" height="6" fill="#0f172a"/>
+        <rect x="42" y="42" width="16" height="16" fill="#2563eb" rx="2"/>
+        <rect x="46" y="46" width="8" height="8" fill="white" rx="1"/>
+        <rect x="14" y="42" width="6" height="6" fill="#0f172a"/>
+        <rect x="24" y="52" width="6" height="6" fill="#059669"/>
+        <rect x="66" y="42" width="6" height="6" fill="#0f172a"/>
+        <rect x="78" y="52" width="6" height="6" fill="#0f172a"/>
+        <rect x="42" y="66" width="6" height="6" fill="#0f172a"/>
+        <rect x="52" y="78" width="6" height="6" fill="#0f172a"/>
+        <rect x="66" y="66" width="6" height="6" fill="#059669"/>
+        <rect x="78" y="78" width="12" height="12" fill="#0f172a" rx="1"/>
+    </svg>
+    <span class="digital-qr-label">التحقق من الضمان الرقمي</span>
+    <small class="text-muted" style="font-size:0.58rem; display:block;">ALUMEX-VERIFY-10YR</small>
+    `;
+}
+
+// ==========================================
+// SECURITY AUDIT TRAIL LOGGING
+// ==========================================
+function logAuditEvent(action, user, detail, type = 'info') {
+    const now = new Date();
+    const dateStr = `${now.toISOString().split('T')[0]} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    
+    const newLog = {
+        id: `AUD-${1000 + auditLogs.length + 1}`,
+        time: dateStr,
+        user: user || (currentUser ? currentUser.name : "مدير العمليات"),
+        action: action,
+        detail: detail,
+        type: type
+    };
+
+    auditLogs.unshift(newLog);
+    if (auditLogs.length > 50) auditLogs.pop();
+    saveAuditLogs();
+    renderAuditFeed();
+}
+
+function renderAuditFeed() {
+    const container = document.getElementById('auditFeedListContainer');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const countText = document.getElementById('auditEventsCountText');
+    if (countText) countText.textContent = `${auditLogs.length} حركة مسجلة بالثانية`;
+
+    auditLogs.forEach(log => {
+        let badgeColor = 'text-blue';
+        if (log.type === 'success') badgeColor = 'text-green';
+        else if (log.type === 'warning') badgeColor = 'text-amber';
+        else if (log.type === 'danger') badgeColor = 'text-rose';
+
+        const item = document.createElement('div');
+        item.className = 'audit-item';
+        item.innerHTML = `
+            <div class="flex items-center gap-2">
+                <span class="audit-user-badge"><i data-lucide="user" style="width:12px;height:12px;"></i> ${log.user}</span>
+                <span class="font-bold ${badgeColor}">[${log.action}]</span>
+                <span class="text-navy">${log.detail}</span>
+            </div>
+            <span class="text-xs text-muted font-bold">${log.time}</span>
+        `;
+        container.appendChild(item);
+    });
+
+    lucide.createIcons();
+}
 
 // ==========================================
 // THEME MANAGEMENT (LIGHT & DARK MODES)
@@ -407,30 +691,19 @@ function toggleTheme() {
     setTheme(nextTheme);
 }
 
-// Mobile Sidebar Drawer Toggle
 function toggleSidebar() {
     const sidebar = document.getElementById('appSidebar');
-    if (sidebar) {
-        sidebar.classList.toggle('open');
-    }
+    if (sidebar) sidebar.classList.toggle('open');
 }
 
-// ==========================================
-// TABLE SCROLL NAVIGATION HELPER
-// ==========================================
 function scrollTable(containerId, direction, amount = 320) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    if (direction === 'left') {
-        container.scrollBy({ left: -amount, behavior: 'smooth' });
-    } else if (direction === 'right') {
-        container.scrollBy({ left: amount, behavior: 'smooth' });
-    } else if (direction === 'top') {
-        container.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (direction === 'bottom') {
-        container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
-    }
+    if (direction === 'left') container.scrollBy({ left: -amount, behavior: 'smooth' });
+    else if (direction === 'right') container.scrollBy({ left: amount, behavior: 'smooth' });
+    else if (direction === 'top') container.scrollTo({ top: 0, behavior: 'smooth' });
+    else if (direction === 'bottom') container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
 }
 
 // ==========================================
@@ -517,56 +790,17 @@ function handleLoginSubmit(e) {
 
     currentUser = found;
     sessionStorage.setItem('alumex_auth_user', JSON.stringify(currentUser));
+    logAuditEvent("تسجيل دخول", currentUser.name, `تم الدخول بنجاح بصلاحية: ${currentUser.role}`, "success");
     showAppLayout();
 }
 
 function performLogout() {
     if (confirm("هل ترغب في تسجيل الخروج والعودة للواجهة الرئيسية للشركة؟")) {
+        logAuditEvent("تسجيل خروج", currentUser?.name || "المستخدم", "تسجيل الخروج من المنظومة والعودة للواجهة التعريفية", "neutral");
         sessionStorage.removeItem('alumex_auth_user');
         currentUser = null;
         showLandingPage();
     }
-}
-
-// ==========================================
-// DATA PERSISTENCE
-// ==========================================
-function loadProjectsData() {
-    const saved = localStorage.getItem('alumex_pipeline_projects_v4');
-    if (saved) {
-        try {
-            projects = JSON.parse(saved);
-        } catch (e) {
-            console.error("Error reading projects:", e);
-            projects = [...DEFAULT_PROJECTS];
-        }
-    } else {
-        projects = [...DEFAULT_PROJECTS];
-        saveProjectsData();
-    }
-}
-
-function saveProjectsData() {
-    localStorage.setItem('alumex_pipeline_projects_v4', JSON.stringify(projects));
-}
-
-function loadSocialLeadsData() {
-    const saved = localStorage.getItem('alumex_social_leads_v4');
-    if (saved) {
-        try {
-            socialLeads = JSON.parse(saved);
-        } catch (e) {
-            console.error("Error reading leads:", e);
-            socialLeads = [...DEFAULT_SOCIAL_LEADS];
-        }
-    } else {
-        socialLeads = [...DEFAULT_SOCIAL_LEADS];
-        saveSocialLeadsData();
-    }
-}
-
-function saveSocialLeadsData() {
-    localStorage.setItem('alumex_social_leads_v4', JSON.stringify(socialLeads));
 }
 
 // ==========================================
@@ -581,34 +815,22 @@ function switchTab(tabId) {
         pane.classList.toggle('active', pane.id === tabId);
     });
 
-    const title = TAB_TITLES[tabId] || 'ألوميكس للحلول الديكورية والمعمارية';
-    const headerTitleEl = document.getElementById('headerPageTitle');
-    if (headerTitleEl) {
-        headerTitleEl.textContent = title;
-    }
+    applyLanguage(currentLanguage);
 
     const sidebar = document.getElementById('appSidebar');
-    if (sidebar && sidebar.classList.contains('open')) {
-        sidebar.classList.remove('open');
-    }
+    if (sidebar && sidebar.classList.contains('open')) sidebar.classList.remove('open');
 
-    if (tabId === 'tab-social-crm') {
-        renderSocialLeads();
-    } else if (tabId === 'tab-master-report') {
-        renderMasterTable();
-    } else if (tabId === 'tab-factory-production') {
-        renderFactoryJobCards();
-    } else if (tabId === 'tab-quotations') {
-        renderQuotationsTable();
-    } else if (tabId === 'tab-contract-form') {
-        populateContractSelector();
-    } else if (tabId === 'tab-handovers') {
-        populateHandoverSelector();
-    } else if (tabId === 'tab-analytics') {
-        setTimeout(renderAnalyticsCharts, 100);
-    } else if (tabId === 'tab-dashboard') {
-        renderDashboardStats();
-    }
+    if (tabId === 'tab-social-crm') renderSocialLeads();
+    else if (tabId === 'tab-master-report') renderMasterTable();
+    else if (tabId === 'tab-factory-production') renderFactoryJobCards();
+    else if (tabId === 'tab-calculator') runLiveCalculation();
+    else if (tabId === 'tab-quotations') renderQuotationsTable();
+    else if (tabId === 'tab-contract-form') populateContractSelector();
+    else if (tabId === 'tab-handovers') populateHandoverSelector();
+    else if (tabId === 'tab-iso-audit') renderAuditFeed();
+    else if (tabId === 'tab-analytics') setTimeout(renderAnalyticsCharts, 100);
+    else if (tabId === 'tab-dashboard') renderDashboardStats();
+    else if (tabId === 'tab-settings') renderSettingsView();
 
     lucide.createIcons();
 }
@@ -621,6 +843,7 @@ function renderAllViews() {
     renderQuotationsTable();
     populateContractSelector();
     populateHandoverSelector();
+    renderAuditFeed();
 }
 
 function renderDashboardStats() {
@@ -631,10 +854,9 @@ function renderDashboardStats() {
     const factoryActive = projects.filter(p => p.stage === 5 || p.stage === 6).length;
     const installActive = projects.filter(p => p.stage === 7).length;
 
-    // Header badges
+    // Badges
     document.getElementById('headerClosedCount').textContent = closed;
     document.getElementById('headerActiveCount').textContent = active;
-    document.getElementById('headerSocialCount').textContent = socialCount;
     document.getElementById('badgeTotalProjects').textContent = total;
     document.getElementById('badgeSocialLeads').textContent = socialCount;
 
@@ -649,7 +871,7 @@ function renderDashboardStats() {
     const closingRate = total > 0 ? ((closed / total) * 100).toFixed(1) : 0;
     document.getElementById('kpiClosingRate').textContent = `نسبة الإنجاز والتقفيل: ${closingRate}%`;
 
-    // Pipeline Stages Summary Breakdown
+    // Pipeline Breakdown
     const breakdownContainer = document.getElementById('pipelineStagesBreakdown');
     breakdownContainer.innerHTML = '';
 
@@ -661,11 +883,11 @@ function renderDashboardStats() {
         row.className = 'p-2 bg-subtle border rounded flex justify-between items-center';
         row.innerHTML = `
             <div class="flex items-center gap-2">
-                <span class="stage-pill ${st.class}">${st.short}</span>
-                <span class="text-xs text-muted font-bold">${st.name}</span>
+                <span class="stage-pill ${st.class}">${currentLanguage === 'en' ? st.shortEn : st.short}</span>
+                <span class="text-xs text-muted font-bold">${currentLanguage === 'en' ? st.nameEn : st.name}</span>
             </div>
             <div class="flex items-center gap-3">
-                <strong class="text-navy text-sm">${count} مشروع</strong>
+                <strong class="text-navy text-sm">${count}</strong>
                 <span class="badge-neutral text-xs">${pct}%</span>
             </div>
         `;
@@ -695,13 +917,506 @@ function renderDashboardStats() {
                     <span class="text-xs text-muted">مسؤول المتابعة: <strong>${p.salesRep}</strong></span>
                 </div>
                 <div class="deadline-status">
-                    <span class="stage-pill ${stObj.class}">${stObj.short}</span>
+                    <span class="stage-pill ${stObj.class}">${currentLanguage === 'en' ? stObj.shortEn : stObj.short}</span>
                     <span class="text-xs text-navy font-bold">تسليم: ${p.deliveryDate || 'قيد التحديد'}</span>
-                    <button class="btn-text btn-sm" onclick="openAdvanceStageModal('${p.id}')">تحديث المرحلة ⬅️</button>
+                    <div class="flex items-center gap-1 mt-1">
+                        <button class="btn-icon btn-icon-whatsapp" title="مراسلة واتساب" onclick="openWhatsAppModal('${p.id}', 'project')"><i data-lucide="message-circle"></i></button>
+                        <button class="btn-text btn-sm" onclick="openAdvanceStageModal('${p.id}')">تحديث ⬅️</button>
+                    </div>
                 </div>
             `;
             alertsList.appendChild(item);
         });
+    }
+}
+
+// ==========================================
+// SMART PRICING CALCULATOR LOGIC
+// ==========================================
+function runLiveCalculation() {
+    const profileSelect = document.getElementById('calcProfileType');
+    const glassSelect = document.getElementById('calcGlassType');
+    const motorSelect = document.getElementById('calcMotorType');
+
+    const profilePricePerM2 = parseFloat(profileSelect?.options[profileSelect.selectedIndex]?.dataset.price || 2800);
+    const glassPricePerM2 = parseFloat(glassSelect?.options[glassSelect.selectedIndex]?.dataset.price || 650);
+    const motorPricePerUnit = parseFloat(motorSelect?.options[motorSelect.selectedIndex]?.dataset.price || 0);
+
+    const widthCm = parseFloat(document.getElementById('calcWidth')?.value || 120);
+    const heightCm = parseFloat(document.getElementById('calcHeight')?.value || 140);
+    const unitsCount = parseInt(document.getElementById('calcUnitsCount')?.value || 6, 10);
+    const discountPct = parseFloat(document.getElementById('calcDiscount')?.value || 0);
+
+    // Area calculation
+    const areaPerUnit = (widthCm / 100) * (heightCm / 100);
+    const totalAreaM2 = areaPerUnit * unitsCount;
+
+    // Subtotals (in EGP)
+    const profileTotal = totalAreaM2 * profilePricePerM2;
+    const glassTotal = totalAreaM2 * glassPricePerM2;
+    const motorsTotal = unitsCount * motorPricePerUnit;
+    const subtotal = profileTotal + glassTotal + motorsTotal;
+
+    const discountAmount = subtotal * (discountPct / 100);
+    const finalPrice = Math.round(subtotal - discountAmount);
+
+    // Update UI with Active Currency
+    if (document.getElementById('calcTotalM2')) document.getElementById('calcTotalM2').textContent = `${totalAreaM2.toFixed(2)} م² (${unitsCount} وحدات)`;
+    if (document.getElementById('calcProfileCost')) document.getElementById('calcProfileCost').textContent = formatPriceCurrency(profileTotal);
+    if (document.getElementById('calcGlassCost')) document.getElementById('calcGlassCost').textContent = formatPriceCurrency(glassTotal);
+    if (document.getElementById('calcMotorsCost')) document.getElementById('calcMotorsCost').textContent = formatPriceCurrency(motorsTotal);
+    if (document.getElementById('calcDiscountAmount')) document.getElementById('calcDiscountAmount').textContent = `- ${formatPriceCurrency(discountAmount)} (${discountPct}%)`;
+    if (document.getElementById('calcFinalPrice')) document.getElementById('calcFinalPrice').textContent = formatPriceCurrency(finalPrice);
+}
+
+function convertCalcToQuotation() {
+    const clientName = document.getElementById('calcClientName').value.trim() || 'أ. عميل جديد';
+    const clientPhone = document.getElementById('calcClientPhone').value.trim() || '010XXXXXXXX';
+    const profileSelect = document.getElementById('calcProfileType');
+    const color = document.getElementById('calcProfileColor').value;
+    const units = document.getElementById('calcUnitsCount').value;
+    const width = document.getElementById('calcWidth').value;
+    const height = document.getElementById('calcHeight').value;
+    const totalM2 = document.getElementById('calcTotalM2').textContent;
+    const finalPrice = document.getElementById('calcFinalPrice').textContent;
+
+    const nextNo = `QUOT-2026-0${quotationsData.length + 1}`;
+    const newQuot = {
+        id: nextNo,
+        name: clientName,
+        phone: clientPhone,
+        location: "التجمع الخامس - القاهرة الجديدة",
+        salesRep: "أ. فتحي",
+        product: `${profileSelect.options[profileSelect.selectedIndex].text.split('(')[0]} - ${color}`,
+        units: `${units} وحدات مقاس (${width}×${height} سم) إجمالي ${totalM2} [${finalPrice}]`,
+        date: new Date().toISOString().split('T')[0],
+        status: "معتمد وجاهز للتعاقد"
+    };
+
+    quotationsData.unshift(newQuot);
+    logAuditEvent("إنشاء مقايسة", currentUser?.name || "المبيعات", `إصدار مقايسة معتمدة جديدة برقم ${newQuot.id} للعميل (${clientName}) بإجمالي ${finalPrice}`, "success");
+    renderQuotationsTable();
+    switchTab('tab-quotations');
+    alert(`🎉 تم بنجاح إصدار المقايسة المعتمدة (${newQuot.id}) للعميل (${clientName}) بإجمالي (${finalPrice})!`);
+}
+
+function openWhatsAppForCalculator() {
+    const clientName = document.getElementById('calcClientName').value.trim() || 'العميل الكريم';
+    const clientPhone = document.getElementById('calcClientPhone').value.trim() || companySettings.whatsapp;
+    const profileName = document.getElementById('calcProfileType').options[document.getElementById('calcProfileType').selectedIndex].text;
+    const glassName = document.getElementById('calcGlassType').options[document.getElementById('calcGlassType').selectedIndex].text;
+    const motorName = document.getElementById('calcMotorType').options[document.getElementById('calcMotorType').selectedIndex].text;
+    const color = document.getElementById('calcProfileColor').value;
+    const units = document.getElementById('calcUnitsCount').value;
+    const totalM2 = document.getElementById('calcTotalM2').textContent;
+    const finalPrice = document.getElementById('calcFinalPrice').textContent;
+
+    const message = `مرحباً بك ${clientName}،
+يسعدنا في شركة *ألوميكس للحلول الديكورية والمعمارية (ALUMEX Decor Solutions)* تقديم عرض السعر المبدئي لطلبك:
+
+📌 *بيان المواصفات والكميات:*
+• النظام: ${profileName}
+• اللون: ${color}
+• نوع الزجاج: ${glassName}
+• نظام التشغيل: ${motorName}
+• عدد الوحدات والمساحة: ${units} وحدات (إجمالي ${totalM2})
+
+💰 *إجمالي السعر التقديري الشامل:* *${finalPrice}*
+🛡️ *يشمل:* التوريد والتركيب والتشغيل + ضمان معتمد 10 سنوات على قطاعات UPVC و5 سنوات على مواتير Somfy الأصلية.
+
+📍 مقر الإدارة والمصنع: ${companySettings.address}
+📞 للرد وتنسيق المعاينة الميدانية: ${companySettings.phone}`;
+
+    logAuditEvent("مراسلة واتساب", currentUser?.name || "المبيعات", `إرسال تفاصيل مقايسة تقديرية بقيمة ${finalPrice} عبر واتساب للعميل (${clientName})`, "info");
+    const cleanPhone = clientPhone.replace(/[^0-9]/g, '');
+    const targetPhone = cleanPhone.startsWith('0') ? `2${cleanPhone}` : cleanPhone;
+    const url = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+}
+
+// ==========================================
+// WHATSAPP QUICK TEMPLATES MODAL LOGIC
+// ==========================================
+function openWhatsAppModal(id, type = 'project') {
+    let clientName = '';
+    let clientPhone = '';
+    let context = '';
+
+    if (type === 'project') {
+        const p = projects.find(item => item.id === id);
+        if (p) {
+            clientName = p.name;
+            clientPhone = p.phone;
+            context = `المشروع: ${p.id} (${p.product} - ${p.units})`;
+        }
+    } else if (type === 'lead') {
+        const l = socialLeads.find(item => item.id === id);
+        if (l) {
+            clientName = l.name;
+            clientPhone = l.phone;
+            context = `عميل سوشيال: ${l.id} (${l.product} - ${l.channel})`;
+        }
+    }
+
+    currentActiveWaClient = { name: clientName, phone: clientPhone, context: context };
+    document.getElementById('waClientNameText').textContent = clientName;
+    document.getElementById('waClientPhoneText').textContent = clientPhone;
+
+    selectWhatsAppTemplate('survey');
+    document.getElementById('whatsappModal').classList.add('active');
+    lucide.createIcons();
+}
+
+function closeWhatsAppModal() {
+    document.getElementById('whatsappModal').classList.remove('active');
+}
+
+function selectWhatsAppTemplate(tplKey) {
+    currentActiveWaTemplateKey = tplKey;
+    const name = currentActiveWaClient.name || 'العميل الكريم';
+    let text = '';
+
+    if (tplKey === 'survey') {
+        text = `مرحباً بك ${name}،
+تحياتنا من شركة *ألوميكس للحلول الديكورية والمعمارية (ALUMEX)*.
+نود تأكيد موعد زيارة مهندس المعاينة الميدانية لموقعكم لرفع المقاسات الهندسية بدقة وتقديم أنسب الحلول الديكورية والعوازل.
+📍 المقر والمصنع: ${companySettings.address}
+📞 للاستفسار: ${companySettings.phone}`;
+    } else if (tplKey === 'quotation') {
+        text = `مرحباً بك ${name}،
+يسعدنا إبلاغك بجاهزية المقايسة الفنية وعرض السعر المعتمد لطلبكم مع ضمان 10 سنوات على قطاعات UPVC ومواتير Somfy الفرنسية.
+يسعدنا تواصلكم لاعتماد التعاقد وتحديد موعد بدء تصنيع الأوردر بالمصنع.`;
+    } else if (tplKey === 'production') {
+        text = `مرحباً بك ${name}،
+نفيدك ببدء تصنيع طلبكم رسمياً في خطوط إنتاج مصنع *ألوميكس* (التقطيع واللحام الحراري 4 رؤوس وعزل الزجاج المزدوج) بأعلى المعايير الألمانية.`;
+    } else if (tplKey === 'delivery') {
+        text = `مرحباً بك ${name}،
+تم بنجاح الانتهاء من تصنيع واجتياز فحص الجودة QC لطلبكم، وجاري التنسيق لتوريد الهياكل والبدء في التركيبات الميدانية بالموقع غداً.`;
+    } else if (tplKey === 'warranty') {
+        text = `تهانينا لك ${name}! 🎉
+تم بنجاح التقفيل والتسليم النهائي لمشروعكم واعتماد محضر الاستلام وتفعيل *شهادة الضمان المعتمد لمدة 10 سنوات* من شركة ألوميكس.
+شكراً لثقتكم الغالية بنا دائماً!`;
+    }
+
+    document.getElementById('waMessagePreviewText').textContent = text;
+}
+
+function sendSelectedWhatsAppMessage() {
+    const text = document.getElementById('waMessagePreviewText').textContent;
+    const cleanPhone = (currentActiveWaClient.phone || '').replace(/[^0-9]/g, '');
+    const targetPhone = cleanPhone.startsWith('0') ? `2${cleanPhone}` : cleanPhone;
+    const url = `https://wa.me/${targetPhone}?text=${encodeURIComponent(text)}`;
+    logAuditEvent("مراسلة واتساب", currentUser?.name || "المبيعات", `إرسال قالب رسالة [${currentActiveWaTemplateKey}] إلى (${currentActiveWaClient.name})`, "success");
+    window.open(url, '_blank');
+    closeWhatsAppModal();
+}
+
+// ==========================================
+// SETTINGS TAB LOGIC
+// ==========================================
+function switchSettingsSubpane(subpaneId) {
+    document.querySelectorAll('.settings-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-subpane') === subpaneId);
+    });
+
+    document.querySelectorAll('.settings-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === subpaneId);
+    });
+
+    lucide.createIcons();
+}
+
+function renderSettingsView() {
+    applyCompanySettingsToUI();
+    renderSalesTeamTable();
+    renderSettingsFactoryStationsTable();
+}
+
+function applyCompanySettingsToUI() {
+    const footerAddress = document.getElementById('footerAddress');
+    if (footerAddress) footerAddress.textContent = companySettings.address;
+    const footerPhone = document.getElementById('footerPhone');
+    if (footerPhone) footerPhone.textContent = companySettings.phone;
+    const footerEmail = document.getElementById('footerEmail');
+    if (footerEmail) footerEmail.textContent = companySettings.email;
+    const footerHours = document.getElementById('footerHours');
+    if (footerHours) footerHours.textContent = companySettings.hours;
+
+    // Printable sheets branding
+    const prtJobDocAddress = document.getElementById('prtJobDocAddress');
+    if (prtJobDocAddress) prtJobDocAddress.textContent = `المقر والمصنع: ${companySettings.address}`;
+    const prtJobDocFooterHours = document.getElementById('prtJobDocFooterHours');
+    if (prtJobDocFooterHours) prtJobDocFooterHours.textContent = `ساعات العمل: ${companySettings.hours} • هاتف: ${companySettings.phone}`;
+
+    const prtQuotDocAddress = document.getElementById('prtQuotDocAddress');
+    if (prtQuotDocAddress) prtQuotDocAddress.textContent = `المقر: ${companySettings.address}`;
+    const prtQuotDocFooterHours = document.getElementById('prtQuotDocFooterHours');
+    if (prtQuotDocFooterHours) prtQuotDocFooterHours.textContent = `ساعات العمل: ${companySettings.hours} • هاتف: ${companySettings.phone}`;
+
+    const prtContractDocAddress = document.getElementById('prtContractDocAddress');
+    if (prtContractDocAddress) prtContractDocAddress.textContent = `المقر: ${companySettings.address}`;
+    const prtContractDocFooterHours = document.getElementById('prtContractDocFooterHours');
+    if (prtContractDocFooterHours) prtContractDocFooterHours.textContent = `ساعات العمل: ${companySettings.hours} • هاتف: ${companySettings.phone}`;
+
+    const prtHoDocAddress = document.getElementById('prtHoDocAddress');
+    if (prtHoDocAddress) prtHoDocAddress.textContent = `المقر والمصنع: ${companySettings.address}`;
+    const prtHoDocFooterHours = document.getElementById('prtHoDocFooterHours');
+    if (prtHoDocFooterHours) prtHoDocFooterHours.textContent = `المقر: ${companySettings.address} • هاتف: ${companySettings.phone}`;
+
+    // Settings Inputs
+    if (document.getElementById('setCompanyName')) document.getElementById('setCompanyName').value = companySettings.name;
+    if (document.getElementById('setCompanyNameEn')) document.getElementById('setCompanyNameEn').value = companySettings.nameEn;
+    if (document.getElementById('setCompanyAddress')) document.getElementById('setCompanyAddress').value = companySettings.address;
+    if (document.getElementById('setCompanyPhone')) document.getElementById('setCompanyPhone').value = companySettings.phone;
+    if (document.getElementById('setCompanyWhatsapp')) document.getElementById('setCompanyWhatsapp').value = companySettings.whatsapp;
+    if (document.getElementById('setCompanyEmail')) document.getElementById('setCompanyEmail').value = companySettings.email;
+    if (document.getElementById('setCompanyHours')) document.getElementById('setCompanyHours').value = companySettings.hours;
+    if (document.getElementById('setUpvcWarranty')) document.getElementById('setUpvcWarranty').value = companySettings.upvcWarranty;
+    if (document.getElementById('setMotorWarranty')) document.getElementById('setMotorWarranty').value = companySettings.motorWarranty;
+}
+
+function handleSaveCompanySettings(e) {
+    e.preventDefault();
+    companySettings.name = document.getElementById('setCompanyName').value.trim();
+    companySettings.nameEn = document.getElementById('setCompanyNameEn').value.trim();
+    companySettings.address = document.getElementById('setCompanyAddress').value.trim();
+    companySettings.phone = document.getElementById('setCompanyPhone').value.trim();
+    companySettings.whatsapp = document.getElementById('setCompanyWhatsapp').value.trim();
+    companySettings.email = document.getElementById('setCompanyEmail').value.trim();
+    companySettings.hours = document.getElementById('setCompanyHours').value.trim();
+    companySettings.upvcWarranty = document.getElementById('setUpvcWarranty').value.trim();
+    companySettings.motorWarranty = document.getElementById('setMotorWarranty').value.trim();
+
+    saveCompanySettings();
+    applyCompanySettingsToUI();
+    logAuditEvent("تعديل بيانات الشركة", currentUser?.name || "المدير العام", "تحديث وتثبيت بيانات المقر الإداري وساعات العمل الرسمية", "success");
+
+    const successMsg = document.getElementById('companySettingsSuccessMsg');
+    if (successMsg) {
+        successMsg.style.display = 'inline-block';
+        setTimeout(() => { successMsg.style.display = 'none'; }, 3000);
+    }
+    alert("✅ تم حفظ وتحديث بيانات الشركة بنجاح وانعكست على كافة الواجهات والطباعات!");
+}
+
+function populateSalesRepsSelectOptions() {
+    const activeReps = salesTeam.filter(r => r.active);
+    const repSelectIds = ['modalSalesRep', 'socLeadRep', 'quotSalesRep', 'filterSalesRep', 'filterLeadRep'];
+    
+    repSelectIds.forEach(selectId => {
+        const select = document.getElementById(selectId);
+        if (!select) return;
+
+        const currentVal = select.value;
+        select.innerHTML = '';
+
+        if (selectId.startsWith('filter')) {
+            const allOpt = document.createElement('option');
+            allOpt.value = 'ALL';
+            allOpt.textContent = 'جميع مسؤولي المبيعات (الكل)';
+            select.appendChild(allOpt);
+        }
+
+        activeReps.forEach(rep => {
+            const opt = document.createElement('option');
+            opt.value = rep.name;
+            opt.textContent = `${rep.name} (${rep.role})`;
+            select.appendChild(opt);
+        });
+
+        if (selectId === 'filterLeadRep') {
+            const unassignedOpt = document.createElement('option');
+            unassignedOpt.value = 'UNASSIGNED';
+            unassignedOpt.textContent = 'غير معين (بانتظار التوزيع)';
+            select.appendChild(unassignedOpt);
+        }
+
+        if (currentVal && Array.from(select.options).some(o => o.value === currentVal)) {
+            select.value = currentVal;
+        }
+    });
+
+    renderSalesTeamTable();
+    renderSettingsFactoryStationsTable();
+}
+
+function renderSalesTeamTable() {
+    const tbody = document.getElementById('salesTeamTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    salesTeam.forEach(rep => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><strong class="text-navy">${rep.name}</strong></td>
+            <td><a href="tel:${rep.phone}" class="text-blue font-bold">${rep.phone}</a></td>
+            <td><span class="badge-neutral">${rep.role}</span></td>
+            <td>
+                ${rep.active ? '<span class="stage-pill stage-8">نشط ومفعل</span>' : '<span class="stage-pill stage-5">معطل</span>'}
+            </td>
+            <td>
+                <button class="btn-text text-rose btn-sm" onclick="deleteSalesRep('${rep.id}')">حذف</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function openAddSalesRepModal() {
+    document.getElementById('newRepName').value = '';
+    document.getElementById('newRepPhone').value = '';
+    document.getElementById('newRepRole').value = 'مبيعات واستقبال العملاء';
+    document.getElementById('salesRepModal').classList.add('active');
+    lucide.createIcons();
+}
+
+function closeAddSalesRepModal() {
+    document.getElementById('salesRepModal').classList.remove('active');
+}
+
+function handleSaveSalesRep(e) {
+    e.preventDefault();
+    const newRep = {
+        id: `REP-0${salesTeam.length + 1}`,
+        name: document.getElementById('newRepName').value.trim(),
+        phone: document.getElementById('newRepPhone').value.trim(),
+        role: document.getElementById('newRepRole').value.trim(),
+        active: true
+    };
+
+    salesTeam.push(newRep);
+    saveSalesTeam();
+    populateSalesRepsSelectOptions();
+    closeAddSalesRepModal();
+    logAuditEvent("إضافة مسؤول مبيعات", currentUser?.name || "المدير العام", `إضافة المندوب (${newRep.name}) لقائمة فريق المبيعات`, "success");
+    alert(`✅ تم إضافة مسؤول المبيعات (${newRep.name}) بنجاح!`);
+}
+
+function deleteSalesRep(repId) {
+    if (confirm("هل أنت متأكد من حذف مسؤول المبيعات هذا من القوائم؟")) {
+        const rep = salesTeam.find(r => r.id === repId);
+        salesTeam = salesTeam.filter(r => r.id !== repId);
+        saveSalesTeam();
+        populateSalesRepsSelectOptions();
+        logAuditEvent("حذف مسؤول مبيعات", currentUser?.name || "المدير العام", `حذف المندوب (${rep?.name || repId}) من النظام`, "warning");
+    }
+}
+
+function renderSettingsFactoryStationsTable() {
+    const tbody = document.getElementById('settingsFactoryStationsTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    factoryStations.forEach((st) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><strong class="text-navy">محطة ${st.id}</strong></td>
+            <td><span class="font-bold">${st.name}</span></td>
+            <td>
+                <input type="text" class="form-control text-xs" style="max-width:220px;" value="${st.operator}" onchange="updateFactoryStationOperator(${st.id}, this.value)">
+            </td>
+            <td><span class="text-xs text-green font-bold">حفظ فوري تلقائي</span></td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function updateFactoryStationOperator(stationId, newOp) {
+    const st = factoryStations.find(s => s.id === stationId);
+    if (st) {
+        st.operator = newOp.trim();
+        saveFactoryStations();
+        renderFactoryJobCards();
+        logAuditEvent("تعديل محطة مصنع", currentUser?.name || "مدير المصنع", `تحديث مسؤول محطة ${stationId} إلى (${st.operator})`, "info");
+    }
+}
+
+// Backup & Restore
+function exportSystemBackup() {
+    const backupData = {
+        exportDate: new Date().toISOString(),
+        version: "5.0",
+        companySettings: companySettings,
+        salesTeam: salesTeam,
+        factoryStations: factoryStations,
+        projects: projects,
+        socialLeads: socialLeads,
+        quotations: quotationsData,
+        auditLogs: auditLogs
+    };
+
+    const jsonStr = JSON.stringify(backupData, null, 2);
+    const blob = new Blob([jsonStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ALUMEX_Enterprise_Backup_${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    logAuditEvent("تصدير نسخة احتياطية", currentUser?.name || "المدير العام", "تنزيل وتصدير ملف النسخة الاحتياطية الشاملة للمنظومة JSON", "success");
+}
+
+function handleImportBackupFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+        try {
+            const data = JSON.parse(evt.target.result);
+            if (data.projects && data.socialLeads) {
+                projects = data.projects;
+                socialLeads = data.socialLeads;
+                if (data.companySettings) companySettings = data.companySettings;
+                if (data.salesTeam) salesTeam = data.salesTeam;
+                if (data.factoryStations) factoryStations = data.factoryStations;
+                if (data.quotations) quotationsData = data.quotations;
+                if (data.auditLogs) auditLogs = data.auditLogs;
+
+                saveProjectsData();
+                saveSocialLeadsData();
+                saveCompanySettings();
+                saveSalesTeam();
+                saveFactoryStations();
+                saveAuditLogs();
+
+                applyCompanySettingsToUI();
+                populateSalesRepsSelectOptions();
+                renderAllViews();
+                logAuditEvent("استعادة نسخة احتياطية", currentUser?.name || "المدير العام", "استرجاع وتحديث كافة بيانات النظام من ملف النسخة الاحتياطية", "success");
+                alert("🎉 تم استعادة بيانات النسخة الاحتياطية وتحديث المنظومة بالكامل بنجاح!");
+            } else {
+                alert("❌ ملف النسخة الاحتياطية غير متوافق أو تالف.");
+            }
+        } catch (err) {
+            alert("❌ خطأ أثناء قراءة ملف النسخة الاحتياطية: " + err.message);
+        }
+    };
+    reader.readAsText(file);
+}
+
+function confirmResetDefaults() {
+    if (confirm("تحذير: هل أنت متأكد من إعادة تعيين كافة المشروعات والعملاء إلى البيانات النموذجية الافتراضية؟")) {
+        projects = [ ...DEFAULT_PROJECTS ];
+        socialLeads = [ ...DEFAULT_SOCIAL_LEADS ];
+        companySettings = { ...DEFAULT_COMPANY_SETTINGS };
+        salesTeam = [ ...DEFAULT_SALES_TEAM ];
+        factoryStations = [ ...DEFAULT_FACTORY_STATIONS ];
+        auditLogs = [ ...DEFAULT_AUDIT_LOGS ];
+
+        saveProjectsData();
+        saveSocialLeadsData();
+        saveCompanySettings();
+        saveSalesTeam();
+        saveFactoryStations();
+        saveAuditLogs();
+
+        applyCompanySettingsToUI();
+        populateSalesRepsSelectOptions();
+        renderAllViews();
+        logAuditEvent("إعادة ضبط المصنع", currentUser?.name || "المدير العام", "استعادة كافة البيانات والمشروعات النموذجية الافتراضية", "danger");
+        alert("✅ تمت استعادة البيانات الافتراضية النموذجية بنجاح!");
     }
 }
 
@@ -741,21 +1456,12 @@ function renderSocialLeads() {
     document.getElementById('socialLeadsCountText').textContent = `عرض ${filtered.length} من أصل ${socialLeads.length} عميل سوشيال ميديا`;
 
     if (filtered.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="11" class="text-center p-4 text-muted">
-                    <i data-lucide="search-x" class="inline-block mb-1" style="width:24px;height:24px;"></i>
-                    <div>لا توجد نتائج مطابقة لبحث وفلاتر عملاء السوشيال ميديا.</div>
-                </td>
-            </tr>
-        `;
-        lucide.createIcons();
+        tbody.innerHTML = `<tr><td colspan="11" class="text-center p-4 text-muted">لا توجد نتائج مطابقة لبحث وفلاتر عملاء السوشيال ميديا.</td></tr>`;
         return;
     }
 
     filtered.forEach(lead => {
         let chBadgeClass = 'ch-facebook';
-        let chIcon = 'share-2';
         let chText = lead.channel;
 
         if (lead.channel === 'Facebook') { chBadgeClass = 'ch-facebook'; chText = '📘 فيسبوك (Ads)'; }
@@ -767,12 +1473,11 @@ function renderSocialLeads() {
         else if (lead.channel === 'Referral') { chBadgeClass = 'ch-referral'; chText = '🤝 ترشيح'; }
 
         let stBadgeClass = 'lead-st-new';
-        let stText = 'جديد';
-        if (lead.status === 'NEW') { stBadgeClass = 'lead-st-new'; stText = '⚡ جديد'; }
-        else if (lead.status === 'CONTACTED') { stBadgeClass = 'lead-st-contacted'; stText = '📞 تم الاتصال'; }
-        else if (lead.status === 'QUALIFIED') { stBadgeClass = 'lead-st-qualified'; stText = '🎯 مهتم للمعاينة'; }
-        else if (lead.status === 'CONVERTED') { stBadgeClass = 'lead-st-converted'; stText = '✅ تم التحويل لمشروع'; }
-        else if (lead.status === 'LOST') { stBadgeClass = 'lead-st-lost'; stText = '❌ مستبعد'; }
+        if (lead.status === 'NEW') stBadgeClass = 'lead-st-new';
+        else if (lead.status === 'CONTACTED') stBadgeClass = 'lead-st-contacted';
+        else if (lead.status === 'QUALIFIED') stBadgeClass = 'lead-st-qualified';
+        else if (lead.status === 'CONVERTED') stBadgeClass = 'lead-st-converted';
+        else if (lead.status === 'LOST') stBadgeClass = 'lead-st-lost';
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -780,7 +1485,7 @@ function renderSocialLeads() {
             <td><div class="font-bold text-navy">${lead.name}</div></td>
             <td>
                 <a href="tel:${lead.phone}" class="text-blue font-bold">${lead.phone}</a>
-                <a href="https://wa.me/2${lead.phone.replace(/[^0-9]/g, '')}" target="_blank" class="text-xs text-green block font-bold" title="مراسلة واتساب فورية">💬 فتح واتساب</a>
+                <button type="button" class="btn-text text-green font-bold text-xs block" onclick="openWhatsAppModal('${lead.id}', 'lead')">💬 مراسلة فورية</button>
             </td>
             <td>
                 <span class="channel-pill ${chBadgeClass}">${chText}</span>
@@ -791,12 +1496,7 @@ function renderSocialLeads() {
             <td><span class="text-xs text-muted font-bold">${lead.date}</span></td>
             <td>
                 <select class="form-control text-xs" style="min-width:130px;" onchange="assignLeadRep('${lead.id}', this.value)">
-                    <option value="أ. فتحي" ${lead.salesRep === 'أ. فتحي' ? 'selected' : ''}>أ. فتحي</option>
-                    <option value="أ. حسام" ${lead.salesRep === 'أ. حسام' ? 'selected' : ''}>أ. حسام</option>
-                    <option value="أ. وائل" ${lead.salesRep === 'أ. وائل' ? 'selected' : ''}>أ. وائل</option>
-                    <option value="أ. محمود" ${lead.salesRep === 'أ. محمود' ? 'selected' : ''}>أ. محمود</option>
-                    <option value="أ. مريم" ${lead.salesRep === 'أ. مريم' ? 'selected' : ''}>أ. مريم</option>
-                    <option value="أ. رحمة" ${lead.salesRep === 'أ. رحمة' ? 'selected' : ''}>أ. رحمة</option>
+                    ${salesTeam.filter(r => r.active).map(r => `<option value="${r.name}" ${lead.salesRep === r.name ? 'selected' : ''}>${r.name}</option>`).join('')}
                 </select>
             </td>
             <td>
@@ -828,9 +1528,7 @@ function renderSocialLeads() {
     lucide.createIcons();
 }
 
-function applySocialLeadsFilters() {
-    renderSocialLeads();
-}
+function applySocialLeadsFilters() { renderSocialLeads(); }
 
 function resetSocialLeadsFilters() {
     if (document.getElementById('leadSearchInput')) document.getElementById('leadSearchInput').value = '';
@@ -847,7 +1545,7 @@ function openAddSocialLeadModal() {
     document.getElementById('socLeadCampaign').value = 'حملة عزل الصوت والتجمع';
     document.getElementById('socLeadProduct').value = 'شبابيك وأبواب UPVC';
     document.getElementById('socLeadGov').value = 'القاهرة - التجمع الخامس (الحي الثاني)';
-    document.getElementById('socLeadRep').value = 'أ. فتحي';
+    document.getElementById('socLeadRep').value = salesTeam[0]?.name || 'أ. فتحي';
     document.getElementById('socLeadStatus').value = 'NEW';
     document.getElementById('socLeadNotes').value = '';
 
@@ -879,6 +1577,7 @@ function handleSaveSocialLead(e) {
     socialLeads.unshift(newLead);
     saveSocialLeadsData();
     closeAddSocialLeadModal();
+    logAuditEvent("تسجيل عميل سوشيال", newLead.salesRep, `تسجيل العميل (${newLead.name}) من منصة (${newLead.channel}) لحملة (${newLead.campaign})`, "info");
     renderAllViews();
     alert(`✅ تم بنجاح تسجيل عميل السوشيال ميديا (${newLead.name}) وتعيينه إلى (${newLead.salesRep})!`);
 }
@@ -888,6 +1587,7 @@ function updateLeadStatus(leadId, newStatus) {
     if (lead) {
         lead.status = newStatus;
         saveSocialLeadsData();
+        logAuditEvent("تحديث حالة عميل", lead.salesRep, `تحديث حالة العميل ${lead.id} إلى [${newStatus}]`, "info");
         renderSocialLeads();
     }
 }
@@ -897,11 +1597,11 @@ function assignLeadRep(leadId, rep) {
     if (lead) {
         lead.salesRep = rep;
         saveSocialLeadsData();
+        logAuditEvent("إعادة توزيع عميل", currentUser?.name || "المشرف", `تعيين العميل ${lead.id} إلى مسؤول المبيعات (${rep})`, "info");
         renderSocialLeads();
     }
 }
 
-// Convert Social Lead directly into a full Project Pipeline Record
 function convertLeadToProject(leadId) {
     const lead = socialLeads.find(l => l.id === leadId);
     if (!lead) return;
@@ -919,7 +1619,7 @@ function convertLeadToProject(leadId) {
         product: lead.product || "شبابيك وأبواب UPVC",
         color: "أبيض كلاسيك (White)",
         units: "6 شبابيك (قيد المعاينة)",
-        stage: 2, // Survey Scheduled
+        stage: 2,
         factoryStation: 0,
         isClosed: false,
         contractDate: null,
@@ -938,6 +1638,7 @@ function convertLeadToProject(leadId) {
 
     saveProjectsData();
     saveSocialLeadsData();
+    logAuditEvent("تحويل عميل لمشروع", lead.salesRep, `تحويل العميل ${lead.id} (${lead.name}) إلى مشروع تشغيلي جديد برقم ${nextProjCode}`, "success");
     renderAllViews();
 
     alert(`🎉 تم بنجاح تحويل العميل (${lead.name}) إلى مشروع نشط برقم (${nextProjCode}) وتم ترحيله لمسار المعاينة والمصنع!`);
@@ -982,15 +1683,7 @@ function renderMasterTable() {
     document.getElementById('reportFilterCountText').textContent = `عرض ${filtered.length} من أصل ${projects.length} مشروع`;
 
     if (filtered.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="11" class="text-center p-4 text-muted">
-                    <i data-lucide="search-x" class="inline-block mb-1" style="width:24px;height:24px;"></i>
-                    <div>لا توجد مشروعات مطابقة لمعايير البحث والفلترة المحددة.</div>
-                </td>
-            </tr>
-        `;
-        lucide.createIcons();
+        tbody.innerHTML = `<tr><td colspan="11" class="text-center p-4 text-muted">لا توجد مشروعات مطابقة لمعايير البحث والفلترة.</td></tr>`;
         return;
     }
 
@@ -1028,7 +1721,7 @@ function renderMasterTable() {
                 <div class="text-xs text-muted mt-1 text-center font-bold">خطوة ${p.stage} من 8</div>
             </td>
             <td>
-                <span class="stage-pill ${currentStageObj.class}">${currentStageObj.short}</span>
+                <span class="stage-pill ${currentStageObj.class}">${currentLanguage === 'en' ? currentStageObj.shortEn : currentStageObj.short}</span>
             </td>
             <td>
                 <span class="text-xs font-bold ${p.stage === 8 ? 'text-green' : 'text-navy'}">
@@ -1043,6 +1736,9 @@ function renderMasterTable() {
             </td>
             <td class="no-print">
                 <div class="cell-actions">
+                    <button class="btn-icon btn-icon-whatsapp" title="مراسلة العميل عبر WhatsApp" onclick="openWhatsAppModal('${p.id}', 'project')">
+                        <i data-lucide="message-circle"></i>
+                    </button>
                     <button class="btn-icon" title="تحديث وترقية المرحلة" onclick="openAdvanceStageModal('${p.id}')">
                         <i data-lucide="edit-3"></i>
                     </button>
@@ -1067,9 +1763,7 @@ function renderMasterTable() {
     lucide.createIcons();
 }
 
-function applyReportFilters() {
-    renderMasterTable();
-}
+function applyReportFilters() { renderMasterTable(); }
 
 function resetReportFilters() {
     if (document.getElementById('reportSearchInput')) document.getElementById('reportSearchInput').value = '';
@@ -1081,11 +1775,8 @@ function resetReportFilters() {
     renderMasterTable();
 }
 
-function printMasterReport() {
-    window.print();
-}
+function printMasterReport() { window.print(); }
 
-// Quick Stage Advance
 function quickAdvanceStage(projectId) {
     const proj = projects.find(p => p.id === projectId);
     if (!proj) return;
@@ -1108,6 +1799,7 @@ function quickAdvanceStage(projectId) {
         });
 
         saveProjectsData();
+        logAuditEvent("ترقية مرحلة فورية", currentUser?.name || "مدير العمليات", `ترقية المشروع ${proj.id} (${proj.name}) إلى [${nextStageObj.name}]`, "success");
         renderAllViews();
         alert(`✅ تم بنجاح ترقية المشروع ${proj.id} (${proj.name}) إلى المرحلة: ${nextStageObj.name}`);
     }
@@ -1152,11 +1844,7 @@ function openAdvanceStageModal(projectId) {
 
 function handleStageChangeUI(val) {
     const closingNotice = document.getElementById('closingNoticeBox');
-    if (val === '8') {
-        closingNotice.style.display = 'block';
-    } else {
-        closingNotice.style.display = 'none';
-    }
+    if (closingNotice) closingNotice.style.display = (val === '8') ? 'block' : 'none';
 }
 
 function closeAdvanceStageModal() {
@@ -1189,6 +1877,7 @@ function handleAdvanceStageSubmit(e) {
     });
 
     saveProjectsData();
+    logAuditEvent("تحديث مرحلة وتفاصيل", person, `تحديث مرحلة المشروع ${proj.id} إلى [${stObj.name}] مع ملاحظات المتابعة`, "success");
     closeAdvanceStageModal();
     renderAllViews();
     alert(`✅ تم تحديث مرحلة المشروع ${proj.id} بنجاح!`);
@@ -1207,7 +1896,7 @@ function openAddLeadModal() {
     document.getElementById('modalProduct').value = 'شبابيك وأبواب UPVC';
     document.getElementById('modalColor').value = 'أبيض كلاسيك (White)';
     document.getElementById('modalUnits').value = '6 شبابيك';
-    document.getElementById('modalSalesRep').value = (currentUser && currentUser.username === 'fathi' ? 'أ. فتحي' : 'أ. فتحي');
+    document.getElementById('modalSalesRep').value = salesTeam[0]?.name || 'أ. فتحي';
     document.getElementById('modalStage').value = '1';
     
     const d = new Date();
@@ -1283,6 +1972,7 @@ function handleSaveLead(e) {
                 proj.closedDate = today;
             }
         }
+        logAuditEvent("تعديل بيانات مشروع", salesRep, `تعديل المواصفات والبيانات للمشروع ${code} (${name})`, "info");
     } else {
         const newProj = {
             id: code,
@@ -1307,6 +1997,7 @@ function handleSaveLead(e) {
             ]
         };
         projects.unshift(newProj);
+        logAuditEvent("تسجيل مشروع جديد", salesRep, `تسجيل مشروع جديد ${code} للعميل (${name}) وتعيينه للمتابعة`, "success");
     }
 
     saveProjectsData();
@@ -1332,7 +2023,7 @@ function renderFactoryJobCards() {
 
     factoryProjects.forEach((p, idx) => {
         const stIndex = p.factoryStation || (p.stage === 4 ? 1 : (p.stage === 5 ? 5 : (p.stage === 6 ? 9 : 10)));
-        const stObj = FACTORY_STATIONS[stIndex - 1] || FACTORY_STATIONS[0];
+        const stObj = factoryStations[stIndex - 1] || factoryStations[0];
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
@@ -1375,10 +2066,9 @@ function printFactoryJobCard(projectId, jobNo) {
     document.getElementById('prtJobDeliveryDate').textContent = p.deliveryDate || '2026-09-01';
 
     const wrapper = document.getElementById('jobCardPreviewWrapper');
-    if (wrapper) {
-        wrapper.style.display = 'block';
-    }
+    if (wrapper) wrapper.style.display = 'block';
 
+    logAuditEvent("طباعة أمر شغل المصنع", currentUser?.name || "مهندس المصنع", `طباعة بطاقة أمر تشغيل المصنع A4 للمشروع ${p.id} (${jobNo})`, "info");
     switchTab('tab-factory-production');
     window.print();
 }
@@ -1429,6 +2119,7 @@ function printQuotation(quotId) {
     document.getElementById('prtQuotUnits').textContent = q.units;
     document.getElementById('prtQuotStatus').textContent = q.status;
 
+    logAuditEvent("طباعة مقايسة", currentUser?.name || "المبيعات", `طباعة المقايسة الفنية وعرض السعر A4 برقم ${q.id} للعميل (${q.name})`, "info");
     switchTab('tab-quotations');
     window.print();
 }
@@ -1465,6 +2156,7 @@ function handleSaveQuotation(e) {
     quotationsData.unshift(newQuot);
     closeAddQuotationModal();
     renderQuotationsTable();
+    logAuditEvent("حفظ مقايسة", newQuot.salesRep, `حفظ وإصدار المقايسة ${newQuot.id} للعميل (${newQuot.name})`, "success");
     alert(`✅ تم حفظ المقايسة ${newQuot.id} بنجاح!`);
 }
 
@@ -1483,9 +2175,7 @@ function populateContractSelector() {
         select.appendChild(opt);
     });
 
-    if (projects.length > 0) {
-        loadProjectIntoContractForm(projects[0].id);
-    }
+    if (projects.length > 0) loadProjectIntoContractForm(projects[0].id);
 }
 
 function loadProjectIntoContractForm(projectId) {
@@ -1508,6 +2198,7 @@ function loadProjectIntoContractForm(projectId) {
 }
 
 function printContractForm() {
+    logAuditEvent("طباعة عقد", currentUser?.name || "التعاقدات", "طباعة إخطار ونموذج التعاقد المعتمد A4", "info");
     window.print();
 }
 
@@ -1528,12 +2219,13 @@ function saveContractForm() {
         }
         saveProjectsData();
         renderAllViews();
+        logAuditEvent("تأكيد تعاقد", p.salesRep, `تأكيد واعتماد إخطار التعاقد للمشروع ${code} وترحيله لمرحلة تصنيع المصنع`, "success");
         alert(`✅ تم حفظ وتأكيد إخطار التعاقد للمشروع ${code}!`);
     }
 }
 
 // ==========================================
-// HANDOVER & WARRANTY LOGIC
+// HANDOVER, DIGITAL QR CODE & WARRANTY LOGIC
 // ==========================================
 function populateHandoverSelector() {
     const select = document.getElementById('handoverProjectSelector');
@@ -1567,6 +2259,12 @@ function loadHandoverSheet(projectId) {
     document.getElementById('prtHoProduct').textContent = `${p.product} (${p.color})`;
     document.getElementById('prtHoUnits').textContent = p.units;
     document.getElementById('prtHoInstaller').textContent = p.surveyEng || 'م. حسام التركيبات';
+
+    // Inject Dynamic QR Code SVG
+    const qrBox = document.getElementById('prtHoQrCodeBox');
+    if (qrBox) {
+        qrBox.innerHTML = generateDigitalQrSvg(`https://verify.alumex-eg.com/warranty/${p.id}`);
+    }
 }
 
 function viewHandoverSignoff(projectId) {
@@ -1579,10 +2277,10 @@ function viewHandoverSignoff(projectId) {
 }
 
 function printHandoverSignoffSheet() {
+    logAuditEvent("طباعة محضر تقفيل وضمان", currentUser?.name || "مهندس الجودة", "طباعة محضر الاستلام والتقفيل وشهادة الضمان 10 سنوات مع كود QR الرقمي", "success");
     window.print();
 }
 
-// Export Master Report to Excel (via SheetJS)
 function exportMasterReportToExcel() {
     const exportData = projects.map(p => {
         const stObj = PIPELINE_STAGES.find(s => s.id === p.stage) || PIPELINE_STAGES[0];
@@ -1613,8 +2311,9 @@ function exportMasterReportToExcel() {
     const maxProps = Object.keys(exportData[0] || {});
     worksheet['!cols'] = maxProps.map(() => ({ wch: 22 }));
 
-    const filename = `ALUMEX_Decor_Solutions_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
+    const filename = `ALUMEX_Enterprise_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
     XLSX.writeFile(workbook, filename);
+    logAuditEvent("تصدير Excel", currentUser?.name || "المستخدم", "تصدير تقرير تتبع العمليات والمشروعات إلى ملف Excel", "info");
 }
 
 // ==========================================
@@ -1639,9 +2338,9 @@ function renderAnalyticsCharts() {
         charts.funnel = new Chart(ctxFunnel, {
             type: 'bar',
             data: {
-                labels: PIPELINE_STAGES.map(s => s.short),
+                labels: PIPELINE_STAGES.map(s => currentLanguage === 'en' ? s.shortEn : s.short),
                 datasets: [{
-                    label: 'عدد المشروعات',
+                    label: currentLanguage === 'en' ? 'Projects Count' : 'عدد المشروعات',
                     data: funnelCounts,
                     backgroundColor: ['#38bdf8', '#fbbf24', '#c084fc', '#60a5fa', '#fb923c', '#818cf8', '#e879f9', '#34d399'],
                     borderRadius: 6
@@ -1659,7 +2358,7 @@ function renderAnalyticsCharts() {
         });
     }
 
-    // 2. Closed vs Active Projects Ratio
+    // 2. Closed vs Active Ratio
     const closedCount = projects.filter(p => p.stage === 8).length;
     const activeCount = projects.length - closedCount;
     const ctxRatio = document.getElementById('chartClosingRatio');
@@ -1667,7 +2366,7 @@ function renderAnalyticsCharts() {
         charts.ratio = new Chart(ctxRatio, {
             type: 'doughnut',
             data: {
-                labels: ['مغلق ومسلم نهائياً ✅', 'قيد التنفيذ والتشغيل ⚡'],
+                labels: currentLanguage === 'en' ? ['Closed & Handed ✅', 'Active & In Progress ⚡'] : ['مغلق ومسلم نهائياً ✅', 'قيد التنفيذ والتشغيل ⚡'],
                 datasets: [{
                     data: [closedCount, activeCount],
                     backgroundColor: ['#059669', '#2563eb'],
@@ -1729,8 +2428,8 @@ function renderAnalyticsCharts() {
         });
     }
 
-    // 5. Sales Rep & Operations Activity
-    const reps = ['أ. فتحي', 'أ. حسام', 'أ. وائل', 'أ. محمود', 'أ. مريم', 'أ. رحمة'];
+    // 5. Sales Rep Activity
+    const reps = salesTeam.filter(r => r.active).map(r => r.name);
     const closedByRep = reps.map(r => projects.filter(p => p.salesRep === r && p.stage === 8).length);
     const activeByRep = reps.map(r => projects.filter(p => p.salesRep === r && p.stage < 8).length);
 
@@ -1741,8 +2440,8 @@ function renderAnalyticsCharts() {
             data: {
                 labels: reps,
                 datasets: [
-                    { label: 'عمليات تم تقفيلها وتسليمها', data: closedByRep, backgroundColor: '#059669', borderRadius: 4 },
-                    { label: 'عمليات قيد المتابعة والتشغيل', data: activeByRep, backgroundColor: '#2563eb', borderRadius: 4 }
+                    { label: currentLanguage === 'en' ? 'Closed Handed Projects' : 'عمليات تم تقفيلها وتسليمها', data: closedByRep, backgroundColor: '#059669', borderRadius: 4 },
+                    { label: currentLanguage === 'en' ? 'Active Pipeline Projects' : 'عمليات قيد المتابعة والتشغيل', data: activeByRep, backgroundColor: '#2563eb', borderRadius: 4 }
                 ]
             },
             options: {

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ألوميكس للحلول الديكورية والمعمارية | ALUMIX Decor Solutions</title>
+    <title>ألوميكس للحلول الديكورية والمعمارية | ALUMEX Decor Solutions</title>
     <meta name="description" content="البوابة الرسمية لشركة ألوميكس للحلول الديكورية والمعمارية - قطاعات الـ UPVC وشتر الحماية ومواتير Somfy والشيش الحصير">
     
     <!-- Google Fonts: Cairo & Tajawal -->
@@ -35,22 +35,28 @@
             <div class="landing-brand">
                 <img src="assets/logo.png" alt="Alumix Decor Solutions" class="brand-logo-landing" onerror="this.src='logo.png'">
                 <div class="landing-brand-texts">
-                    <h2>ألوميكس للحلول الديكورية والمعمارية</h2>
-                    <span>ALUMIX Decor Solutions • التميز الهندسي المعاصر</span>
+                    <h2 id="landingBrandTitle">ألوميكس للحلول الديكورية والمعمارية</h2>
+                    <span id="landingBrandSubtitle">ALUMEX Decor Solutions • التميز الهندسي المعاصر</span>
                 </div>
             </div>
 
             <nav>
                 <ul class="landing-nav-links">
-                    <li><a href="#heroSection">الرئيسية</a></li>
-                    <li><a href="#productsSection">أنظمتنا ومنتجاتنا</a></li>
-                    <li><a href="#workflowSection">مسار الجودة والتقفيل</a></li>
-                    <li><a href="#guaranteeSection">شهادة الضمان</a></li>
-                    <li><a href="#contactSection">المقر وساعات العمل</a></li>
+                    <li><a href="#heroSection" data-i18n="navHome">الرئيسية</a></li>
+                    <li><a href="#productsSection" data-i18n="navProducts">أنظمتنا ومنتجاتنا</a></li>
+                    <li><a href="#workflowSection" data-i18n="navWorkflow">مسار الجودة والتقفيل</a></li>
+                    <li><a href="#guaranteeSection" data-i18n="navWarranty">شهادة الضمان</a></li>
+                    <li><a href="#contactSection" data-i18n="navContact">المقر وساعات العمل</a></li>
                 </ul>
             </nav>
 
             <div class="landing-nav-actions">
+                <!-- Language Switcher -->
+                <button class="lang-toggle-btn" onclick="toggleLanguage()" title="تبديل اللغة (Arabic / English)">
+                    <i data-lucide="globe" style="width:16px;height:16px;"></i>
+                    <span id="landingLangText">English 🇬🇧</span>
+                </button>
+
                 <!-- Theme Toggle in Landing Header -->
                 <button class="theme-toggle-btn" onclick="toggleTheme()" title="تبديل بين الوضع الفاتح والداكن">
                     <i data-lucide="moon" id="landingThemeIcon"></i>
@@ -59,7 +65,7 @@
 
                 <button class="btn-primary" onclick="openLoginModal()">
                     <i data-lucide="lock"></i>
-                    <span>🔐 تسجيل الدخول للمنظومة</span>
+                    <span data-i18n="btnLoginPortal">🔐 تسجيل الدخول للمنظومة</span>
                 </button>
             </div>
         </header>
@@ -69,25 +75,25 @@
             <div class="hero-container">
                 <div class="hero-pill-badge">
                     <i data-lucide="award" style="width: 16px; height: 16px;"></i>
-                    <span>ALUMIX Decor Solutions • أنظمة معمارية بضمان معتمد 10 سنوات</span>
+                    <span>ALUMEX Decor Solutions • ISO 9001 & DIN Certified Architectural Systems</span>
                 </div>
                 
-                <h1 class="hero-title">
+                <h1 class="hero-title" id="heroMainTitle">
                     رواد تصنيع وتوريد أنظمة <span>الـ UPVC وشتر الحماية ومواتير Somfy</span>
                 </h1>
                 
-                <p class="hero-desc">
+                <p class="hero-desc" id="heroMainDesc">
                     نقدم أرقى الحلول الديكورية والهندسية للعزل الصوتي والحراري التام، مع شتر الحماية المصفح وشيش الحصير الإيطالي، بإدارة مصنع متطورة وتغطية تركيب شاملة في التجمع الخامس وكافة محافظات مصر.
                 </p>
 
                 <div class="hero-actions">
                     <button class="btn-hero-primary" onclick="openLoginModal()">
                         <i data-lucide="log-in"></i>
-                        <span>دخول منظومة متابعة العمليات والمصنع (بوابة الفريق)</span>
+                        <span data-i18n="btnEnterSystem">دخول منظومة متابعة العمليات والمصنع (بوابة الفريق)</span>
                     </button>
                     <a href="#productsSection" class="btn-hero-secondary">
                         <i data-lucide="sparkles"></i>
-                        <span>استعراض أنظمتنا ومنتجاتنا</span>
+                        <span data-i18n="btnExploreProducts">استعراض أنظمتنا ومنتجاتنا</span>
                     </a>
                 </div>
 
@@ -286,19 +292,19 @@
                 <div class="footer-col">
                     <div class="flex items-center gap-2 mb-2">
                         <img src="assets/logo.png" alt="Alumix Logo" style="height: 38px; background: #fff; padding: 2px 6px; border-radius: 4px;" onerror="this.src='logo.png'">
-                        <h4 style="margin: 0;">ألوميكس للحلول الديكورية والمعمارية</h4>
+                        <h4 style="margin: 0;" id="footerBrandName">ألوميكس للحلول الديكورية والمعمارية</h4>
                     </div>
                     <p>الشركة الرائدة في تصنيع وتوريد وتركيب قطاعات الـ UPVC وشتر الحماية والشيش الحصير بأحدث خطوط الإنتاج الآلية في مصر.</p>
                 </div>
                 <div class="footer-col">
                     <h4>الإدارة والمصنع</h4>
-                    <p>📍 <strong>التجمع الخامس - القاهرة الجديدة - الحي الثاني (بجوار شركة الكهرباء)</strong></p>
-                    <p>📞 الخط الساخن والمبيعات: 01012345678</p>
-                    <p>✉️ البريد الإلكتروني: info@alumix-eg.com</p>
+                    <p>📍 <strong id="footerAddress">التجمع الخامس - القاهرة الجديدة - الحي الثاني (بجوار شركة الكهرباء)</strong></p>
+                    <p>📞 الخط الساخن والمبيعات: <span id="footerPhone">01012345678</span></p>
+                    <p>✉️ البريد الإلكتروني: <span id="footerEmail">info@alumex-eg.com</span></p>
                 </div>
                 <div class="footer-col">
                     <h4>ساعات العمل الرسمية</h4>
-                    <p>⏰ <strong>السبت إلى الخميس: من 10:00 صباحاً إلى 6:00 مساءً</strong></p>
+                    <p>⏰ <strong id="footerHours">السبت إلى الخميس: من 10:00 صباحاً إلى 6:00 مساءً</strong></p>
                     <p>المصنع وخطوط الإنتاج: تعمل بورديات تشغيلية لتسليم المشروعات في مواعيدها المحددة.</p>
                 </div>
                 <div class="footer-col">
@@ -312,7 +318,7 @@
             </div>
             <div class="footer-bottom">
                 <span>جميع الحقوق محفوظة © 2026 لشركة ألوميكس للحلول الديكورية والمعمارية (ALUMEX Decor Solutions)</span>
-                <span>المقر: التجمع الخامس - الحي الثاني (شركة الكهرباء) • الإصدار v4.0</span>
+                <span>المقر: التجمع الخامس - الحي الثاني (شركة الكهرباء) • الإصدار Global Enterprise v5.0</span>
             </div>
         </footer>
 
@@ -328,8 +334,8 @@
                     <i data-lucide="x"></i>
                 </button>
                 <img src="assets/logo.png" alt="Alumix" class="brand-logo-login" onerror="this.src='logo.png'">
-                <h3>بوابة منظومة ألوميكس</h3>
-                <p>ALUMEX Decor Solutions • Operations & ERP</p>
+                <h3>بوابة منظومة ألوميكس العالمية</h3>
+                <p>ALUMEX Decor Solutions • Global ERP Portal</p>
             </div>
 
             <div class="login-card-body">
@@ -379,7 +385,7 @@
                 <div class="sidebar-brand">
                     <img src="assets/logo.png" alt="Alumix" class="brand-logo-sidebar" onerror="this.src='logo.png'">
                     <div>
-                        <h2 class="sidebar-brand-title">ألوميكس للديكور</h2>
+                        <h2 class="sidebar-brand-title">ألوميكس العالمية</h2>
                         <span class="sidebar-brand-subtitle">ALUMEX Decor Solutions</span>
                     </div>
                 </div>
@@ -401,7 +407,7 @@
                             <a class="sidebar-item active" data-tab="tab-dashboard" onclick="switchTab('tab-dashboard')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="layout-dashboard"></i>
-                                    <span>لوحة التحكم وقمع العمليات</span>
+                                    <span data-i18n="tabDashboard">لوحة التحكم وقمع العمليات</span>
                                 </div>
                             </a>
                         </li>
@@ -409,7 +415,7 @@
                             <a class="sidebar-item" data-tab="tab-social-crm" onclick="switchTab('tab-social-crm')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="share-2"></i>
-                                    <span>السوشيال ميديا والسيلز CRM</span>
+                                    <span data-i18n="tabSocialCRM">السوشيال ميديا والسيلز CRM</span>
                                 </div>
                                 <span class="sidebar-badge sidebar-badge-gold" id="badgeSocialLeads">0</span>
                             </a>
@@ -418,7 +424,7 @@
                             <a class="sidebar-item" data-tab="tab-master-report" onclick="switchTab('tab-master-report')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="clipboard-list"></i>
-                                    <span>تقرير المتابعة والتقفيل</span>
+                                    <span data-i18n="tabMasterReport">تقرير المتابعة والتقفيل</span>
                                 </div>
                                 <span class="sidebar-badge" id="badgeTotalProjects">0</span>
                             </a>
@@ -427,7 +433,23 @@
                             <a class="sidebar-item" data-tab="tab-factory-production" onclick="switchTab('tab-factory-production')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="factory"></i>
-                                    <span>أوامر تشغيل المصنع (10 محطات)</span>
+                                    <span data-i18n="tabFactory">أوامر تشغيل المصنع (10 محطات)</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-item" data-tab="tab-visualizer" onclick="switchTab('tab-visualizer')">
+                                <div class="sidebar-item-content">
+                                    <i data-lucide="sparkles"></i>
+                                    <span data-i18n="tabVisualizer">محاكي الأنظمة والتشطيبات 🏗️</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-item" data-tab="tab-calculator" onclick="switchTab('tab-calculator')">
+                                <div class="sidebar-item-content">
+                                    <i data-lucide="calculator"></i>
+                                    <span data-i18n="tabCalculator">حاسبة المقايسات الفورية ⚡</span>
                                 </div>
                             </a>
                         </li>
@@ -435,7 +457,7 @@
                             <a class="sidebar-item" data-tab="tab-quotations" onclick="switchTab('tab-quotations')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="file-spreadsheet"></i>
-                                    <span>المقايسات وعروض الأسعار</span>
+                                    <span data-i18n="tabQuotations">المقايسات وعروض الأسعار</span>
                                 </div>
                             </a>
                         </li>
@@ -443,7 +465,7 @@
                             <a class="sidebar-item" data-tab="tab-contract-form" onclick="switchTab('tab-contract-form')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="file-text"></i>
-                                    <span>فورمة إخطار التعاقد</span>
+                                    <span data-i18n="tabContracts">فورمة إخطار التعاقد</span>
                                 </div>
                             </a>
                         </li>
@@ -451,7 +473,15 @@
                             <a class="sidebar-item" data-tab="tab-handovers" onclick="switchTab('tab-handovers')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="shield-check"></i>
-                                    <span>محاضر الاستلام والضمان</span>
+                                    <span data-i18n="tabHandovers">محاضر الاستلام والضمان</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-item" data-tab="tab-iso-audit" onclick="switchTab('tab-iso-audit')">
+                                <div class="sidebar-item-content">
+                                    <i data-lucide="shield"></i>
+                                    <span data-i18n="tabIsoAudit">معايير الجودة والتدقيق الأمني 🛡️</span>
                                 </div>
                             </a>
                         </li>
@@ -459,7 +489,15 @@
                             <a class="sidebar-item" data-tab="tab-analytics" onclick="switchTab('tab-analytics')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="bar-chart-3"></i>
-                                    <span>تحليلات الأداء والمدد</span>
+                                    <span data-i18n="tabAnalytics">تحليلات الأداء والمدد</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-item" data-tab="tab-settings" onclick="switchTab('tab-settings')">
+                                <div class="sidebar-item-content">
+                                    <i data-lucide="settings"></i>
+                                    <span data-i18n="tabSettings">إعدادات المنظومة ⚙️</span>
                                 </div>
                             </a>
                         </li>
@@ -475,7 +513,7 @@
                 </button>
                 <button class="sidebar-action-btn btn-sidebar-logout" onclick="performLogout()">
                     <i data-lucide="log-out"></i>
-                    <span>تسجيل الخروج</span>
+                    <span data-i18n="btnLogout">تسجيل الخروج</span>
                 </button>
             </div>
         </aside>
@@ -493,22 +531,31 @@
                 </div>
 
                 <div class="header-actions-group">
+                    <!-- Language Switcher in App Header -->
+                    <button class="lang-toggle-btn" onclick="toggleLanguage()" title="تبديل اللغة (Arabic / English)">
+                        <i data-lucide="globe" style="width:15px;height:15px;"></i>
+                        <span id="appLangText">English 🇬🇧</span>
+                    </button>
+
+                    <!-- Multi-Currency Selector -->
+                    <select id="currencySelector" class="form-control text-xs" style="width:auto; font-weight:bold;" onchange="handleCurrencyChange(this.value)">
+                        <option value="EGP">EGP (ج.م) 🇪🇬</option>
+                        <option value="USD">USD ($) 🇺🇸</option>
+                        <option value="SAR">SAR (ر.س) 🇸🇦</option>
+                        <option value="AED">AED (د.إ) 🇦🇪</option>
+                        <option value="EUR">EUR (€) 🇪🇺</option>
+                    </select>
+
                     <div class="system-badge">
                         <i data-lucide="check-circle" style="color:var(--emerald);"></i>
-                        <span>مقفلة: </span>
+                        <span data-i18n="badgeClosed">مقفلة: </span>
                         <strong id="headerClosedCount">0</strong>
                     </div>
 
                     <div class="system-badge">
                         <i data-lucide="activity" style="color:var(--brand-blue);"></i>
-                        <span>جارية: </span>
+                        <span data-i18n="badgeActive">جارية: </span>
                         <strong id="headerActiveCount">0</strong>
-                    </div>
-
-                    <div class="system-badge">
-                        <i data-lucide="share-2" style="color:var(--brand-gold);"></i>
-                        <span>عملاء السوشيال: </span>
-                        <strong id="headerSocialCount">0</strong>
                     </div>
 
                     <!-- Theme Toggle in Header -->
@@ -518,12 +565,12 @@
 
                     <button class="btn-secondary btn-sm" onclick="openAddSocialLeadModal()">
                         <i data-lucide="plus-circle"></i>
-                        <span>+ عميل سوشيال ميديا</span>
+                        <span>+ عميل سوشيال</span>
                     </button>
 
                     <button class="btn-primary btn-sm" onclick="openAddLeadModal()">
                         <i data-lucide="user-plus"></i>
-                        <span>تسجيل مشروع جديد</span>
+                        <span>تسجيل مشروع</span>
                     </button>
                 </div>
             </header>
@@ -674,13 +721,6 @@
                                 <label>مسؤول المبيعات المعين:</label>
                                 <select id="filterLeadRep" class="form-control" onchange="applySocialLeadsFilters()">
                                     <option value="ALL">جميع مسؤولي المبيعات</option>
-                                    <option value="أ. فتحي">أ. فتحي</option>
-                                    <option value="أ. حسام">أ. حسام</option>
-                                    <option value="أ. وائل">أ. وائل</option>
-                                    <option value="أ. محمود">أ. محمود</option>
-                                    <option value="أ. مريم">أ. مريم</option>
-                                    <option value="أ. رحمة">أ. رحمة</option>
-                                    <option value="UNASSIGNED">غير معين (بانتظار التوزيع)</option>
                                 </select>
                             </div>
                         </div>
@@ -784,12 +824,6 @@
                                 <label>مسؤول المبيعات / المتابع:</label>
                                 <select id="filterSalesRep" class="form-control" onchange="applyReportFilters()">
                                     <option value="ALL">جميع المسؤولين</option>
-                                    <option value="أ. فتحي">أ. فتحي</option>
-                                    <option value="أ. حسام">أ. حسام</option>
-                                    <option value="أ. وائل">أ. وائل</option>
-                                    <option value="أ. محمود">أ. محمود</option>
-                                    <option value="أ. مريم">أ. مريم</option>
-                                    <option value="أ. رحمة">أ. رحمة</option>
                                 </select>
                             </div>
 
@@ -866,7 +900,7 @@
                                         <th>المرحلة الحالية</th>
                                         <th>موعد التسليم</th>
                                         <th>حالة التقفيل</th>
-                                        <th class="no-print">إجراءات ومحاضر</th>
+                                        <th class="no-print">إجراءات وواتساب</th>
                                     </tr>
                                 </thead>
                                 <tbody id="masterReportTableBody">
@@ -929,9 +963,9 @@
                                 <div class="doc-header-right">
                                     <img src="assets/logo.png" alt="Alumix Logo" class="brand-logo-print" onerror="this.src='logo.png'">
                                     <div>
-                                        <span class="doc-company-title-main">شركة ألوميكس للحلول الديكورية والمعمارية</span>
+                                        <span class="doc-company-title-main" id="prtJobDocCompanyName">شركة ألوميكس للحلول الديكورية والمعمارية</span>
                                         <span class="doc-company-subtitle">ALUMEX Decor Solutions • مصنع الـ UPVC والشتر</span>
-                                        <small style="color: #64748b; font-size: 0.72rem; display: block;">المقر والمصنع: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
+                                        <small style="color: #64748b; font-size: 0.72rem; display: block;" id="prtJobDocAddress">المقر والمصنع: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
                                     </div>
                                 </div>
                                 <div class="doc-header-left">
@@ -990,11 +1024,219 @@
 
                             <div class="doc-footer-classic-note">
                                 <span>ألوميكس للحلول الديكورية والمعمارية • ALUMEX Decor Solutions</span>
-                                <span>ساعات العمل: السبت إلى الخميس (10 ص - 6 م) • هاتف: 01012345678</span>
+                                <span id="prtJobDocFooterHours">ساعات العمل: السبت إلى الخميس (10 ص - 6 م) • هاتف: 01012345678</span>
                             </div>
                         </div>
                     </div>
 
+                </section>
+
+                <!-- ========================================== -->
+                <!-- TAB: INTERACTIVE 3D PRODUCT VISUALIZER -->
+                <!-- ========================================== -->
+                <section id="tab-visualizer" class="tab-pane">
+                    <div class="visualizer-card no-print">
+                        <div class="panel-header" style="border:none; padding:0 0 1rem 0;">
+                            <div class="panel-title-wrap">
+                                <i data-lucide="sparkles" class="panel-icon text-blue"></i>
+                                <h3 class="panel-title">محاكي الأنظمة والتشطيبات التفاعلي (Interactive 3D Configurator)</h3>
+                            </div>
+                            <span class="badge-neutral" style="background:#eff6ff; color:#2563eb; font-weight:bold;">مواتير Somfy الفرنسية الذكية</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <!-- Visualizer Stage -->
+                            <div class="visualizer-display-stage">
+                                <div class="window-simulator-frame" id="simWindowFrame">
+                                    <div class="shutter-top-box">SOMFY MOTORIZED SHUTTER</div>
+                                    <div class="shutter-curtain-slats" id="simShutterCurtain"></div>
+                                    <div class="window-glass-sash" id="simGlassSash">
+                                        <div class="window-handle-knob"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Controls & Options -->
+                            <div>
+                                <h4 class="font-bold text-navy mb-2">1. اختيار لون وتشطيب قطاع الـ UPVC:</h4>
+                                <div class="visualizer-palette-grid">
+                                    <button type="button" class="palette-swatch-btn active" onclick="setSimColor('#ffffff', 'أبيض كلاسيك ناصع', this)">
+                                        <span class="swatch-color-circle" style="background:#ffffff;"></span>
+                                        <span>أبيض كلاسيك</span>
+                                    </button>
+                                    <button type="button" class="palette-swatch-btn" onclick="setSimColor('#f5f5dc', 'بيج كافيه كريمي', this)">
+                                        <span class="swatch-color-circle" style="background:#f5f5dc;"></span>
+                                        <span>بيج كافيه</span>
+                                    </button>
+                                    <button type="button" class="palette-swatch-btn" onclick="setSimColor('#334155', 'رمادي مودرن أنثراسيت', this)">
+                                        <span class="swatch-color-circle" style="background:#334155;"></span>
+                                        <span>رمادي مودرن</span>
+                                    </button>
+                                    <button type="button" class="palette-swatch-btn" onclick="setSimColor('#5c3a21', 'خشابي ماهوجني ذهبي', this)">
+                                        <span class="swatch-color-circle" style="background:#5c3a21;"></span>
+                                        <span>خشابي ماهوجني</span>
+                                    </button>
+                                </div>
+
+                                <h4 class="font-bold text-navy mt-4 mb-2">2. تجربة الحركة الميكانيكية والتشغيل:</h4>
+                                <div class="flex items-center gap-3 mb-3">
+                                    <button class="btn-primary btn-sm" onclick="toggleSimWindowSash()">
+                                        <i data-lucide="maximize-2"></i>
+                                        <span id="btnSimSashText">فتح الشباك السحاب</span>
+                                    </button>
+                                    <button class="btn-secondary btn-sm" onclick="toggleSimShutter()">
+                                        <i data-lucide="shield"></i>
+                                        <span id="btnSimShutterText">إنزال شتر Somfy ⬇️</span>
+                                    </button>
+                                </div>
+
+                                <div class="p-3 bg-subtle border rounded text-xs text-muted mt-3">
+                                    <strong class="text-navy block mb-1">المواصفات المختارة حالياً في المحاكي:</strong>
+                                    • القطاع: <span id="simSelectedColorText" class="font-bold text-blue">أبيض كلاسيك ناصع</span> (سمك 70مم 5 غرف عزل).<br>
+                                    • الزجاج: دبل عازل للصوت 24مم مع غاز الأرجون.<br>
+                                    • الموتور: Somfy RTS فرنسي أصلي مع ريموت كنترول.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- TAB: SMART PRICING & QUOTATION CALCULATOR -->
+                <!-- ========================================== -->
+                <section id="tab-calculator" class="tab-pane">
+                    <div class="panel-card mb-4 no-print">
+                        <div class="panel-header">
+                            <div class="panel-title-wrap">
+                                <i data-lucide="calculator" class="panel-icon text-blue"></i>
+                                <h3 class="panel-title">آلة حاسبة التسعير السريع وتوليد المقايسات (Smart Pricing Engine)</h3>
+                            </div>
+                            <span class="badge-neutral">حساب فوري للمساحة بالمتر المربع ومواتير Somfy</span>
+                        </div>
+                    </div>
+
+                    <div class="calc-grid no-print">
+                        <!-- Calculator Inputs -->
+                        <div class="calc-box">
+                            <h4 class="font-bold text-navy mb-3 flex items-center gap-2">
+                                <i data-lucide="sliders" class="text-blue" style="width: 18px; height: 18px;"></i>
+                                <span>1. تحديد مواصفات النظام والوحدات:</span>
+                            </h4>
+
+                            <div class="form-row-grid">
+                                <div class="form-field">
+                                    <label>اسم العميل / المشروع</label>
+                                    <input type="text" id="calcClientName" class="form-control" placeholder="أ. فلان الفلاني" value="عميل تجريبي">
+                                </div>
+                                <div class="form-field">
+                                    <label>رقم هاتف العميل</label>
+                                    <input type="text" id="calcClientPhone" class="form-control" placeholder="010XXXXXXXX" value="01012345678">
+                                </div>
+                            </div>
+
+                            <div class="form-row-grid">
+                                <div class="form-field">
+                                    <label>نوع القطاع والنظام المطلوب</label>
+                                    <select id="calcProfileType" class="form-control" onchange="runLiveCalculation()">
+                                        <option value="upvc_60_turkish" data-price="2800">قطاع UPVC تركي 60مم عازل (2,800 ج/م²)</option>
+                                        <option value="upvc_70_german" data-price="3800">قطاع UPVC ألماني 70مم 5 غرف (3,800 ج/م²)</option>
+                                        <option value="shutter_motor" data-price="2200">شتر حماية ألومنيوم مصفح (2,200 ج/م²)</option>
+                                        <option value="combo_system" data-price="4600">نظام كومبو مدمج (UPVC + شتر) (4,600 ج/م²)</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label>نوع الزجاج وعزل السيليكون</label>
+                                    <select id="calcGlassType" class="form-control" onchange="runLiveCalculation()">
+                                        <option value="double_clear_24" data-price="650">زجاج دبل عازل 24مم شفاف (650 ج/م²)</option>
+                                        <option value="double_tinted_24" data-price="850">زجاج دبل فاميه عاكس للحرارة (850 ج/م²)</option>
+                                        <option value="single_clear_6" data-price="350">زجاج سنجل 6مم شفاف (350 ج/م²)</option>
+                                        <option value="georgian_bar" data-price="1100">زجاج دبل مع جورجيان بار ديكوري (1,100 ج/م²)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row-grid">
+                                <div class="form-field">
+                                    <label>مواتير الشتر الفرنسية (Somfy)</label>
+                                    <select id="calcMotorType" class="form-control" onchange="runLiveCalculation()">
+                                        <option value="none" data-price="0">بدون مواتير (تشغيل يدوي / شبابيك عادية)</option>
+                                        <option value="somfy_rts_remote" data-price="4200">موتور Somfy فرنسي أصلي + ريموت كنترول (4,200 ج/للوحدة)</option>
+                                        <option value="somfy_switch" data-price="3200">موتور Somfy فرنسي + مفتاح جداري (3,200 ج/للوحدة)</option>
+                                        <option value="somfy_smart_io" data-price="5500">موتور Somfy Smart Home الذكي (5,500 ج/للوحدة)</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label>لون وتشطيب القطاع</label>
+                                    <select id="calcProfileColor" class="form-control">
+                                        <option value="أبيض كلاسيك">أبيض كلاسيك (White)</option>
+                                        <option value="بيج كافيه">بيج كافيه (Beige)</option>
+                                        <option value="خشابي ماهوجني">خشابي ماهوجني (Wood Grain)</option>
+                                        <option value="رمادي مودرن">رمادي مودرن (Anthracite)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <h4 class="font-bold text-navy mt-3 mb-2 flex items-center gap-2">
+                                <i data-lucide="ruler" class="text-blue" style="width: 18px; height: 18px;"></i>
+                                <span>2. الأبعاد الهندسية والكمية:</span>
+                            </h4>
+
+                            <div class="form-row-grid">
+                                <div class="form-field">
+                                    <label>متوسط العرض (سم)</label>
+                                    <input type="number" id="calcWidth" class="form-control" value="120" min="40" max="400" oninput="runLiveCalculation()">
+                                </div>
+                                <div class="form-field">
+                                    <label>متوسط الارتفاع (سم)</label>
+                                    <input type="number" id="calcHeight" class="form-control" value="140" min="40" max="400" oninput="runLiveCalculation()">
+                                </div>
+                            </div>
+
+                            <div class="form-row-grid">
+                                <div class="form-field">
+                                    <label>عدد الوحدات المطلوبة</label>
+                                    <input type="number" id="calcUnitsCount" class="form-control" value="6" min="1" max="100" oninput="runLiveCalculation()">
+                                </div>
+                                <div class="form-field">
+                                    <label>خصم مبيعات خاص (%)</label>
+                                    <input type="number" id="calcDiscount" class="form-control" value="5" min="0" max="30" oninput="runLiveCalculation()">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Costing Summary -->
+                        <div class="calc-summary-card">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-xs text-muted font-bold" style="color: #94a3b8;">ملخص المقايسة التقديرية</span>
+                                    <span class="badge-neutral" style="background: rgba(255,255,255,0.1); color:#38bdf8;">ALUMEX Pricing Engine</span>
+                                </div>
+
+                                <span class="text-xs text-light block">إجمالي السعر التقديري الشامل:</span>
+                                <div class="calc-price-big" id="calcFinalPrice">0 ج.م</div>
+                                <small class="text-xs text-muted block" style="color:#94a3b8;">يشمل التوريد والتركيب والتشغيل وضمان 10 سنوات</small>
+
+                                <ul class="calc-breakdown-list">
+                                    <li><span>إجمالي المساحة بالمتر المربع:</span> <strong id="calcTotalM2">0 م²</strong></li>
+                                    <li><span>تكلفة القطاعات والهياكل:</span> <strong id="calcProfileCost">0 ج.م</strong></li>
+                                    <li><span>تكلفة الزجاج المزدوج والسيليكون:</span> <strong id="calcGlassCost">0 ج.م</strong></li>
+                                    <li><span>تكلفة مواتير Somfy والشتر:</span> <strong id="calcMotorsCost">0 ج.م</strong></li>
+                                    <li><span>قيمة الخصم المعتمد:</span> <strong id="calcDiscountAmount" style="color:#34d399;">- 0 ج.م</strong></li>
+                                </ul>
+                            </div>
+
+                            <div class="flex flex-col gap-2 mt-4">
+                                <button class="btn-primary" style="width: 100%;" onclick="convertCalcToQuotation()">
+                                    <i data-lucide="file-plus"></i>
+                                    <span>تحويل المقايسة وإصدار عرض سعر معتمد للعميل 📄</span>
+                                </button>
+                                <button class="btn-whatsapp" style="width: 100%;" onclick="openWhatsAppForCalculator()">
+                                    <i data-lucide="message-circle"></i>
+                                    <span>إرسال تفاصيل المقايسة للعميل عبر WhatsApp 💬</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- ========================================== -->
@@ -1043,9 +1285,9 @@
                                 <div class="doc-header-right">
                                     <img src="assets/logo.png" alt="Alumix Logo" class="brand-logo-print" onerror="this.src='logo.png'">
                                     <div>
-                                        <span class="doc-company-title-main">شركة ألوميكس للحلول الديكورية والمعمارية</span>
+                                        <span class="doc-company-title-main" id="prtQuotDocCompanyName">شركة ألوميكس للحلول الديكورية والمعمارية</span>
                                         <span class="doc-company-subtitle">ALUMEX Decor Solutions • قطاع الدراسات والمقايسات</span>
-                                        <small style="color: #64748b; font-size: 0.72rem; display: block;">المقر: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
+                                        <small style="color: #64748b; font-size: 0.72rem; display: block;" id="prtQuotDocAddress">المقر: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
                                     </div>
                                 </div>
                                 <div class="doc-header-left">
@@ -1087,7 +1329,7 @@
                                 <i data-lucide="award" class="warranty-seal-icon"></i>
                                 <div class="warranty-seal-text">
                                     <h4>الضمان والاشتراطات الفنية المعتمدة من ألوميكس (ALUMEX Standards)</h4>
-                                    <p>• ضمان 10 سنوات على قطاعات الـ UPVC ضد عيوب الصناعة وعزل الأتربة والماء.<br>• ضمان 5 سنوات على مواتير الشتر الفرنسية Somfy الأصلية.<br>• يشمل العرض التوريد والتركيب والتشغيل التام بالموقع بأيدي مهندسين وفنيين معتمدين.</p>
+                                    <p id="prtQuotWarrantyDesc">• ضمان 10 سنوات على قطاعات الـ UPVC ضد عيوب الصناعة وعزل الأتربة والماء.<br>• ضمان 5 سنوات على مواتير الشتر الفرنسية Somfy الأصلية.<br>• يشمل العرض التوريد والتركيب والتشغيل التام بالموقع بأيدي مهندسين وفنيين معتمدين.</p>
                                 </div>
                             </div>
 
@@ -1108,7 +1350,7 @@
 
                             <div class="doc-footer-classic-note">
                                 <span>ألوميكس للحلول الديكورية والمعمارية • ALUMEX Decor Solutions</span>
-                                <span>ساعات العمل: السبت إلى الخميس (10 ص - 6 م) • هاتف: 01012345678</span>
+                                <span id="prtQuotDocFooterHours">ساعات العمل: السبت إلى الخميس (10 ص - 6 م) • هاتف: 01012345678</span>
                             </div>
                         </div>
                     </div>
@@ -1145,9 +1387,9 @@
                             <div class="doc-header-right">
                                 <img src="assets/logo.png" alt="Alumix Logo" class="brand-logo-print" onerror="this.src='logo.png'">
                                 <div>
-                                    <span class="doc-company-title-main">شركة ألوميكس للحلول الديكورية والمعمارية</span>
+                                    <span class="doc-company-title-main" id="prtContractDocCompanyName">شركة ألوميكس للحلول الديكورية والمعمارية</span>
                                     <span class="doc-company-subtitle">ALUMEX Decor Solutions • عقود التوريد والتركيبات</span>
-                                    <small style="color: #64748b; font-size: 0.72rem; display: block;">المقر: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
+                                    <small style="color: #64748b; font-size: 0.72rem; display: block;" id="prtContractDocAddress">المقر: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
                                 </div>
                             </div>
                             <div class="doc-header-left">
@@ -1240,7 +1482,7 @@
 
                         <div class="doc-footer-classic-note">
                             <span>ألوميكس للحلول الديكورية والمعمارية • ALUMEX Decor Solutions</span>
-                            <span>ساعات العمل: السبت إلى الخميس (10 ص - 6 م) • هاتف: 01012345678</span>
+                            <span id="prtContractDocFooterHours">ساعات العمل: السبت إلى الخميس (10 ص - 6 م) • هاتف: 01012345678</span>
                         </div>
                     </div>
                 </section>
@@ -1275,23 +1517,29 @@
                                 <div class="doc-header-right">
                                     <img src="assets/logo.png" alt="Alumix Logo" class="brand-logo-print" onerror="this.src='logo.png'">
                                     <div>
-                                        <span class="doc-company-title-main">شركة ألوميكس للحلول الديكورية والمعمارية</span>
+                                        <span class="doc-company-title-main" id="prtHoDocCompanyName">شركة ألوميكس للحلول الديكورية والمعمارية</span>
                                         <span class="doc-company-subtitle">ALUMEX Decor Solutions • قطاع الجودة والتسليم الميداني</span>
-                                        <small style="color: #64748b; font-size: 0.72rem; display: block;">المقر والمصنع: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
+                                        <small style="color: #64748b; font-size: 0.72rem; display: block;" id="prtHoDocAddress">المقر والمصنع: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
                                     </div>
                                 </div>
-                                <div class="doc-header-left">
-                                    <div class="doc-meta-item">
-                                        <span class="doc-meta-label">رقم محضر التقفيل:</span>
-                                        <strong class="text-navy" id="prtHoNumber">HO-2026-101</strong>
+                                <div class="doc-header-left flex items-center gap-3">
+                                    <div>
+                                        <div class="doc-meta-item">
+                                            <span class="doc-meta-label">رقم محضر التقفيل:</span>
+                                            <strong class="text-navy" id="prtHoNumber">HO-2026-101</strong>
+                                        </div>
+                                        <div class="doc-meta-item">
+                                            <span class="doc-meta-label">كود المشروع:</span>
+                                            <strong class="text-blue" id="prtHoCode">ALX-101</strong>
+                                        </div>
+                                        <div class="doc-meta-item">
+                                            <span class="doc-meta-label">تاريخ التسليم النهائي:</span>
+                                            <strong id="prtHoDate">2026-08-20</strong>
+                                        </div>
                                     </div>
-                                    <div class="doc-meta-item">
-                                        <span class="doc-meta-label">كود المشروع:</span>
-                                        <strong class="text-blue" id="prtHoCode">ALX-101</strong>
-                                    </div>
-                                    <div class="doc-meta-item">
-                                        <span class="doc-meta-label">تاريخ التسليم النهائي:</span>
-                                        <strong id="prtHoDate">2026-08-20</strong>
+                                    <!-- Digital QR Code for Warranty Verification -->
+                                    <div class="digital-qr-box" id="prtHoQrCodeBox">
+                                        <!-- Dynamic QR SVG generated by JS -->
                                     </div>
                                 </div>
                             </div>
@@ -1339,7 +1587,7 @@
                                     <tr>
                                         <td>1</td>
                                         <td>سلامة الهياكل والقطاعات وخلوها من الخدوش أو العيوب</td>
-                                        <td>مطابق للمواصفات الألمانية والتركية</td>
+                                        <td>مطابق للمواصفات الألمانية DIN 7716 و EN 12608</td>
                                         <td><span class="font-bold text-green">✅ سليم ومطابق</span></td>
                                         <td>تم فحص الأسطح والتغليف</td>
                                     </tr>
@@ -1355,7 +1603,7 @@
                                         <td>سلاسة حركة السكك والمفصلات والكوالين والمقابض</td>
                                         <td>حركة ناعمة وإغلاق محكم</td>
                                         <td><span class="font-bold text-green">✅ سليم ومطابق</span></td>
-                                        <td>إكسسوارات أصلية</td>
+                                        <td>إكسسوارات أوروبية أصلية</td>
                                     </tr>
                                     <tr>
                                         <td>4</td>
@@ -1367,7 +1615,7 @@
                                     <tr>
                                         <td>5</td>
                                         <td>فحص مواتير الشتر والريموت كنترول وحساسات الأمان</td>
-                                        <td>مواتير Somfy الأصلية</td>
+                                        <td>مواتير Somfy الأصلية (فرنسا)</td>
                                         <td><span class="font-bold text-green">✅ سليم ومطابق</span></td>
                                         <td>تمت تجربة فتح وغلق الشتر</td>
                                     </tr>
@@ -1378,8 +1626,8 @@
                             <div class="warranty-seal-box">
                                 <i data-lucide="award" class="warranty-seal-icon"></i>
                                 <div class="warranty-seal-text">
-                                    <h4>شهادة الضمان الرسمي المعتمد من ألوميكس (ALUMEX Warranty)</h4>
-                                    <p>تضمن الشركة قطاعات الـ UPVC لمدة <strong>10 سنوات كاملة</strong> ضد عيوب الصناعة أو تغير اللون أو التسريب، وتضمن مواتير الشتر والإكسسوارات لمدة <strong>5 سنوات كاملة</strong> مع خدمة الدعم والصيانة السريعة.</p>
+                                    <h4>شهادة الضمان الرقمي المعتمد من ألوميكس (ALUMEX Certified Warranty)</h4>
+                                    <p id="prtHoWarrantyDesc">تضمن الشركة قطاعات الـ UPVC لمدة <strong>10 سنوات كاملة</strong> ضد عيوب الصناعة أو تغير اللون أو التسريب، وتضمن مواتير الشتر والإكسسوارات لمدة <strong>5 سنوات كاملة</strong> مع خدمة الدعم والصيانة السريعة.</p>
                                 </div>
                             </div>
 
@@ -1414,11 +1662,77 @@
 
                             <div class="doc-footer-classic-note">
                                 <span>ألوميكس للحلول الديكورية والمعمارية • ALUMEX Decor Solutions</span>
-                                <span>المقر: التجمع الخامس - الحي الثاني (شركة الكهرباء) • هاتف: 01012345678</span>
+                                <span id="prtHoDocFooterHours">المقر: التجمع الخامس - الحي الثاني (شركة الكهرباء) • هاتف: 01012345678</span>
                             </div>
                         </div>
                     </div>
 
+                </section>
+
+                <!-- ========================================== -->
+                <!-- TAB: ISO STANDARDS & SECURITY AUDIT TRAIL -->
+                <!-- ========================================== -->
+                <section id="tab-iso-audit" class="tab-pane">
+                    <div class="panel-card mb-4 no-print">
+                        <div class="panel-header">
+                            <div class="panel-title-wrap">
+                                <i data-lucide="shield-check" class="panel-icon text-blue"></i>
+                                <h3 class="panel-title">مصفوفة المعايير الدولية وسجل التدقيق الأمني المباشر (ISO Standards & Audit Feed)</h3>
+                            </div>
+                            <span class="badge-neutral" style="background:#ecfdf5; color:#059669; font-weight:bold;">ISO 9001:2015 & DIN Certified</span>
+                        </div>
+                    </div>
+
+                    <!-- ISO Standards Matrix -->
+                    <div class="iso-standards-grid no-print">
+                        <div class="iso-card">
+                            <div class="iso-icon-wrap"><i data-lucide="award"></i></div>
+                            <div>
+                                <h4>ISO 9001:2015 Certified</h4>
+                                <p>نظام إدارة ومراقبة الجودة المعتمد دولياً لجميع خطوط الإنتاج والتقطيع واللحام بالمصنع.</p>
+                            </div>
+                        </div>
+
+                        <div class="iso-card">
+                            <div class="iso-icon-wrap"><i data-lucide="shield"></i></div>
+                            <div>
+                                <h4>DIN 7716 (German Standard)</h4>
+                                <p>معايير كاوتش العزل EPDM الألماني المقاوم لتسريب الهواء والمياه والأشعة فوق البنفسجية.</p>
+                            </div>
+                        </div>
+
+                        <div class="iso-card">
+                            <div class="iso-icon-wrap"><i data-lucide="layers"></i></div>
+                            <div>
+                                <h4>EN 12608 European Class A</h4>
+                                <p>مطابقة قطاعات الـ UPVC للسمك القياسي والجدران الخارجية العازلة للصوت والحرارة.</p>
+                            </div>
+                        </div>
+
+                        <div class="iso-card">
+                            <div class="iso-icon-wrap"><i data-lucide="cpu"></i></div>
+                            <div>
+                                <h4>Somfy SAS France Approval</h4>
+                                <p>الاعتماد الرسمي لمواتير الشتر وحلول المنازل الذكية الفرنسية بضمان 5 سنوات معتمد.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Security & Audit Trail Feed -->
+                    <div class="panel-card no-print">
+                        <div class="panel-header">
+                            <div class="panel-title-wrap">
+                                <i data-lucide="activity" class="panel-icon text-navy"></i>
+                                <h3 class="panel-title">سجل العمليات والتدقيق الأمني المباشر (Live Security Audit Trail Stream)</h3>
+                            </div>
+                            <span class="badge-neutral" id="auditEventsCountText">0 حركة مسجلة</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="audit-feed-list" id="auditFeedListContainer">
+                                <!-- Dynamic Audit Logs via JS -->
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- ========================================== -->
@@ -1499,6 +1813,210 @@
                             </div>
                             <div class="chart-canvas-wrap chart-canvas-lg">
                                 <canvas id="chartSalesRepActivity"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- TAB 8: SYSTEM SETTINGS & CONFIGURATION -->
+                <!-- ========================================== -->
+                <section id="tab-settings" class="tab-pane">
+                    
+                    <div class="settings-layout no-print">
+                        <!-- Settings Sub-Nav -->
+                        <div class="settings-nav-card">
+                            <button class="settings-nav-btn active" data-subpane="subpane-company" onclick="switchSettingsSubpane('subpane-company')">
+                                <i data-lucide="building"></i>
+                                <span>بيانات الشركة والطباعة</span>
+                            </button>
+                            <button class="settings-nav-btn" data-subpane="subpane-sales-team" onclick="switchSettingsSubpane('subpane-sales-team')">
+                                <i data-lucide="users"></i>
+                                <span>إدارة فريق المبيعات</span>
+                            </button>
+                            <button class="settings-nav-btn" data-subpane="subpane-factory-stations" onclick="switchSettingsSubpane('subpane-factory-stations')">
+                                <i data-lucide="factory"></i>
+                                <span>محطات وخطوط المصنع</span>
+                            </button>
+                            <button class="settings-nav-btn" data-subpane="subpane-backup" onclick="switchSettingsSubpane('subpane-backup')">
+                                <i data-lucide="database"></i>
+                                <span>النسخ الاحتياطي والاسترجاع</span>
+                            </button>
+                        </div>
+
+                        <!-- Settings Main Content -->
+                        <div>
+                            <!-- SUBPANE 1: COMPANY INFO & BRANDING -->
+                            <div id="subpane-company" class="settings-pane active">
+                                <div class="settings-card">
+                                    <div class="settings-card-header">
+                                        <h3>🏢 بيانات الشركة والمقر وساعات العمل الرسمية</h3>
+                                        <span class="text-xs text-muted">تنعكس هذه البيانات تلقائياً في الواجهة وكافة أوراق الطباعة والمحاضر</span>
+                                    </div>
+
+                                    <form onsubmit="handleSaveCompanySettings(event)">
+                                        <div class="form-row-grid">
+                                            <div class="form-field">
+                                                <label>اسم الشركة (باللغة العربية) *</label>
+                                                <input type="text" id="setCompanyName" class="form-control font-bold" required>
+                                            </div>
+                                            <div class="form-field">
+                                                <label>اسم الشركة (باللغة الإنجليزية) *</label>
+                                                <input type="text" id="setCompanyNameEn" class="form-control font-bold" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-field mb-3">
+                                            <label>عنوان المقر الإداري والمصنع بالتفصيل *</label>
+                                            <input type="text" id="setCompanyAddress" class="form-control" required>
+                                        </div>
+
+                                        <div class="form-row-grid">
+                                            <div class="form-field">
+                                                <label>رقم الخط الساخن / الهاتف الرئيسي *</label>
+                                                <input type="text" id="setCompanyPhone" class="form-control" required>
+                                            </div>
+                                            <div class="form-field">
+                                                <label>رقم الواتساب الرسمي للمراسلات *</label>
+                                                <input type="text" id="setCompanyWhatsapp" class="form-control" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row-grid">
+                                            <div class="form-field">
+                                                <label>البريد الإلكتروني الرسمي</label>
+                                                <input type="email" id="setCompanyEmail" class="form-control">
+                                            </div>
+                                            <div class="form-field">
+                                                <label>ساعات وأيام العمل الرسمية *</label>
+                                                <input type="text" id="setCompanyHours" class="form-control" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row-grid">
+                                            <div class="form-field">
+                                                <label>مدة ضمان قطاعات UPVC الافتراضية</label>
+                                                <input type="text" id="setUpvcWarranty" class="form-control" value="10 سنوات كاملة">
+                                            </div>
+                                            <div class="form-field">
+                                                <label>مدة ضمان مواتير Somfy والشتر</label>
+                                                <input type="text" id="setMotorWarranty" class="form-control" value="5 سنوات كاملة">
+                                            </div>
+                                        </div>
+
+                                        <div class="flex justify-between items-center mt-3 pt-3 border-t">
+                                            <span class="text-xs text-green font-bold" id="companySettingsSuccessMsg" style="display:none;">✅ تم حفظ وتطبيق الإعدادات بنجاح!</span>
+                                            <button type="submit" class="btn-primary">
+                                                <i data-lucide="save"></i>
+                                                <span>حفظ بيانات الشركة والطباعة</span>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- SUBPANE 2: SALES TEAM MANAGEMENT -->
+                            <div id="subpane-sales-team" class="settings-pane">
+                                <div class="settings-card">
+                                    <div class="settings-card-header">
+                                        <h3>👥 إدارة مسؤولي المبيعات والمتابعة (Sales Team)</h3>
+                                        <button class="btn-primary btn-sm" onclick="openAddSalesRepModal()">
+                                            <i data-lucide="user-plus"></i>
+                                            <span>+ إضافة مسؤول مبيعات</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>اسم مسؤول المبيعات</th>
+                                                    <th>رقم الموبايل / واتساب</th>
+                                                    <th>التخصص والمسؤولية</th>
+                                                    <th>الحالة</th>
+                                                    <th>إجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="salesTeamTableBody">
+                                                <!-- Dynamic Sales Team via JS -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SUBPANE 3: FACTORY STATIONS -->
+                            <div id="subpane-factory-stations" class="settings-pane">
+                                <div class="settings-card">
+                                    <div class="settings-card-header">
+                                        <h3>🏭 تخصيص محطات خطوط إنتاج المصنع الـ 10</h3>
+                                        <span class="text-xs text-muted">تحديد الفنيين المسؤولين عن كل مرحلة تصنيع</span>
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>المحطة</th>
+                                                    <th>بيان مرحلة خط الإنتاج</th>
+                                                    <th>الفني / المهندس المسؤول</th>
+                                                    <th>تعديل المسؤول</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="settingsFactoryStationsTableBody">
+                                                <!-- Dynamic Factory Stations via JS -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SUBPANE 4: BACKUP & RESTORE -->
+                            <div id="subpane-backup" class="settings-pane">
+                                <div class="settings-card">
+                                    <div class="settings-card-header">
+                                        <h3>💾 إدارة النسخ الاحتياطي واستعادة البيانات (Backup & Restore)</h3>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                        <div class="p-4 bg-subtle border rounded">
+                                            <h4 class="font-bold text-navy mb-2 flex items-center gap-2">
+                                                <i data-lucide="download" class="text-blue"></i>
+                                                <span>1. تصدير نسخة احتياطية كاملة (Export JSON)</span>
+                                            </h4>
+                                            <p class="text-xs text-muted mb-3">تنزيل ملف يحتوي على كافة المشروعات المسجلة، عملاء السوشيال ميديا، المقايسات، وسجل العمليات بالكامل للرجوع إليها في أي وقت.</p>
+                                            <button class="btn-primary btn-sm" onclick="exportSystemBackup()">
+                                                <i data-lucide="download"></i>
+                                                <span>تنزيل ملف النسخة الاحتياطية (JSON)</span>
+                                            </button>
+                                        </div>
+
+                                        <div class="p-4 bg-subtle border rounded">
+                                            <h4 class="font-bold text-navy mb-2 flex items-center gap-2">
+                                                <i data-lucide="upload" class="text-amber"></i>
+                                                <span>2. استعادة نسخة احتياطية سابقة (Import & Restore)</span>
+                                            </h4>
+                                            <p class="text-xs text-muted mb-3">رفع ملف نسخة احتياطية سابق (JSON) لاسترجاع البيانات بالكامل وتحديث النظام.</p>
+                                            <input type="file" id="importBackupFileInput" accept=".json" style="display:none;" onchange="handleImportBackupFile(event)">
+                                            <button class="btn-secondary btn-sm" onclick="document.getElementById('importBackupFileInput').click()">
+                                                <i data-lucide="upload"></i>
+                                                <span>اختيار ملف JSON للاستعادة</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-4 border rounded" style="border-color:var(--rose-border); background-color:var(--rose-light);">
+                                        <h4 class="font-bold text-rose mb-1 flex items-center gap-2">
+                                            <i data-lucide="alert-triangle"></i>
+                                            <span>إعادة ضبط المصنع للبيانات (Reset to Defaults)</span>
+                                        </h4>
+                                        <p class="text-xs text-rose mb-3">إعادة تعيين كافة المشروعات وعملاء السوشيال ميديا والمقايسات للبيانات النموذجية الافتراضية.</p>
+                                        <button class="btn-secondary btn-sm" style="color:var(--rose); border-color:var(--rose-border);" onclick="confirmResetDefaults()">
+                                            <i data-lucide="refresh-ccw"></i>
+                                            <span>إعادة ضبط البيانات النموذجية</span>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1591,12 +2109,7 @@
                         <div class="form-field">
                             <label>مسؤول المبيعات / المتابعة *</label>
                             <select id="modalSalesRep" class="form-control" required>
-                                <option value="أ. فتحي">أ. فتحي</option>
-                                <option value="أ. حسام">أ. حسام</option>
-                                <option value="أ. وائل">أ. وائل</option>
-                                <option value="أ. محمود">أ. محمود</option>
-                                <option value="أ. مريم">أ. مريم</option>
-                                <option value="أ. رحمة">أ. رحمة</option>
+                                <!-- Dynamic Options from Sales Team State -->
                             </select>
                         </div>
                     </div>
@@ -1701,12 +2214,7 @@
                         <div class="form-field">
                             <label>تعيين مسؤول المبيعات (Sales Rep) *</label>
                             <select id="socLeadRep" class="form-control" required>
-                                <option value="أ. فتحي">أ. فتحي (مسؤول مبيعات أول)</option>
-                                <option value="أ. حسام">أ. حسام (مبيعات الشتر والمواتير)</option>
-                                <option value="أ. وائل">أ. وائل (مبيعات الكومبو)</option>
-                                <option value="أ. محمود">أ. محمود (مبيعات الإسكندرية والقليوبية)</option>
-                                <option value="أ. مريم">أ. مريم (مبيعات UPVC)</option>
-                                <option value="أ. رحمة">أ. رحمة (خدمة العملاء والسيلز)</option>
+                                <!-- Dynamic Options from Sales Team State -->
                             </select>
                         </div>
                         <div class="form-field">
@@ -1732,6 +2240,128 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: ADD SALES REPRESENTATIVE -->
+    <!-- ========================================== -->
+    <div id="salesRepModal" class="modal-overlay no-print">
+        <div class="modal-card" style="max-width: 500px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <i data-lucide="user-plus" class="modal-icon text-blue"></i>
+                    <h3 class="modal-title">إضافة مسؤول مبيعات جديد لفريق العمل</h3>
+                </div>
+                <button class="modal-close-btn" onclick="closeAddSalesRepModal()"><i data-lucide="x"></i></button>
+            </div>
+            <form onsubmit="handleSaveSalesRep(event)">
+                <div class="modal-body">
+                    <div class="form-field mb-3">
+                        <label>الاسم واللقب (مثل: أ. أحمد رضوان) *</label>
+                        <input type="text" id="newRepName" class="form-control font-bold" required placeholder="أ. فلان الفلاني">
+                    </div>
+                    <div class="form-field mb-3">
+                        <label>رقم الموبايل / واتساب *</label>
+                        <input type="text" id="newRepPhone" class="form-control" required placeholder="010XXXXXXXX">
+                    </div>
+                    <div class="form-field mb-3">
+                        <label>التخصص والمسؤولية *</label>
+                        <input type="text" id="newRepRole" class="form-control" placeholder="مبيعات UPVC / شتر / القاهرة الجديدة" value="مبيعات واستقبال العملاء">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeAddSalesRepModal()">إلغاء</button>
+                    <button type="submit" class="btn-primary">
+                        <i data-lucide="check"></i>
+                        <span>إضافة المسؤول</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: WHATSAPP QUICK TEMPLATES (مراسلة واتساب الذكية) -->
+    <!-- ========================================== -->
+    <div id="whatsappModal" class="modal-overlay no-print">
+        <div class="modal-card" style="max-width: 620px;">
+            <div class="modal-header" style="background-color:#ecfdf5; border-color:#a7f3d0;">
+                <div class="modal-title-wrap">
+                    <i data-lucide="message-circle" class="modal-icon text-green"></i>
+                    <h3 class="modal-title text-green">مركز مراسلات الواتساب الذكية (WhatsApp Business)</h3>
+                </div>
+                <button class="modal-close-btn" onclick="closeWhatsAppModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="p-3 bg-subtle border rounded mb-3 flex justify-between items-center">
+                    <div>
+                        <span class="text-xs text-muted block">العميل المستلم:</span>
+                        <strong class="text-navy" id="waClientNameText">أ. فلان الفلاني</strong>
+                    </div>
+                    <div>
+                        <span class="text-xs text-muted block">رقم الواتساب:</span>
+                        <strong class="text-green" id="waClientPhoneText">01012345678</strong>
+                    </div>
+                </div>
+
+                <label class="text-xs font-bold text-navy block mb-2">اختر نموذج الرسالة المهني المعتمد:</label>
+                <div class="whatsapp-tpl-list">
+                    <button type="button" class="whatsapp-tpl-btn" onclick="selectWhatsAppTemplate('survey')">
+                        <div>
+                            <strong class="text-navy block text-sm">📅 1. تأكيد موعد المعاينة الهندسية بالموقع</strong>
+                            <small class="text-muted">إخطار العميل بزيارة مهندس المعاينة لرفع المقاسات بدقة.</small>
+                        </div>
+                        <i data-lucide="chevron-left" class="text-muted"></i>
+                    </button>
+
+                    <button type="button" class="whatsapp-tpl-btn" onclick="selectWhatsAppTemplate('quotation')">
+                        <div>
+                            <strong class="text-navy block text-sm">📄 2. إرسال المقايسة الفنية وعرض السعر المعتمد</strong>
+                            <small class="text-muted">بيان تفاصيل القطاع، الزجاج الدبل، مواتير Somfy، وإجمالي التكلفة.</small>
+                        </div>
+                        <i data-lucide="chevron-left" class="text-muted"></i>
+                    </button>
+
+                    <button type="button" class="whatsapp-tpl-btn" onclick="selectWhatsAppTemplate('production')">
+                        <div>
+                            <strong class="text-navy block text-sm">🏭 3. إخطار ببدء التصنيع في خطوط إنتاج المصنع</strong>
+                            <small class="text-muted">إعلام العميل ببدء مراحل التقطيع واللحام الآلي 4 رؤوس.</small>
+                        </div>
+                        <i data-lucide="chevron-left" class="text-muted"></i>
+                    </button>
+
+                    <button type="button" class="whatsapp-tpl-btn" onclick="selectWhatsAppTemplate('delivery')">
+                        <div>
+                            <strong class="text-navy block text-sm">🚚 4. إخطار بجاهزية الأوردر للتوريد والتركيب بالموقع</strong>
+                            <small class="text-muted">التنسيق لتواجد فريق التركيبات والتشغيل النهائي.</small>
+                        </div>
+                        <i data-lucide="chevron-left" class="text-muted"></i>
+                    </button>
+
+                    <button type="button" class="whatsapp-tpl-btn" onclick="selectWhatsAppTemplate('warranty')">
+                        <div>
+                            <strong class="text-navy block text-sm">📑 5. تهنئة بالتقفيل النهائي وتفعيل شهادة الضمان 10 سنوات</strong>
+                            <small class="text-muted">إرسال إشعار اعتماد محضر الاستلام وتفعيل كود الضمان المعتمد.</small>
+                        </div>
+                        <i data-lucide="chevron-left" class="text-muted"></i>
+                    </button>
+                </div>
+
+                <div class="whatsapp-preview-box">
+                    <span class="text-xs text-muted block mb-1 font-bold">معاينة نص الرسالة:</span>
+                    <div class="whatsapp-chat-bubble" id="waMessagePreviewText">
+                        مرحباً بك أ. فلان، يسعدنا في شركة ألوميكس للحلول الديكورية والمعمارية...
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeWhatsAppModal()">إلغاء</button>
+                <button type="button" class="btn-whatsapp" onclick="sendSelectedWhatsAppMessage()">
+                    <i data-lucide="send"></i>
+                    <span>فتح محادثة WhatsApp وإرسال الرسالة الآن 🚀</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1855,12 +2485,7 @@
                         <div class="form-field">
                             <label>مسؤول المبيعات *</label>
                             <select id="quotSalesRep" class="form-control" required>
-                                <option value="أ. فتحي">أ. فتحي</option>
-                                <option value="أ. حسام">أ. حسام</option>
-                                <option value="أ. وائل">أ. وائل</option>
-                                <option value="أ. محمود">أ. محمود</option>
-                                <option value="أ. مريم">أ. مريم</option>
-                                <option value="أ. رحمة">أ. رحمة</option>
+                                <!-- Dynamic Options from Sales Team State -->
                             </select>
                         </div>
                         <div class="form-field">
