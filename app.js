@@ -429,12 +429,118 @@ let charts = {};
 let currentActiveWaClient = { name: '', phone: '', context: '' };
 let currentActiveWaTemplateKey = 'survey';
 
-// Visualizer State
+// Quotation Builder & Active Proposal State
+let currentActiveQuotationId = "k1252";
+let currentBuilderItems = JSON.parse(JSON.stringify(OFFICIAL_SHADOWEEN_QUOTATION.items));
+
+// 3D Visualizer Simulation State
 let simState = {
+    model: 'sliding-2',
     color: '#ffffff',
-    colorName: 'أبيض كلاسيك ناصع',
-    sashOpen: false,
-    shutterClosed: false
+    colorName: 'أبيض كلاسيك ناصع (RAL 9016)',
+    glass: 'clear',
+    glassName: 'دبل شفاف نقي 24مم عازل',
+    environment: 'day',
+    openingPercent: 0,
+    isTiltMode: false,
+    flyscreenActive: false,
+    shutterClosed: false,
+    widthCm: 140,
+    heightCm: 120,
+    areaM2: 1.68,
+    estimatedPricePerM2: 4250
+};
+
+// Window Models Specifications Matrix
+const SIM_WINDOW_MODELS = {
+    'sliding-2': {
+        name: 'شباك جرار 2 ضلفة مع سلك سحاب',
+        profile: 'Kraftline تركي 60مم عازل',
+        pricePerM2: 4250,
+        width: 140,
+        height: 120,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: true,
+        hasHandle: true
+    },
+    'sliding-4': {
+        name: 'شباك جرار 4 ضلف بانوراما',
+        profile: 'Kraftline ألماني 70مم 5 غرف عزل',
+        pricePerM2: 4600,
+        width: 240,
+        height: 160,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: true,
+        hasHandle: true
+    },
+    'casement-1': {
+        name: 'شباك مفصلي درفة واحدة للداخل',
+        profile: 'Kraftline تركي 60مم مع إكسسوار Fornax',
+        pricePerM2: 4100,
+        width: 90,
+        height: 120,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: true
+    },
+    'tilt-turn': {
+        name: 'شباك مفصلي قلاب 2 في 1 (Tilt & Turn)',
+        profile: 'Kraftline ألماني 70مم تركي مع Vorne Tilt',
+        pricePerM2: 4800,
+        width: 100,
+        height: 130,
+        hasTilt: true,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: true
+    },
+    'top-hung': {
+        name: 'شباك قلاب حمام ومطبخ (Awning)',
+        profile: 'Kraftline تركي 60مم بمفصلة مقصية',
+        pricePerM2: 3200,
+        width: 70,
+        height: 80,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: true
+    },
+    'combo-shutter': {
+        name: 'نظام كومبو (UPVC + شتر حماية مواتير Somfy RTS)',
+        profile: 'Kraftline 70مم + صندوق شتر معزول وموتور Somfy',
+        pricePerM2: 6800,
+        width: 150,
+        height: 140,
+        hasTilt: false,
+        hasShutter: true,
+        defaultFlyscreen: true,
+        hasHandle: true
+    },
+    'french-door': {
+        name: 'باب بلكونة مفصلي ضلفتين (French Door)',
+        profile: 'Kraftline 70مم مدعم بحديد 1.5مم وعتبة ألومنيوم',
+        pricePerM2: 4900,
+        width: 160,
+        height: 220,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: true
+    },
+    'fixed-georgian': {
+        name: 'شباك ثابت واجهة مع جورجيان بار ديكوري',
+        profile: 'Kraftline 70مم زجاج دبل مع جورجيان داخلي',
+        pricePerM2: 3900,
+        width: 180,
+        height: 150,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: false
+    }
 };
 
 // Initialize Application
@@ -642,115 +748,6 @@ function formatPriceCurrency(egpAmount) {
 // ==========================================================================
 // 3D ARCHITECTURAL WINDOW & DOOR SIMULATOR ENGINE
 // ==========================================================================
-
-let simState = {
-    model: 'sliding-2',
-    color: '#ffffff',
-    colorName: 'أبيض كلاسيك ناصع (RAL 9016)',
-    glass: 'clear',
-    glassName: 'دبل شفاف نقي 24مم عازل',
-    environment: 'day',
-    openingPercent: 0,
-    isTiltMode: false,
-    flyscreenActive: false,
-    shutterClosed: false,
-    widthCm: 140,
-    heightCm: 120,
-    areaM2: 1.68,
-    estimatedPricePerM2: 4250
-};
-
-// Window Models Specifications Matrix
-const SIM_WINDOW_MODELS = {
-    'sliding-2': {
-        name: 'شباك جرار 2 ضلفة مع سلك سحاب',
-        profile: 'Kraftline تركي 60مم عازل',
-        pricePerM2: 4250,
-        width: 140,
-        height: 120,
-        hasTilt: false,
-        hasShutter: false,
-        defaultFlyscreen: true,
-        hasHandle: true
-    },
-    'sliding-4': {
-        name: 'شباك جرار 4 ضلف بانوراما',
-        profile: 'Kraftline ألماني 70مم 5 غرف عزل',
-        pricePerM2: 4600,
-        width: 240,
-        height: 160,
-        hasTilt: false,
-        hasShutter: false,
-        defaultFlyscreen: true,
-        hasHandle: true
-    },
-    'casement-1': {
-        name: 'شباك مفصلي درفة واحدة للداخل',
-        profile: 'Kraftline تركي 60مم مع إكسسوار Fornax',
-        pricePerM2: 4100,
-        width: 90,
-        height: 120,
-        hasTilt: false,
-        hasShutter: false,
-        defaultFlyscreen: false,
-        hasHandle: true
-    },
-    'tilt-turn': {
-        name: 'شباك مفصلي قلاب 2 في 1 (Tilt & Turn)',
-        profile: 'Kraftline ألماني 70مم تركي مع Vorne Tilt',
-        pricePerM2: 4800,
-        width: 100,
-        height: 130,
-        hasTilt: true,
-        hasShutter: false,
-        defaultFlyscreen: false,
-        hasHandle: true
-    },
-    'top-hung': {
-        name: 'شباك قلاب حمام ومطبخ (Awning)',
-        profile: 'Kraftline تركي 60مم بمفصلة مقصية',
-        pricePerM2: 3200,
-        width: 70,
-        height: 80,
-        hasTilt: false,
-        hasShutter: false,
-        defaultFlyscreen: false,
-        hasHandle: true
-    },
-    'combo-shutter': {
-        name: 'نظام كومبو (UPVC + شتر حماية مواتير Somfy RTS)',
-        profile: 'Kraftline 70مم + صندوق شتر معزول وموتور Somfy',
-        pricePerM2: 6800,
-        width: 150,
-        height: 140,
-        hasTilt: false,
-        hasShutter: true,
-        defaultFlyscreen: true,
-        hasHandle: true
-    },
-    'french-door': {
-        name: 'باب بلكونة مفصلي ضلفتين (French Door)',
-        profile: 'Kraftline 70مم مدعم بحديد 1.5مم وعتبة ألومنيوم',
-        pricePerM2: 4900,
-        width: 160,
-        height: 220,
-        hasTilt: false,
-        hasShutter: false,
-        defaultFlyscreen: false,
-        hasHandle: true
-    },
-    'fixed-georgian': {
-        name: 'شباك ثابت واجهة مع جورجيان بار ديكوري',
-        profile: 'Kraftline 70مم زجاج دبل مع جورجيان داخلي',
-        pricePerM2: 3900,
-        width: 180,
-        height: 150,
-        hasTilt: false,
-        hasShutter: false,
-        defaultFlyscreen: false,
-        hasHandle: false
-    }
-};
 
 function initSimVisualizer() {
     renderSimSashesForModel(simState.model);
@@ -1291,7 +1288,7 @@ function showLandingPage() {
         if (odooBar) odooBar.style.display = 'none';
         
         closeLoginModal();
-        window.scrollTo(0, 0);
+        if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
     } catch(e) {
         console.error("showLandingPage error:", e);
     }
@@ -1325,7 +1322,7 @@ function showAppLayout(animated = true) {
 
         renderAllViews();
         openOdooApp('tab-dashboard');
-        window.scrollTo(0, 0);
+        if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
     } catch(e) {
         console.error("showAppLayout error:", e);
     }
@@ -2685,8 +2682,33 @@ function printFactoryJobCard(projectId, jobNo) {
 // ==========================================
 // DYNAMIC QUOTATION BUILDER & OFFICIAL ENGINE
 // ==========================================
-let currentActiveQuotationId = "k1252";
-let currentBuilderItems = JSON.parse(JSON.stringify(OFFICIAL_SHADOWEEN_QUOTATION.items));
+
+function switchQuotSubView(view) {
+    document.querySelectorAll('.btn-subtab').forEach(b => b.classList.remove('active'));
+    
+    const officialWrap = document.getElementById('officialQuotationSheetView');
+    const builderWrap = document.getElementById('quotationBuilderCard');
+    const listWrap = document.getElementById('quotationsListCard');
+
+    if (view === 'official') {
+        document.getElementById('btnSubtabOfficial')?.classList.add('active');
+        if (officialWrap) officialWrap.style.display = 'block';
+        if (builderWrap) builderWrap.style.display = 'none';
+        if (listWrap) listWrap.style.display = 'none';
+        loadQuotationIntoBuilder(currentActiveQuotationId || 'k1252');
+    } else if (view === 'builder') {
+        document.getElementById('btnSubtabBuilder')?.classList.add('active');
+        if (officialWrap) officialWrap.style.display = 'none';
+        if (builderWrap) builderWrap.style.display = 'block';
+        if (listWrap) listWrap.style.display = 'none';
+    } else if (view === 'list') {
+        document.getElementById('btnSubtabList')?.classList.add('active');
+        if (officialWrap) officialWrap.style.display = 'none';
+        if (builderWrap) builderWrap.style.display = 'none';
+        if (listWrap) listWrap.style.display = 'block';
+    }
+    lucide.createIcons();
+}
 
 function renderQuotationsTable() {
     const tbody = document.getElementById('quotationsTableBody');
@@ -2719,6 +2741,7 @@ function renderQuotationsTable() {
 
     populateQuotationsDropdown();
     loadQuotationIntoBuilder(currentActiveQuotationId);
+    switchQuotSubView('official');
     lucide.createIcons();
 }
 

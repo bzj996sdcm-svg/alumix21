@@ -760,6 +760,31 @@
                 <!-- ========================================== -->
                 <section id="tab-dashboard" class="tab-pane active">
                     
+                    <!-- Quick Official Quotation Flagship Card -->
+                    <div class="panel-card mb-4 no-print" style="background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%); border: 2px solid #f59e0b; padding: 0.85rem 1.25rem;">
+                        <div class="flex items-center justify-between flex-wrap gap-3">
+                            <div class="flex items-center gap-3">
+                                <div style="width: 42px; height: 42px; border-radius: 50%; background: #f59e0b; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink:0;">
+                                    ⭐
+                                </div>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 0.92rem; font-weight: 800; color: #92400e;">عرض السعر الرسمي المعتمد k1252 (شركة شادوين)</h4>
+                                    <p style="margin: 0; font-size: 0.76rem; color: #b45309;">10 بنود تفصيلية • قطاع Kraftline • إكسسوار Fornax • زجاج Saint-Gobain • إجمالي 81,687 ج.م (مطابق للـ PDF المرفوع 100%)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="btn-primary btn-sm" onclick="openOdooApp('tab-quotations'); switchQuotSubView('official');">
+                                    <i data-lucide="file-text"></i>
+                                    <span>فتح ومعاينة العرض الرسمي 📄</span>
+                                </button>
+                                <button class="btn-secondary btn-sm" onclick="openOdooApp('tab-quotations'); printActiveQuotation();">
+                                    <i data-lucide="printer"></i>
+                                    <span>طباعة A4</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- KPI Metric Cards Grid -->
                     <div class="kpi-grid no-print">
                         <div class="kpi-card card-navy">
@@ -1651,8 +1676,40 @@
                 <!-- ========================================== -->
                 <section id="tab-quotations" class="tab-pane">
                     
-                    <!-- Top Toolbar & List Card -->
-                    <div class="panel-card mb-4 no-print">
+                    <!-- Sub-view Navigation Toolbar -->
+                    <div class="quot-subviews-toolbar no-print flex items-center justify-between mb-4 bg-card p-2 rounded-lg border">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" class="btn-subtab active" id="btnSubtabOfficial" onclick="switchQuotSubView('official')">
+                                <i data-lucide="file-check-2"></i>
+                                <span>⭐ عرض السعر الرسمي المعتمد k1252 (شركة شادوين)</span>
+                            </button>
+                            <button type="button" class="btn-subtab" id="btnSubtabBuilder" onclick="switchQuotSubView('builder')">
+                                <i data-lucide="edit-3"></i>
+                                <span>🛠️ محرر ومنشئ المقايسات التفاعلي (Builder)</span>
+                            </button>
+                            <button type="button" class="btn-subtab" id="btnSubtabList" onclick="switchQuotSubView('list')">
+                                <i data-lucide="list"></i>
+                                <span>📋 جدول قائمة عروض الأسعار المسجلة</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="btn-primary btn-sm" onclick="printActiveQuotation()">
+                                <i data-lucide="printer"></i>
+                                <span>طباعة A4 / PDF</span>
+                            </button>
+                            <button class="btn-whatsapp btn-sm" onclick="sendActiveQuotationWhatsApp()">
+                                <i data-lucide="message-circle"></i>
+                                <span>واتساب 💬</span>
+                            </button>
+                            <button class="btn-secondary btn-sm" onclick="exportActiveQuotationExcel()">
+                                <i data-lucide="download"></i>
+                                <span>Excel 📊</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 1. Quotations List Card (Registry) -->
+                    <div class="panel-card mb-4 no-print" id="quotationsListCard" style="display: none;">
                         <div class="panel-header">
                             <div class="panel-title-wrap">
                                 <i data-lucide="file-spreadsheet" class="panel-icon text-amber"></i>
@@ -1664,18 +1721,6 @@
                                     <option value="QUOT-2026-01">QUOT-2026-01 - د. سحر المصري (شتر حماية)</option>
                                     <option value="QUOT-2026-02">QUOT-2026-02 - أ. منى الشريف (شبابيك UPVC)</option>
                                 </select>
-                                <button class="btn-primary" onclick="printActiveQuotation()">
-                                    <i data-lucide="printer"></i>
-                                    <span>طباعة عرض السعر (A4 / PDF)</span>
-                                </button>
-                                <button class="btn-whatsapp" onclick="sendActiveQuotationWhatsApp()">
-                                    <i data-lucide="message-circle"></i>
-                                    <span>إرسال عبر WhatsApp 💬</span>
-                                </button>
-                                <button class="btn-secondary" onclick="exportActiveQuotationExcel()">
-                                    <i data-lucide="download"></i>
-                                    <span>تصدير Excel</span>
-                                </button>
                             </div>
                         </div>
 
@@ -1702,10 +1747,8 @@
                         </div>
                     </div>
 
-                    <!-- ======================================================= -->
-                    <!-- DYNAMIC QUOTATION BUILDER & EDITOR (محرر ومنشئ العروض) -->
-                    <!-- ======================================================= -->
-                    <div class="quote-builder-card no-print">
+                    <!-- 2. Dynamic Builder Card -->
+                    <div class="quote-builder-card no-print" id="quotationBuilderCard" style="display: none;">
                         <div class="flex justify-between items-center mb-3">
                             <div class="builder-section-title" style="margin:0; border:none; padding:0;">
                                 <i data-lucide="edit-3" class="text-blue"></i>
