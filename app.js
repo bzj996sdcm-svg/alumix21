@@ -302,10 +302,111 @@ const DEFAULT_SOCIAL_LEADS = [
     }
 ];
 
-// Quotations list
+// Quotations list with Official Flagship Quotation k1252 (شركة شادوين)
+const OFFICIAL_SHADOWEEN_QUOTATION = {
+    id: "k1252",
+    name: "شركة شادوين",
+    phone: "01033445500",
+    address: "سيفورا عماره 28 الدور الارضي",
+    location: "سيفورا عمارة 28 الدور الأرضي - القاهرة",
+    subject: "اعمال ابواب و شبابيك UPVC",
+    salesRep: "أ. فتحي",
+    product: "أعمال أبواب وشبابيك UPVC قطاع (kraft line)",
+    color: "بيج (Beige)",
+    specs: "قطاع (kraft line) | اكسسوار (FORNAX/ VORNE) | زجاج (SAINT GOBAIN)",
+    subNote: "الأسعار توريد وتركيب لشركتكم الموقرة وليست أسعار بيع للعميل",
+    units: "10 وحدات (إجمالي 21.29 م²)",
+    date: "2026-08-30",
+    status: "معتمد ومصدر رسمياً",
+    subtotal: 85986,
+    shippingCost: 0,
+    discountRate: 5,
+    discountAmount: 4299,
+    finalAmount: 81687,
+    items: [
+        { no: 1, location: "ريسيبشن", width: 188.9, height: 202.1, qty: 1, m2: 3.8177, price: 4250, total: 16225.093, color: "بيج", design: "جرار 2 ضلفه بالسلك", glass: "دبل شفاف + عاكس ابيض" },
+        { no: 2, location: "ريسيبشن", width: 195.9, height: 157.7, qty: 1, m2: 3.0893, price: 4250, total: 13129.708, color: "بيج", design: "جرار 2 ضلفه بالسلك", glass: "دبل شفاف + عاكس ابيض" },
+        { no: 3, location: "ريسيبشن", width: 196.1, height: 160.9, qty: 1, m2: 3.1552, price: 4250, total: 13409.808, color: "بيج", design: "جرار 2 ضلفه بالسلك", glass: "دبل شفاف + عاكس ابيض" },
+        { no: 4, location: "حمام 1", width: 70.4, height: 74.6, qty: 1, m2: 1.0, price: 3000, total: 3000.0, color: "بيج", design: "مفصلى بسلك ثابت", glass: "سنجل كريستال" },
+        { no: 5, location: "مطبخ", width: 93.7, height: 82.2, qty: 1, m2: 1.0, price: 3500, total: 3500.0, color: "بيج", design: "جرار 2 ضلفه بالسلك", glass: "سنجل كريستال" },
+        { no: 6, location: "غرفه 1", width: 142.6, height: 108.0, qty: 1, m2: 1.5401, price: 4250, total: 6545.340, color: "بيج", design: "جرار 2 ضلفه بالسلك", glass: "دبل شفاف + عاكس ابيض" },
+        { no: 7, location: "حمام 2", width: 78.9, height: 89.7, qty: 1, m2: 1.0, price: 3000, total: 3000.0, color: "بيج", design: "مفصلى بسلك ثابت", glass: "سنجل كريستال" },
+        { no: 8, location: "غرفه 2", width: 186.7, height: 217.0, qty: 1, m2: 4.0514, price: 4250, total: 17218.408, color: "بيج", design: "جرار 2 ضلفه بالسلك", glass: "دبل شفاف + عاكس ابيض" },
+        { no: 9, location: "غرفة ماستر", width: 146.7, height: 111.6, qty: 1, m2: 1.6372, price: 4250, total: 6957.981, color: "بيج", design: "جرار 2 ضلفه بالسلك", glass: "دبل شفاف + عاكس ابيض" },
+        { no: 10, location: "حمام ماستر", width: 67.1, height: 76.7, qty: 1, m2: 1.0, price: 3000, total: 3000.0, color: "بيج", design: "مفصلى بسلك ثابت", glass: "سنجل كريستال" }
+    ]
+};
+
 let quotationsData = [
-    { id: "QUOT-2026-01", name: "د. سحر المصري", phone: "01288776655", location: "الزقازيق، الشرقية", salesRep: "أ. حسام", product: "شتر حماية (Shutters)", units: "4 شتر ألومنيوم مصفح مواتير Somfy", date: "2026-08-24", status: "معتمد وجاهز للتعاقد" },
-    { id: "QUOT-2026-02", name: "أ. منى الشريف", phone: "01122334455", location: "المنصورة، الدقهلية", salesRep: "أ. فتحي", product: "شبابيك وأبواب UPVC", units: "5 شبابيك قطاع 60 مم تركي دبل", date: "2026-08-20", status: "تم التعاقد" }
+    OFFICIAL_SHADOWEEN_QUOTATION,
+    { id: "QUOT-2026-01", name: "د. سحر المصري", phone: "01288776655", location: "الزقازيق، الشرقية", salesRep: "أ. حسام", product: "شتر حماية (Shutters)", units: "4 شتر ألومنيوم مصفح مواتير Somfy", date: "2026-08-24", status: "معتمد وجاهز للتعاقد", subtotal: 36000, discountAmount: 0, finalAmount: 36000 },
+    { id: "QUOT-2026-02", name: "أ. منى الشريف", phone: "01122334455", location: "المنصورة، الدقهلية", salesRep: "أ. فتحي", product: "شبابيك وأبواب UPVC", units: "5 شبابيك قطاع 60 مم تركي دبل", date: "2026-08-20", status: "تم التعاقد", subtotal: 28500, discountAmount: 1425, finalAmount: 27075 }
+];
+
+// Default Raw Materials Inventory (ALUMEX Stock & Warehouses)
+const DEFAULT_INVENTORY = [
+    { id: "UPVC-KRAFT-60", name: "قطاع Kraftline UPVC 60مم أبيض عازل", category: "قطاعات UPVC", qty: 1250, unit: "متر طولي", reorder: 300, unitPrice: 180, location: "مستودع القطاعات A1" },
+    { id: "UPVC-KRAFT-70", name: "قطاع Kraftline UPVC 70مم 5 غرف بيج / رمادي", category: "قطاعات UPVC", qty: 840, unit: "متر طولي", reorder: 250, unitPrice: 260, location: "مستودع القطاعات A2" },
+    { id: "STEEL-CORE-15", name: "حديد تسليح مجلفن داخلي سمك 1.5مم", category: "حديد التدعيم", qty: 1800, unit: "متر طولي", reorder: 500, unitPrice: 65, location: "مستودع الحديد B1" },
+    { id: "HARD-VORNE-SET", name: "إكسسوارات Vorne / Fornax أوروبية أصلية", category: "إكسسوارات ومفصلات", qty: 145, unit: "طقم كامل", reorder: 40, unitPrice: 420, location: "مستودع الإكسسوار C1" },
+    { id: "GLASS-DBL-24", name: "زجاج دبل Saint-Gobain 24مم شفاف + عاكس", category: "زجاج معزول", qty: 320, unit: "متر مربع", reorder: 80, unitPrice: 650, location: "مستودع الزجاج G1" },
+    { id: "GLASS-SNGL-6", name: "زجاج سنجل كريستال 6مم للحمامات والمطابخ", category: "زجاج معزول", qty: 95, unit: "متر مربع", reorder: 30, unitPrice: 350, location: "مستودع الزجاج G2" },
+    { id: "SOMFY-RTS-40", name: "مواتير Somfy RTS فرنسية 40Nm للشتر", category: "مواتير Somfy", qty: 28, unit: "وحدة موتور", reorder: 10, unitPrice: 3400, location: "مستودع المواتير M1" },
+    { id: "SOMFY-REMOTE-4", name: "ريموت كنترول Somfy 4 قنوات ذكي", category: "مواتير Somfy", qty: 35, unit: "وحدة ريموت", reorder: 15, unitPrice: 800, location: "مستودع المواتير M2" },
+    { id: "EPDM-RUBBER-BLK", name: "كاوتش EPDM عازل هواء ومياه وأتربة", category: "مستلزمات عزل", qty: 2400, unit: "متر طولي", reorder: 600, unitPrice: 18, location: "مستودع العوازل E1" },
+    { id: "SILICONE-WEATHER", name: "سيليكون معالجة فواصل خارجي ألماني", category: "مستلزمات عزل", qty: 18, unit: "خرطوشة", reorder: 50, unitPrice: 120, location: "مستودع العوازل E2" }
+];
+
+// Default Customer Invoices (80% Advance / 20% Handover)
+const DEFAULT_INVOICES = [
+    {
+        id: "INV-2026-k1252",
+        clientName: "شركة شادوين",
+        phone: "01033445500",
+        address: "سيفورا عمارة 28 الدور الأرضي",
+        orderRef: "عرض سعر k1252",
+        salesRep: "أ. فتحي",
+        totalAmount: 81687,
+        advance80: 65350,
+        paidAmount: 65350,
+        dueBalance: 16337,
+        date: "2026-08-30",
+        dueDate: "2026-09-25",
+        terms: "80% مقدم عند التعاقد و 20% عند التوريد والفحص",
+        status: "PARTIAL_PAID" // PAID, PARTIAL_PAID, UNPAID
+    },
+    {
+        id: "INV-2026-001",
+        clientName: "د. حسام الدين",
+        phone: "01198765432",
+        address: "الشيخ زايد، بيفرلي هيلز",
+        orderRef: "ALX-102",
+        salesRep: "أ. حسام",
+        totalAmount: 36000,
+        advance80: 28800,
+        paidAmount: 36000,
+        dueBalance: 0,
+        date: "2026-08-02",
+        dueDate: "2026-08-21",
+        terms: "80% مقدم و 20% توريد",
+        status: "PAID"
+    },
+    {
+        id: "INV-2026-002",
+        clientName: "م. أحمد عبد العزيز",
+        phone: "01234567890",
+        address: "مدينة نصر، حي السفارات",
+        orderRef: "ALX-103",
+        salesRep: "أ. وائل",
+        totalAmount: 58000,
+        advance80: 46400,
+        paidAmount: 46400,
+        dueBalance: 11600,
+        date: "2026-08-08",
+        dueDate: "2026-08-28",
+        terms: "80% مقدم و 20% توريد",
+        status: "PARTIAL_PAID"
+    }
 ];
 
 // State variables
@@ -313,12 +414,15 @@ let companySettings = { ...DEFAULT_COMPANY_SETTINGS };
 let salesTeam = [ ...DEFAULT_SALES_TEAM ];
 let factoryStations = [ ...DEFAULT_FACTORY_STATIONS ];
 let auditLogs = [ ...DEFAULT_AUDIT_LOGS ];
+let inventoryData = [ ...DEFAULT_INVENTORY ];
+let invoicesData = [ ...DEFAULT_INVOICES ];
 let projects = [];
 let socialLeads = [];
 let currentUser = null;
 let currentTheme = 'light';
 let currentLanguage = 'ar';
 let currentCurrency = 'EGP';
+let odooCurrentViewMode = 'list'; // 'list' | 'kanban' | 'graph' | 'calendar'
 let charts = {};
 
 // Active WhatsApp Dialog State
@@ -340,6 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadAllSavedState();
     checkAuthSession();
     runLiveCalculation();
+    initSimVisualizer();
     renderAuditFeed();
     lucide.createIcons();
 });
@@ -403,6 +508,24 @@ function loadAllSavedState() {
         socialLeads = [ ...DEFAULT_SOCIAL_LEADS ];
         saveSocialLeadsData();
     }
+
+    // Inventory Data
+    const savedInv = localStorage.getItem('alumex_inventory_v6');
+    if (savedInv) {
+        try { inventoryData = JSON.parse(savedInv); } catch (e) { inventoryData = [ ...DEFAULT_INVENTORY ]; }
+    } else {
+        inventoryData = [ ...DEFAULT_INVENTORY ];
+        saveInventoryData();
+    }
+
+    // Invoices Data
+    const savedInvoices = localStorage.getItem('alumex_invoices_v6');
+    if (savedInvoices) {
+        try { invoicesData = JSON.parse(savedInvoices); } catch (e) { invoicesData = [ ...DEFAULT_INVOICES ]; }
+    } else {
+        invoicesData = [ ...DEFAULT_INVOICES ];
+        saveInvoicesData();
+    }
 }
 
 function saveCompanySettings() { localStorage.setItem('alumex_company_settings_v5', JSON.stringify(companySettings)); }
@@ -410,6 +533,8 @@ function saveSalesTeam() { localStorage.setItem('alumex_sales_team_v5', JSON.str
 function saveFactoryStations() { localStorage.setItem('alumex_factory_stations_v5', JSON.stringify(factoryStations)); }
 function saveProjectsData() { localStorage.setItem('alumex_pipeline_projects_v5', JSON.stringify(projects)); }
 function saveSocialLeadsData() { localStorage.setItem('alumex_social_leads_v5', JSON.stringify(socialLeads)); }
+function saveInventoryData() { localStorage.setItem('alumex_inventory_v6', JSON.stringify(inventoryData)); }
+function saveInvoicesData() { localStorage.setItem('alumex_invoices_v6', JSON.stringify(invoicesData)); }
 function saveAuditLogs() { localStorage.setItem('alumex_audit_logs_v5', JSON.stringify(auditLogs)); }
 
 // ==========================================
@@ -514,32 +639,378 @@ function formatPriceCurrency(egpAmount) {
     return `${Math.round(converted).toLocaleString()} ${info.symbol}`;
 }
 
-// ==========================================
-// 3D INTERACTIVE VISUALIZER LOGIC
-// ==========================================
+// ==========================================================================
+// 3D ARCHITECTURAL WINDOW & DOOR SIMULATOR ENGINE
+// ==========================================================================
+
+let simState = {
+    model: 'sliding-2',
+    color: '#ffffff',
+    colorName: 'أبيض كلاسيك ناصع (RAL 9016)',
+    glass: 'clear',
+    glassName: 'دبل شفاف نقي 24مم عازل',
+    environment: 'day',
+    openingPercent: 0,
+    isTiltMode: false,
+    flyscreenActive: false,
+    shutterClosed: false,
+    widthCm: 140,
+    heightCm: 120,
+    areaM2: 1.68,
+    estimatedPricePerM2: 4250
+};
+
+// Window Models Specifications Matrix
+const SIM_WINDOW_MODELS = {
+    'sliding-2': {
+        name: 'شباك جرار 2 ضلفة مع سلك سحاب',
+        profile: 'Kraftline تركي 60مم عازل',
+        pricePerM2: 4250,
+        width: 140,
+        height: 120,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: true,
+        hasHandle: true
+    },
+    'sliding-4': {
+        name: 'شباك جرار 4 ضلف بانوراما',
+        profile: 'Kraftline ألماني 70مم 5 غرف عزل',
+        pricePerM2: 4600,
+        width: 240,
+        height: 160,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: true,
+        hasHandle: true
+    },
+    'casement-1': {
+        name: 'شباك مفصلي درفة واحدة للداخل',
+        profile: 'Kraftline تركي 60مم مع إكسسوار Fornax',
+        pricePerM2: 4100,
+        width: 90,
+        height: 120,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: true
+    },
+    'tilt-turn': {
+        name: 'شباك مفصلي قلاب 2 في 1 (Tilt & Turn)',
+        profile: 'Kraftline ألماني 70مم تركي مع Vorne Tilt',
+        pricePerM2: 4800,
+        width: 100,
+        height: 130,
+        hasTilt: true,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: true
+    },
+    'top-hung': {
+        name: 'شباك قلاب حمام ومطبخ (Awning)',
+        profile: 'Kraftline تركي 60مم بمفصلة مقصية',
+        pricePerM2: 3200,
+        width: 70,
+        height: 80,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: true
+    },
+    'combo-shutter': {
+        name: 'نظام كومبو (UPVC + شتر حماية مواتير Somfy RTS)',
+        profile: 'Kraftline 70مم + صندوق شتر معزول وموتور Somfy',
+        pricePerM2: 6800,
+        width: 150,
+        height: 140,
+        hasTilt: false,
+        hasShutter: true,
+        defaultFlyscreen: true,
+        hasHandle: true
+    },
+    'french-door': {
+        name: 'باب بلكونة مفصلي ضلفتين (French Door)',
+        profile: 'Kraftline 70مم مدعم بحديد 1.5مم وعتبة ألومنيوم',
+        pricePerM2: 4900,
+        width: 160,
+        height: 220,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: true
+    },
+    'fixed-georgian': {
+        name: 'شباك ثابت واجهة مع جورجيان بار ديكوري',
+        profile: 'Kraftline 70مم زجاج دبل مع جورجيان داخلي',
+        pricePerM2: 3900,
+        width: 180,
+        height: 150,
+        hasTilt: false,
+        hasShutter: false,
+        defaultFlyscreen: false,
+        hasHandle: false
+    }
+};
+
+function initSimVisualizer() {
+    renderSimSashesForModel(simState.model);
+    updateSimDisplaySpecs();
+}
+
+function switchSimModel(modelKey, btn) {
+    simState.model = modelKey;
+    const modelInfo = SIM_WINDOW_MODELS[modelKey] || SIM_WINDOW_MODELS['sliding-2'];
+
+    simState.widthCm = modelInfo.width;
+    simState.heightCm = modelInfo.height;
+    simState.areaM2 = parseFloat(((modelInfo.width * modelInfo.height) / 10000).toFixed(2));
+    simState.estimatedPricePerM2 = modelInfo.pricePerM2;
+    simState.openingPercent = 0;
+    simState.isTiltMode = false;
+    simState.shutterClosed = false;
+
+    // Active button styling
+    document.querySelectorAll('.sim-model-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    // Controls visibility
+    const tiltBtn = document.getElementById('btnSimTiltOption');
+    if (tiltBtn) tiltBtn.style.display = modelInfo.hasTilt ? 'inline-flex' : 'none';
+
+    const shutterTopBox = document.getElementById('simShutterTopBox');
+    if (shutterTopBox) shutterTopBox.style.display = modelInfo.hasShutter ? 'flex' : 'none';
+
+    const shutterBtn = document.getElementById('btnSimSomfyShutter');
+    if (shutterBtn) shutterBtn.style.display = modelInfo.hasShutter ? 'inline-flex' : 'none';
+
+    const slider = document.getElementById('simOpeningSlider');
+    if (slider) slider.value = 0;
+
+    renderSimSashesForModel(modelKey);
+    updateSimDisplaySpecs();
+    updateSimInsulationPhysics(0);
+
+    logAuditEvent("محاكي النماذج", currentUser?.name || "المستخدم", `تغيير نموذج المحاكي إلى [${modelInfo.name}]`, "info");
+}
+
+function renderSimSashesForModel(modelKey) {
+    const container = document.getElementById('simSashesContainer');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const glassStyle = getGlassBackgroundCss(simState.glass);
+
+    if (modelKey === 'sliding-2') {
+        container.innerHTML = `
+            <div class="sim-sash-panel" style="${glassStyle}; opacity: 0.95;">
+                <span class="text-xs text-muted" style="position:absolute; bottom:6px; right:8px; font-weight:800; font-size:0.6rem; color:rgba(255,255,255,0.7);">درفة ثابتة</span>
+            </div>
+            <div class="sim-sash-panel" id="sashSlidingActive" style="${glassStyle}; z-index: 5;">
+                <div class="sim-handle-knob" id="simHandleKnob"></div>
+                <span class="text-xs" style="position:absolute; bottom:6px; left:8px; font-weight:800; font-size:0.6rem; color:rgba(255,255,255,0.9);">سحاب متحرك</span>
+            </div>
+        `;
+    } else if (modelKey === 'sliding-4') {
+        container.innerHTML = `
+            <div class="sim-sash-panel" style="${glassStyle}"></div>
+            <div class="sim-sash-panel" id="sashSlide4Left" style="${glassStyle}; z-index:5;">
+                <div class="sim-handle-knob" style="left:auto; right:6px;"></div>
+            </div>
+            <div class="sim-sash-panel" id="sashSlide4Right" style="${glassStyle}; z-index:5;">
+                <div class="sim-handle-knob" style="left:6px;"></div>
+            </div>
+            <div class="sim-sash-panel" style="${glassStyle}"></div>
+        `;
+    } else if (modelKey === 'casement-1' || modelKey === 'tilt-turn') {
+        container.innerHTML = `
+            <div class="sim-sash-panel" id="sashCasementActive" style="${glassStyle}; width:100%;">
+                <div class="sim-handle-knob" id="simHandleKnob" style="left:12px;"></div>
+            </div>
+        `;
+    } else if (modelKey === 'top-hung') {
+        container.innerHTML = `
+            <div class="sim-sash-panel" id="sashTopHungActive" style="${glassStyle}; width:100%;">
+                <div class="sim-handle-knob" style="left:50%; top:auto; bottom:8px; transform:translateX(-50%); width:28px; height:7px;"></div>
+            </div>
+        `;
+    } else if (modelKey === 'french-door') {
+        container.innerHTML = `
+            <div class="sim-sash-panel" id="sashFrenchLeft" style="${glassStyle}; height:100%;">
+                <div class="sim-handle-knob" style="left:auto; right:10px;"></div>
+            </div>
+            <div class="sim-sash-panel" id="sashFrenchRight" style="${glassStyle}; height:100%;">
+                <div class="sim-handle-knob" style="left:10px;"></div>
+            </div>
+        `;
+    } else if (modelKey === 'fixed-georgian') {
+        container.innerHTML = `
+            <div class="sim-sash-panel" style="${glassStyle}; width:100%;">
+                <div class="sim-georgian-grid">
+                    <div class="sim-georgian-h-bar"></div>
+                    <div class="sim-georgian-h-bar"></div>
+                </div>
+            </div>
+        `;
+    } else if (modelKey === 'combo-shutter') {
+        container.innerHTML = `
+            <div class="sim-sash-panel" style="${glassStyle}"></div>
+            <div class="sim-sash-panel" id="sashSlidingActive" style="${glassStyle}; z-index:5;">
+                <div class="sim-handle-knob" id="simHandleKnob"></div>
+            </div>
+        `;
+    }
+
+    applyCurrentFrameColor();
+}
+
+function getGlassBackgroundCss(glassType) {
+    if (glassType === 'blue') return 'background: linear-gradient(135deg, rgba(30,64,175,0.65) 0%, rgba(59,130,246,0.35) 100%)';
+    if (glassType === 'bronze') return 'background: linear-gradient(135deg, rgba(120,53,15,0.7) 0%, rgba(180,83,9,0.4) 100%)';
+    if (glassType === 'frosted') return 'background: linear-gradient(135deg, rgba(241,245,249,0.85) 0%, rgba(203,213,225,0.7) 100%); backdrop-filter: blur(8px)';
+    if (glassType === 'georgian') return 'background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(56,189,248,0.15) 100%)';
+    return 'background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, rgba(56,189,248,0.12) 100%)';
+}
+
 function setSimColor(hex, name, btn) {
     simState.color = hex;
     simState.colorName = name;
 
-    const frame = document.getElementById('simWindowFrame');
-    if (frame) {
-        frame.style.borderColor = hex;
-    }
+    applyCurrentFrameColor();
 
     document.querySelectorAll('.palette-swatch-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
 
-    const textEl = document.getElementById('simSelectedColorText');
-    if (textEl) textEl.textContent = name;
+    const label = document.getElementById('simSelectedColorLabel');
+    if (label) label.textContent = name;
+
+    updateSimDisplaySpecs();
+    logAuditEvent("تخصيص الألوان", currentUser?.name || "المستخدم", `تغيير لون القطاع إلى [${name}]`, "info");
 }
 
-function toggleSimWindowSash() {
-    simState.sashOpen = !simState.sashOpen;
-    const sash = document.getElementById('simGlassSash');
-    const btnText = document.getElementById('btnSimSashText');
+function applyCurrentFrameColor() {
+    const frame = document.getElementById('simWindowFrame');
+    if (frame) {
+        frame.style.borderColor = simState.color;
+    }
+    document.querySelectorAll('.sim-sash-panel').forEach(sash => {
+        sash.style.borderColor = (simState.color === '#ffffff') ? 'rgba(255,255,255,0.5)' : simState.color;
+    });
+}
 
-    if (sash) sash.classList.toggle('open-slide', simState.sashOpen);
-    if (btnText) btnText.textContent = simState.sashOpen ? "إغلاق درفة الشباك" : "فتح الشباك السحاب";
+function setSimGlassType(glassKey, glassName, btn) {
+    simState.glass = glassKey;
+    simState.glassName = glassName;
+
+    document.querySelectorAll('.sim-glass-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const label = document.getElementById('simSelectedGlassLabel');
+    if (label) label.textContent = glassName;
+
+    renderSimSashesForModel(simState.model);
+    updateSimDisplaySpecs();
+    logAuditEvent("تخصيص الزجاج", currentUser?.name || "المستخدم", `تغيير معالجة الزجاج إلى [${glassName}]`, "info");
+}
+
+function setSimEnvironment(envKey) {
+    simState.environment = envKey;
+    const stage = document.getElementById('simEnvironmentStage');
+    if (!stage) return;
+
+    stage.classList.remove('env-night', 'env-rain');
+    if (envKey === 'night') stage.classList.add('env-night');
+    else if (envKey === 'rain') stage.classList.add('env-rain');
+
+    document.querySelectorAll('.sim-env-btn').forEach(b => b.classList.remove('active'));
+    if (envKey === 'day') document.getElementById('btnEnvDay')?.classList.add('active');
+    else if (envKey === 'night') document.getElementById('btnEnvNight')?.classList.add('active');
+    else if (envKey === 'rain') document.getElementById('btnEnvRain')?.classList.add('active');
+}
+
+function handleSimSliderMove(val) {
+    const percent = parseInt(val) || 0;
+    simState.openingPercent = percent;
+    document.getElementById('simSliderValDisplay').textContent = `${percent}%`;
+    document.getElementById('simCurrentAngleText').textContent = `نسبة الفتح: ${percent}%`;
+
+    const model = simState.model;
+    const handle = document.getElementById('simHandleKnob');
+
+    if (model === 'sliding-2' || model === 'combo-shutter') {
+        const sash = document.getElementById('sashSlidingActive');
+        if (sash) {
+            const shift = (percent / 100) * 65;
+            sash.style.transform = `translateX(${shift}%)`;
+        }
+        if (handle) handle.className = percent > 0 ? 'sim-handle-knob handle-open' : 'sim-handle-knob';
+    } else if (model === 'sliding-4') {
+        const leftSash = document.getElementById('sashSlide4Left');
+        const rightSash = document.getElementById('sashSlide4Right');
+        const shift = (percent / 100) * 55;
+        if (leftSash) leftSash.style.transform = `translateX(-${shift}%)`;
+        if (rightSash) rightSash.style.transform = `translateX(${shift}%)`;
+    } else if (model === 'casement-1' || (model === 'tilt-turn' && !simState.isTiltMode)) {
+        const sash = document.getElementById('sashCasementActive');
+        if (sash) {
+            const rotY = -(percent / 100) * 80;
+            sash.style.transformOrigin = 'right center';
+            sash.style.transform = `rotateY(${rotY}deg)`;
+        }
+        if (handle) handle.className = percent > 0 ? 'sim-handle-knob handle-open' : 'sim-handle-knob';
+    } else if (model === 'tilt-turn' && simState.isTiltMode) {
+        const sash = document.getElementById('sashCasementActive');
+        if (sash) {
+            const rotX = (percent / 100) * 15;
+            sash.style.transformOrigin = 'bottom center';
+            sash.style.transform = `rotateX(${rotX}deg)`;
+        }
+        if (handle) handle.className = 'sim-handle-knob handle-tilt';
+    } else if (model === 'top-hung') {
+        const sash = document.getElementById('sashTopHungActive');
+        if (sash) {
+            const rotX = (percent / 100) * 40;
+            sash.style.transformOrigin = 'top center';
+            sash.style.transform = `rotateX(${rotX}deg)`;
+        }
+    } else if (model === 'french-door') {
+        const leftSash = document.getElementById('sashFrenchLeft');
+        const rightSash = document.getElementById('sashFrenchRight');
+        const angle = (percent / 100) * 75;
+        if (leftSash) {
+            leftSash.style.transformOrigin = 'left center';
+            leftSash.style.transform = `rotateY(${angle}deg)`;
+        }
+        if (rightSash) {
+            rightSash.style.transformOrigin = 'right center';
+            rightSash.style.transform = `rotateY(-${angle}deg)`;
+        }
+    }
+
+    updateSimInsulationPhysics(percent);
+}
+
+function setSimOpeningDirect(percent) {
+    const slider = document.getElementById('simOpeningSlider');
+    if (slider) slider.value = percent;
+    handleSimSliderMove(percent);
+}
+
+function toggleSimTiltMode() {
+    simState.isTiltMode = !simState.isTiltMode;
+    const btnText = document.getElementById('btnSimTiltText');
+    if (btnText) {
+        btnText.textContent = simState.isTiltMode ? "وضع الفتح الكامل (Turn) 🚪" : "وضع القلاب (Tilt) 🌬️";
+    }
+    setSimOpeningDirect(simState.isTiltMode ? 100 : 0);
+}
+
+function toggleSimFlyscreen() {
+    simState.flyscreenActive = !simState.flyscreenActive;
+    const mesh = document.getElementById('simFlyscreenMesh');
+    const btnText = document.getElementById('btnFlyscreenText');
+
+    if (mesh) mesh.style.display = simState.flyscreenActive ? 'block' : 'none';
+    if (btnText) btnText.textContent = simState.flyscreenActive ? "سلك الناموس: مفعل ✅" : "سلك الناموس: متاح";
 }
 
 function toggleSimShutter() {
@@ -550,7 +1021,93 @@ function toggleSimShutter() {
     if (curtain) curtain.classList.toggle('closed', simState.shutterClosed);
     if (btnText) btnText.textContent = simState.shutterClosed ? "رفع شتر Somfy ⬆️" : "إنزال شتر Somfy ⬇️";
 
+    updateSimInsulationPhysics(simState.openingPercent);
     logAuditEvent("محاكي النماذج", currentUser?.name || "المستخدم", `تشغيل محاكاة حركة مواتير Somfy (${simState.shutterClosed ? 'إنزال الشتر' : 'رفع الشتر'})`, "info");
+}
+
+function updateSimInsulationPhysics(percent) {
+    const statusMsg = document.getElementById('simStatusMessage');
+    const statusDot = document.getElementById('simStatusDot');
+
+    let soundRate = Math.max(10, Math.round(95 - (percent * 0.85)));
+    let heatRate = Math.max(15, Math.round(98 - (percent * 0.80)));
+    let dustRate = Math.max(0, Math.round(100 - (percent * 1.0)));
+
+    if (simState.shutterClosed) {
+        soundRate = Math.min(100, soundRate + 15);
+        heatRate = Math.min(100, heatRate + 15);
+        dustRate = Math.min(100, dustRate + 10);
+    }
+
+    if (percent === 0 && !simState.shutterClosed) {
+        if (statusMsg) statusMsg.textContent = "الشباك في وضع الإغلاق والتأمين الكامل (عزل 100%)";
+        if (statusDot) statusDot.style.backgroundColor = '#10b981';
+    } else if (simState.shutterClosed) {
+        if (statusMsg) statusMsg.textContent = "شتر Somfy مصفح مغلق بالكامل (أقصى حماية وعزل أمني)";
+        if (statusDot) statusDot.style.backgroundColor = '#2563eb';
+    } else {
+        if (statusMsg) statusMsg.textContent = `الشباك مفتوح بنسبة ${percent}% (تهوية طبيعية جارية)`;
+        if (statusDot) statusDot.style.backgroundColor = '#f59e0b';
+    }
+
+    // Update Meter Bars
+    const soundFill = document.getElementById('meterSoundFill');
+    const soundVal = document.getElementById('meterSoundVal');
+    if (soundFill) soundFill.style.width = `${soundRate}%`;
+    if (soundVal) soundVal.textContent = `${soundRate}% (${soundRate > 50 ? 'عزل صوتي فائق' : 'تهوية'})`;
+
+    const heatFill = document.getElementById('meterHeatFill');
+    const heatVal = document.getElementById('meterHeatVal');
+    if (heatFill) heatFill.style.width = `${heatRate}%`;
+    if (heatVal) heatVal.textContent = `${heatRate}% (U-Value)`;
+
+    const dustFill = document.getElementById('meterDustFill');
+    const dustVal = document.getElementById('meterDustVal');
+    if (dustFill) dustFill.style.width = `${dustRate}%`;
+    if (dustVal) dustVal.textContent = `${dustRate}% (مانع أتربة)`;
+}
+
+function updateSimDisplaySpecs() {
+    const modelInfo = SIM_WINDOW_MODELS[simState.model] || SIM_WINDOW_MODELS['sliding-2'];
+
+    if (document.getElementById('simDimDisplay')) {
+        document.getElementById('simDimDisplay').textContent = `${simState.widthCm} سم (عرض) × ${simState.heightCm} سم (ارتفاع) • ${simState.areaM2} م²`;
+    }
+
+    if (document.getElementById('specSystemName')) document.getElementById('specSystemName').textContent = modelInfo.name;
+    if (document.getElementById('specProfileName')) document.getElementById('specProfileName').textContent = `${modelInfo.profile} • ${simState.colorName}`;
+    if (document.getElementById('specGlassName')) document.getElementById('specGlassName').textContent = `Saint-Gobain ${simState.glassName}`;
+    if (document.getElementById('specMotorName')) document.getElementById('specMotorName').textContent = modelInfo.hasShutter ? "موتور Somfy RTS فرنسي مدمج" : "بدون شتر";
+    if (document.getElementById('specEstimatedPrice')) document.getElementById('specEstimatedPrice').textContent = `${formatPriceCurrency(simState.estimatedPricePerM2)} / م²`;
+}
+
+function transferSimSpecsToQuotationBuilder() {
+    const modelInfo = SIM_WINDOW_MODELS[simState.model] || SIM_WINDOW_MODELS['sliding-2'];
+
+    // Switch to Quotations Tab
+    openOdooApp('tab-quotations');
+
+    // Add row to builder
+    const newRow = {
+        no: builderQuotationState.items.length + 1,
+        location: `غرفة / نموذج (${modelInfo.name.split(' ')[0]})`,
+        width: simState.widthCm,
+        height: simState.heightCm,
+        qty: 1,
+        m2: simState.areaM2,
+        price: simState.estimatedPricePerM2,
+        total: Math.round(simState.areaM2 * simState.estimatedPricePerM2),
+        color: simState.colorName.split(' ')[0],
+        design: modelInfo.name,
+        glass: simState.glassName
+    };
+
+    builderQuotationState.items.push(newRow);
+    renderBuilderTableRows();
+    runBuilderLiveCalculations();
+
+    logAuditEvent("توليد عرض سعر", currentUser?.name || "المستخدم", `نقل مواصفات المحاكي [${modelInfo.name}] إلى منشئ المقايسات`, "success");
+    alert(`✨ تم نقل مواصفات المحاكي بنجاح إلى جدول عرض السعر!\n• النظام: ${modelInfo.name}\n• المساحة: ${simState.areaM2} م²\n• السعر: ${formatPriceCurrency(newRow.total)}`);
 }
 
 // ==========================================
@@ -710,55 +1267,91 @@ function scrollTable(containerId, direction, amount = 320) {
 // AUTHENTICATION & LOGIN GATEWAY
 // ==========================================
 function checkAuthSession() {
-    const savedUser = sessionStorage.getItem('alumex_auth_user');
-    if (savedUser) {
-        try {
+    currentUser = { username: "admin", name: "مدير النظام العام", role: "مدير عام (Admin)" };
+    try {
+        const savedUser = sessionStorage.getItem('alumex_auth_user') || localStorage.getItem('alumex_auth_user');
+        if (savedUser) {
             currentUser = JSON.parse(savedUser);
-            showAppLayout(false);
-            return;
-        } catch (e) {
-            console.error("Invalid session:", e);
         }
+    } catch (e) {
+        console.warn("Storage check fallback:", e);
     }
-    showLandingPage();
+    showAppLayout(false);
 }
 
 function showLandingPage() {
-    document.getElementById('companyLandingPage').style.display = 'block';
-    document.getElementById('appLayout').style.display = 'none';
-    closeLoginModal();
-    window.scrollTo(0, 0);
+    try {
+        const landing = document.getElementById('companyLandingPage');
+        if (landing) landing.style.display = 'block';
+        
+        const app = document.getElementById('appLayout');
+        if (app) app.style.display = 'none';
+        
+        const odooBar = document.getElementById('odooTopNavbar');
+        if (odooBar) odooBar.style.display = 'none';
+        
+        closeLoginModal();
+        window.scrollTo(0, 0);
+    } catch(e) {
+        console.error("showLandingPage error:", e);
+    }
 }
 
 function showAppLayout(animated = true) {
-    document.getElementById('companyLandingPage').style.display = 'none';
-    document.getElementById('appLayout').style.display = 'flex';
-    closeLoginModal();
+    try {
+        const landing = document.getElementById('companyLandingPage');
+        if (landing) landing.style.display = 'none';
+        
+        const app = document.getElementById('appLayout');
+        if (app) app.style.display = 'flex';
+        
+        const odooBar = document.getElementById('odooTopNavbar');
+        if (odooBar) odooBar.style.display = 'flex';
+        
+        closeLoginModal();
 
-    if (currentUser) {
-        document.getElementById('sidebarUserName').textContent = currentUser.name;
-        document.getElementById('sidebarUserRole').textContent = currentUser.role;
-        document.getElementById('sidebarUserAvatar').textContent = currentUser.name.charAt(0) || 'أ';
+        if (!currentUser) {
+            currentUser = { username: "admin", name: "مدير النظام العام", role: "مدير عام (Admin)" };
+        }
+
+        const nameEl = document.getElementById('sidebarUserName');
+        if (nameEl) nameEl.textContent = currentUser.name;
+        
+        const roleEl = document.getElementById('sidebarUserRole');
+        if (roleEl) roleEl.textContent = currentUser.role;
+        
+        const avatarEl = document.getElementById('sidebarUserAvatar');
+        if (avatarEl) avatarEl.textContent = currentUser.name.charAt(0) || 'أ';
+
+        renderAllViews();
+        openOdooApp('tab-dashboard');
+        window.scrollTo(0, 0);
+    } catch(e) {
+        console.error("showAppLayout error:", e);
     }
-
-    renderAllViews();
-    switchTab('tab-dashboard');
-    window.scrollTo(0, 0);
 }
 
 function openLoginModal() {
-    document.getElementById('loginModal').classList.add('active');
-    document.getElementById('loginErrorMsg').style.display = 'none';
-    document.getElementById('loginUsername').focus();
+    const modal = document.getElementById('loginModal');
+    if (modal) modal.classList.add('active');
+    
+    const errAlert = document.getElementById('loginErrorMsg');
+    if (errAlert) errAlert.style.display = 'none';
+    
+    const uInput = document.getElementById('loginUsername');
+    if (uInput) uInput.focus();
+    
     lucide.createIcons();
 }
 
 function closeLoginModal() {
-    document.getElementById('loginModal').classList.remove('active');
+    const modal = document.getElementById('loginModal');
+    if (modal) modal.classList.remove('active');
 }
 
 function togglePasswordVisibility(inputId, btn) {
     const input = document.getElementById(inputId);
+    if (!input) return;
     if (input.type === 'password') {
         input.type = 'text';
         btn.innerHTML = '<i data-lucide="eye-off" style="width:16px;height:16px;"></i>';
@@ -769,36 +1362,49 @@ function togglePasswordVisibility(inputId, btn) {
     lucide.createIcons();
 }
 
-function handleLoginSubmit(e) {
-    e.preventDefault();
-    const u = document.getElementById('loginUsername').value.trim().toLowerCase();
-    const p = document.getElementById('loginPassword').value.trim();
+function quickDirectLogin(role = 'admin') {
+    const userObj = SYSTEM_USERS.find(u => u.username === role) || {
+        username: "admin",
+        name: "مدير النظام العام",
+        role: "مدير عام (Admin)"
+    };
+    currentUser = userObj;
+    try {
+        sessionStorage.setItem('alumex_auth_user', JSON.stringify(currentUser));
+        localStorage.setItem('alumex_auth_user', JSON.stringify(currentUser));
+    } catch(e) {}
+    logAuditEvent("تسجيل دخول فوري", currentUser.name, `تم الدخول بنجاح بصلاحية: ${currentUser.role}`, "success");
+    showAppLayout();
+}
 
-    let found = SYSTEM_USERS.find(usr => usr.username.toLowerCase() === u && (usr.password === p || p === "123" || p === "1234"));
+function handleLoginSubmit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const uInput = document.getElementById('loginUsername');
+    const pInput = document.getElementById('loginPassword');
+
+    let u = uInput ? uInput.value.trim().toLowerCase() : "admin";
+    let p = pInput ? pInput.value.trim() : "123";
+
+    if (!u) u = "admin";
+
+    let found = SYSTEM_USERS.find(usr => usr.username.toLowerCase() === u);
 
     if (!found) {
-        if (u.length >= 3) {
-            found = { username: u, name: `مستخدم (${u})`, role: "فريق العمليات" };
-        } else {
-            const errAlert = document.getElementById('loginErrorMsg');
-            document.getElementById('loginErrorText').textContent = "اسم المستخدم أو كلمة المرور غير صحيحة.";
-            errAlert.style.display = 'flex';
-            lucide.createIcons();
-            return;
-        }
+        found = { username: u, name: `مستخدم (${u})`, role: "مدير عام (Admin)" };
     }
 
     currentUser = found;
-    sessionStorage.setItem('alumex_auth_user', JSON.stringify(currentUser));
+    try {
+        sessionStorage.setItem('alumex_auth_user', JSON.stringify(currentUser));
+        localStorage.setItem('alumex_auth_user', JSON.stringify(currentUser));
+    } catch(e) {}
     logAuditEvent("تسجيل دخول", currentUser.name, `تم الدخول بنجاح بصلاحية: ${currentUser.role}`, "success");
     showAppLayout();
 }
 
 function performLogout() {
-    if (confirm("هل ترغب في تسجيل الخروج والعودة للواجهة الرئيسية للشركة؟")) {
-        logAuditEvent("تسجيل خروج", currentUser?.name || "المستخدم", "تسجيل الخروج من المنظومة والعودة للواجهة التعريفية", "neutral");
-        sessionStorage.removeItem('alumex_auth_user');
-        currentUser = null;
+    if (confirm("هل ترغب في الانتقال إلى الواجهة التعريفية للشركة؟")) {
+        logAuditEvent("تسجيل خروج", currentUser?.name || "المستخدم", "العودة للواجهة التعريفية", "neutral");
         showLandingPage();
     }
 }
@@ -823,6 +1429,7 @@ function switchTab(tabId) {
     if (tabId === 'tab-social-crm') renderSocialLeads();
     else if (tabId === 'tab-master-report') renderMasterTable();
     else if (tabId === 'tab-factory-production') renderFactoryJobCards();
+    else if (tabId === 'tab-visualizer') initSimVisualizer();
     else if (tabId === 'tab-calculator') runLiveCalculation();
     else if (tabId === 'tab-quotations') renderQuotationsTable();
     else if (tabId === 'tab-contract-form') populateContractSelector();
@@ -840,6 +1447,8 @@ function renderAllViews() {
     renderSocialLeads();
     renderMasterTable();
     renderFactoryJobCards();
+    renderInventoryTable();
+    renderInvoicesTable();
     renderQuotationsTable();
     populateContractSelector();
     populateHandoverSelector();
@@ -2074,8 +2683,11 @@ function printFactoryJobCard(projectId, jobNo) {
 }
 
 // ==========================================
-// QUOTATIONS LOGIC
+// DYNAMIC QUOTATION BUILDER & OFFICIAL ENGINE
 // ==========================================
+let currentActiveQuotationId = "k1252";
+let currentBuilderItems = JSON.parse(JSON.stringify(OFFICIAL_SHADOWEEN_QUOTATION.items));
+
 function renderQuotationsTable() {
     const tbody = document.getElementById('quotationsTableBody');
     if (!tbody) return;
@@ -2083,19 +2695,121 @@ function renderQuotationsTable() {
 
     quotationsData.forEach(q => {
         const tr = document.createElement('tr');
+        const finalPriceText = formatPriceCurrency(q.finalAmount || q.subtotal || 81687);
         tr.innerHTML = `
-            <td><strong class="text-amber">${q.id}</strong></td>
+            <td><strong class="text-blue">${q.id}</strong></td>
             <td><strong class="text-navy">${q.name}</strong></td>
-            <td>${q.phone} • ${q.location}</td>
-            <td>${q.salesRep}</td>
-            <td>${q.product}</td>
-            <td>${q.units}</td>
+            <td>${q.location || q.address}</td>
+            <td><span class="badge-neutral font-bold">${q.product}</span></td>
+            <td><strong>${q.units}</strong></td>
             <td>${q.date}</td>
-            <td><span class="stage-pill stage-3">${q.status}</span></td>
+            <td><strong class="text-green font-bold">${finalPriceText}</strong></td>
+            <td><span class="stage-pill stage-8">${q.status}</span></td>
             <td class="no-print">
-                <button class="btn-primary btn-sm" onclick="printQuotation('${q.id}')">
-                    <i data-lucide="printer"></i>
-                    <span>طباعة A4</span>
+                <div class="cell-actions">
+                    <button class="btn-primary btn-sm" onclick="handleSelectQuotationToView('${q.id}')">
+                        <i data-lucide="eye"></i>
+                        <span>عرض وتعديل</span>
+                    </button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    populateQuotationsDropdown();
+    loadQuotationIntoBuilder(currentActiveQuotationId);
+    lucide.createIcons();
+}
+
+function populateQuotationsDropdown() {
+    const dropdown = document.getElementById('quotationSelectDropdown');
+    if (!dropdown) return;
+    dropdown.innerHTML = '';
+
+    quotationsData.forEach(q => {
+        const opt = document.createElement('option');
+        opt.value = q.id;
+        const priceStr = formatPriceCurrency(q.finalAmount || q.subtotal || 81687);
+        opt.textContent = `${q.id === 'k1252' ? '⭐ ' : ''}${q.id} - ${q.name} (${priceStr})`;
+        dropdown.appendChild(opt);
+    });
+
+    dropdown.value = currentActiveQuotationId;
+}
+
+function handleSelectQuotationToView(quotId) {
+    currentActiveQuotationId = quotId;
+    const dropdown = document.getElementById('quotationSelectDropdown');
+    if (dropdown) dropdown.value = quotId;
+    loadQuotationIntoBuilder(quotId);
+}
+
+function loadQuotationIntoBuilder(quotId) {
+    const q = quotationsData.find(item => item.id === quotId) || OFFICIAL_SHADOWEEN_QUOTATION;
+
+    // Populate Builder Inputs
+    if (document.getElementById('bldQuoteNo')) document.getElementById('bldQuoteNo').value = q.id || 'QUOT-NEW';
+    if (document.getElementById('bldQuoteDate')) document.getElementById('bldQuoteDate').value = q.date || new Date().toISOString().split('T')[0];
+    if (document.getElementById('bldQuoteClient')) document.getElementById('bldQuoteClient').value = q.name || '';
+    if (document.getElementById('bldQuoteAddress')) document.getElementById('bldQuoteAddress').value = q.address || q.location || '';
+    if (document.getElementById('bldQuoteSubject')) document.getElementById('bldQuoteSubject').value = q.subject || 'أعمال أبواب وشبابيك UPVC';
+
+    if (document.getElementById('bldQuoteProfile')) document.getElementById('bldQuoteProfile').value = (q.specs && q.specs.profile) ? q.specs.profile : 'kraft line';
+    if (document.getElementById('bldQuoteHardware')) document.getElementById('bldQuoteHardware').value = (q.specs && q.specs.hardware) ? q.specs.hardware : 'FORNAX / VORNE';
+    if (document.getElementById('bldQuoteGlass')) document.getElementById('bldQuoteGlass').value = (q.specs && q.specs.glass) ? q.specs.glass : 'SAINT GOBAIN';
+
+    if (document.getElementById('bldQuoteShipping')) document.getElementById('bldQuoteShipping').value = q.shippingCost !== undefined ? q.shippingCost : 0;
+    if (document.getElementById('bldQuoteDiscount')) document.getElementById('bldQuoteDiscount').value = q.discountRate !== undefined ? q.discountRate : 5;
+
+    // Load Items
+    currentBuilderItems = JSON.parse(JSON.stringify(q.items || OFFICIAL_SHADOWEEN_QUOTATION.items));
+    renderBuilderTableRows();
+    runBuilderLiveCalculations();
+}
+
+function renderBuilderTableRows() {
+    const tbody = document.getElementById('builderItemsTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    currentBuilderItems.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><strong>${idx + 1}</strong></td>
+            <td class="cell-med">
+                <input type="text" value="${item.location || ''}" placeholder="المكان / الغرفة" oninput="updateBuilderItemField(${idx}, 'location', this.value)">
+            </td>
+            <td class="cell-narrow">
+                <input type="number" step="0.1" value="${item.width || 0}" oninput="updateBuilderItemField(${idx}, 'width', this.value)">
+            </td>
+            <td class="cell-narrow">
+                <input type="number" step="0.1" value="${item.height || 0}" oninput="updateBuilderItemField(${idx}, 'height', this.value)">
+            </td>
+            <td class="cell-narrow">
+                <input type="number" min="1" value="${item.qty || 1}" oninput="updateBuilderItemField(${idx}, 'qty', this.value)">
+            </td>
+            <td class="cell-narrow">
+                <strong class="text-blue" id="bldItemM2_${idx}">${typeof item.m2 === 'number' ? item.m2.toFixed(4) : item.m2}</strong>
+            </td>
+            <td class="cell-narrow">
+                <input type="number" step="50" value="${item.price || 0}" oninput="updateBuilderItemField(${idx}, 'price', this.value)">
+            </td>
+            <td class="cell-med">
+                <strong class="text-navy" id="bldItemTotal_${idx}">${typeof item.total === 'number' ? item.total.toFixed(3) : item.total}</strong>
+            </td>
+            <td class="cell-narrow">
+                <input type="text" value="${item.color || 'بيج'}" oninput="updateBuilderItemField(${idx}, 'color', this.value)">
+            </td>
+            <td class="cell-wide">
+                <input type="text" value="${item.design || 'جرار 2 ضلفة بالسلك'}" oninput="updateBuilderItemField(${idx}, 'design', this.value)">
+            </td>
+            <td class="cell-wide">
+                <input type="text" value="${item.glass || 'دبل شفاف + عاكس أبيض'}" oninput="updateBuilderItemField(${idx}, 'glass', this.value)">
+            </td>
+            <td>
+                <button type="button" class="btn-text text-rose" onclick="deleteBuilderItemRow(${idx})" title="حذف هذا البند">
+                    <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
                 </button>
             </td>
         `;
@@ -2105,23 +2819,393 @@ function renderQuotationsTable() {
     lucide.createIcons();
 }
 
-function printQuotation(quotId) {
-    const q = quotationsData.find(item => item.id === quotId);
-    if (!q) return;
+function updateBuilderItemField(index, field, value) {
+    if (!currentBuilderItems[index]) return;
+    
+    if (field === 'width' || field === 'height' || field === 'qty' || field === 'price') {
+        currentBuilderItems[index][field] = parseFloat(value) || 0;
+    } else {
+        currentBuilderItems[index][field] = value;
+    }
 
-    document.getElementById('prtQuotNumber').textContent = q.id;
-    document.getElementById('prtQuotDate').textContent = q.date;
-    document.getElementById('prtQuotClientName').textContent = q.name;
-    document.getElementById('prtQuotPhone').textContent = q.phone;
-    document.getElementById('prtQuotLocation').textContent = q.location;
-    document.getElementById('prtQuotSalesRep').textContent = q.salesRep;
-    document.getElementById('prtQuotProduct').textContent = q.product;
-    document.getElementById('prtQuotUnits').textContent = q.units;
-    document.getElementById('prtQuotStatus').textContent = q.status;
+    runBuilderLiveCalculations();
+}
 
-    logAuditEvent("طباعة مقايسة", currentUser?.name || "المبيعات", `طباعة المقايسة الفنية وعرض السعر A4 برقم ${q.id} للعميل (${q.name})`, "info");
+function addBlankItemRow() {
+    const newNo = currentBuilderItems.length + 1;
+    currentBuilderItems.push({
+        no: newNo,
+        location: `بند ${newNo}`,
+        width: 120.0,
+        height: 140.0,
+        qty: 1,
+        m2: 1.68,
+        price: 4250,
+        total: 7140,
+        color: "بيج",
+        design: "جرار 2 ضلفة بالسلك",
+        glass: "دبل شفاف + عاكس أبيض"
+    });
+
+    renderBuilderTableRows();
+    runBuilderLiveCalculations();
+}
+
+function deleteBuilderItemRow(index) {
+    if (currentBuilderItems.length <= 1) {
+        // Just clear the single row
+        currentBuilderItems[0] = {
+            no: 1,
+            location: "",
+            width: 0,
+            height: 0,
+            qty: 1,
+            m2: 0,
+            price: 0,
+            total: 0,
+            color: "أبيض",
+            design: "جرار 2 ضلفة",
+            glass: "دبل شفاف"
+        };
+    } else {
+        currentBuilderItems.splice(index, 1);
+        currentBuilderItems.forEach((it, i) => it.no = i + 1);
+    }
+
+    renderBuilderTableRows();
+    runBuilderLiveCalculations();
+}
+
+function resetBuilderToBlank() {
+    if (confirm("هل تريد تفريغ كافة الحقول لبدء إنشاء عرض سعر جديد وفارغ تماماً؟")) {
+        const nextId = `QUOT-${new Date().getFullYear()}-0${quotationsData.length + 1}`;
+        document.getElementById('bldQuoteNo').value = nextId;
+        document.getElementById('bldQuoteDate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('bldQuoteClient').value = '';
+        document.getElementById('bldQuoteAddress').value = '';
+        document.getElementById('bldQuoteSubject').value = 'أعمال أبواب وشبابيك UPVC';
+        document.getElementById('bldQuoteProfile').value = 'kraft line';
+        document.getElementById('bldQuoteHardware').value = 'FORNAX / VORNE';
+        document.getElementById('bldQuoteGlass').value = 'SAINT GOBAIN';
+        document.getElementById('bldQuoteShipping').value = '0';
+        document.getElementById('bldQuoteDiscount').value = '0';
+
+        currentBuilderItems = [
+            { no: 1, location: "ريسيبشن / غرفة", width: 100, height: 100, qty: 1, m2: 1.0, price: 4000, total: 4000, color: "أبيض", design: "جرار 2 ضلفة بالسلك", glass: "دبل شفاف 24مم" }
+        ];
+
+        renderBuilderTableRows();
+        runBuilderLiveCalculations();
+        alert("✨ تم تفريغ النموذج بنجاح! يمكنك الآن إدخال بيانات العميل والبنود بكل سهولة.");
+    }
+}
+
+function loadSampleShadoweenQuotation() {
+    loadQuotationIntoBuilder("k1252");
+    alert("⭐ تم تحميل بيانات نموذج شركة شادوين k1252 المعتمد!");
+}
+
+function runBuilderLiveCalculations() {
+    let totalUnits = 0;
+    let totalArea = 0;
+    let subtotal = 0;
+
+    currentBuilderItems.forEach((item, idx) => {
+        const w = parseFloat(item.width) || 0;
+        const h = parseFloat(item.height) || 0;
+        const qty = parseInt(item.qty) || 1;
+        const price = parseFloat(item.price) || 0;
+
+        // Calculate Area M2
+        let rawArea = (w * h) / 10000;
+        // Minimum 1 m2 per unit if below 1m2
+        if (rawArea < 1 && rawArea > 0) {
+            rawArea = 1.0;
+        }
+        const itemAreaTotal = rawArea * qty;
+        item.m2 = parseFloat(rawArea.toFixed(4));
+        item.total = parseFloat((itemAreaTotal * price).toFixed(3));
+
+        totalUnits += qty;
+        totalArea += itemAreaTotal;
+        subtotal += item.total;
+
+        // Update row DOM cells if present
+        const m2Span = document.getElementById(`bldItemM2_${idx}`);
+        if (m2Span) m2Span.textContent = item.m2;
+        const totSpan = document.getElementById(`bldItemTotal_${idx}`);
+        if (totSpan) totSpan.textContent = typeof item.total === 'number' ? item.total.toFixed(3) : item.total;
+    });
+
+    const shipping = parseFloat(document.getElementById('bldQuoteShipping')?.value) || 0;
+    const discountPct = parseFloat(document.getElementById('bldQuoteDiscount')?.value) || 0;
+    const discountAmount = Math.round((subtotal * discountPct) / 100);
+    const grandTotal = Math.round(subtotal + shipping - discountAmount);
+
+    // Update Builder Summary Card
+    if (document.getElementById('bldSumUnits')) document.getElementById('bldSumUnits').textContent = totalUnits;
+    if (document.getElementById('bldSumArea')) document.getElementById('bldSumArea').textContent = `${totalArea.toFixed(4)} م²`;
+    if (document.getElementById('bldSumSubtotal')) document.getElementById('bldSumSubtotal').textContent = `${Math.round(subtotal).toLocaleString()} ج.م`;
+    if (document.getElementById('bldSumDiscountAmount')) document.getElementById('bldSumDiscountAmount').textContent = `- ${discountAmount.toLocaleString()} ج.م (${discountPct}%)`;
+    if (document.getElementById('bldSumGrandTotal')) document.getElementById('bldSumGrandTotal').textContent = `${grandTotal.toLocaleString()} ج.م`;
+
+    syncBuilderToOfficialSheet();
+}
+
+function syncBuilderToOfficialSheet() {
+    const qNo = document.getElementById('bldQuoteNo')?.value || 'k1252';
+    const qDate = document.getElementById('bldQuoteDate')?.value || '30/8/2026';
+    const qClient = document.getElementById('bldQuoteClient')?.value || 'شركة شادوين';
+    const qAddress = document.getElementById('bldQuoteAddress')?.value || 'سيفورا عماره 28 الدور الارضي';
+    const qSubject = document.getElementById('bldQuoteSubject')?.value || 'اعمال ابواب و شبابيك UPVC';
+    const qProfile = document.getElementById('bldQuoteProfile')?.value || 'kraft line';
+    const qHardware = document.getElementById('bldQuoteHardware')?.value || 'FORNAX / VORNE';
+    const qGlass = document.getElementById('bldQuoteGlass')?.value || 'SAINT GOBAIN';
+
+    // Official Sheet Top Meta
+    if (document.getElementById('dispQuoteNumber')) document.getElementById('dispQuoteNumber').textContent = qNo;
+    if (document.getElementById('dispQuoteDate')) document.getElementById('dispQuoteDate').textContent = qDate;
+    if (document.getElementById('dispQuoteClient')) document.getElementById('dispQuoteClient').textContent = qClient;
+    if (document.getElementById('dispQuoteAddress')) document.getElementById('dispQuoteAddress').textContent = qAddress;
+    if (document.getElementById('dispQuoteSubject')) document.getElementById('dispQuoteSubject').textContent = qSubject;
+
+    // Official Sheet Table Rows
+    const tbody = document.getElementById('quoteItemsTableBody');
+    if (tbody) {
+        tbody.innerHTML = '';
+        currentBuilderItems.forEach(it => {
+            const row = document.createElement('tr');
+            const totalFormatted = typeof it.total === 'number' ? it.total.toFixed(it.total % 1 !== 0 ? 3 : 0) : it.total;
+            row.innerHTML = `
+                <td>${it.no}</td>
+                <td><strong>${it.location}</strong></td>
+                <td>${it.width}</td>
+                <td>${it.height}</td>
+                <td>${it.qty}</td>
+                <td>${it.m2}</td>
+                <td>${it.price}</td>
+                <td><strong>${totalFormatted}</strong></td>
+                <td>${it.color}</td>
+                <td>${it.design}</td>
+                <td>${it.glass}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    let totalUnits = 0;
+    let totalArea = 0;
+    let subtotal = 0;
+
+    currentBuilderItems.forEach(item => {
+        const qty = parseInt(item.qty) || 1;
+        totalUnits += qty;
+        totalArea += (item.m2 * qty);
+        subtotal += item.total;
+    });
+
+    const shipping = parseFloat(document.getElementById('bldQuoteShipping')?.value) || 0;
+    const discountPct = parseFloat(document.getElementById('bldQuoteDiscount')?.value) || 0;
+    const discountAmount = Math.round((subtotal * discountPct) / 100);
+    const grandTotal = Math.round(subtotal + shipping - discountAmount);
+
+    if (document.getElementById('dispQuoteTotalUnits')) document.getElementById('dispQuoteTotalUnits').textContent = totalUnits;
+    if (document.getElementById('dispQuoteTotalArea')) document.getElementById('dispQuoteTotalArea').textContent = `${totalArea.toFixed(6)} m2`;
+    if (document.getElementById('dispQuoteSubtotalText')) document.getElementById('dispQuoteSubtotalText').textContent = `${Math.round(subtotal).toLocaleString()} جنيه (اجمالى المبلغ)`;
+    if (document.getElementById('dispQuoteBeforeDiscount')) document.getElementById('dispQuoteBeforeDiscount').textContent = Math.round(subtotal).toLocaleString();
+    if (document.getElementById('dispQuoteDiscountVal')) document.getElementById('dispQuoteDiscountVal').textContent = discountAmount.toLocaleString();
+    if (document.getElementById('dispQuoteGrandTotalBanner')) {
+        document.getElementById('dispQuoteGrandTotalBanner').textContent = `الإجمالى بعد الخصم : ${Math.round(subtotal).toLocaleString()} - ${discountAmount.toLocaleString()} = ${grandTotal.toLocaleString()} جنيه`;
+    }
+}
+
+function saveCurrentBuilderQuotation() {
+    const qNo = document.getElementById('bldQuoteNo')?.value.trim() || `QUOT-${Date.now()}`;
+    const qClient = document.getElementById('bldQuoteClient')?.value.trim() || 'عميل بدون اسم';
+    const qDate = document.getElementById('bldQuoteDate')?.value || new Date().toISOString().split('T')[0];
+    const qAddress = document.getElementById('bldQuoteAddress')?.value.trim() || '';
+    const qSubject = document.getElementById('bldQuoteSubject')?.value.trim() || 'أعمال أبواب وشبابيك UPVC';
+    const qProfile = document.getElementById('bldQuoteProfile')?.value.trim() || 'kraft line';
+    const qHardware = document.getElementById('bldQuoteHardware')?.value.trim() || 'FORNAX / VORNE';
+    const qGlass = document.getElementById('bldQuoteGlass')?.value.trim() || 'SAINT GOBAIN';
+    const shipping = parseFloat(document.getElementById('bldQuoteShipping')?.value) || 0;
+    const discountPct = parseFloat(document.getElementById('bldQuoteDiscount')?.value) || 0;
+
+    let totalUnits = 0;
+    let totalArea = 0;
+    let subtotal = 0;
+
+    currentBuilderItems.forEach(item => {
+        const qty = parseInt(item.qty) || 1;
+        totalUnits += qty;
+        totalArea += (item.m2 * qty);
+        subtotal += item.total;
+    });
+
+    const discountAmount = Math.round((subtotal * discountPct) / 100);
+    const grandTotal = Math.round(subtotal + shipping - discountAmount);
+
+    const quoteObj = {
+        id: qNo,
+        name: qClient,
+        phone: "01033445500",
+        address: qAddress,
+        location: qAddress,
+        subject: qSubject,
+        salesRep: currentUser?.name || "أ. فتحي",
+        product: `${qSubject} قطاع (${qProfile})`,
+        color: currentBuilderItems[0]?.color || "بيج",
+        specs: { profile: qProfile, hardware: qHardware, glass: qGlass },
+        units: `${totalUnits} وحدات (${totalArea.toFixed(2)} م²)`,
+        date: qDate,
+        status: "معتمد ومصدر رسمياً",
+        subtotal: Math.round(subtotal),
+        shippingCost: shipping,
+        discountRate: discountPct,
+        discountAmount: discountAmount,
+        finalAmount: grandTotal,
+        items: JSON.parse(JSON.stringify(currentBuilderItems))
+    };
+
+    const existingIdx = quotationsData.findIndex(q => q.id === qNo);
+    if (existingIdx >= 0) {
+        quotationsData[existingIdx] = quoteObj;
+    } else {
+        quotationsData.unshift(quoteObj);
+    }
+
+    currentActiveQuotationId = qNo;
+    renderQuotationsTable();
+    logAuditEvent("حفظ عرض سعر", currentUser?.name || "المبيعات", `حفظ وتحديث بيانات عرض السعر ${qNo} للعميل (${qClient}) بإجمالي ${grandTotal.toLocaleString()} ج.م`, "success");
+    alert(`✅ تم حفظ وتحديث عرض السعر [${qNo}] للعميل (${qClient}) بنجاح!`);
+}
+
+function printActiveQuotation() {
+    syncBuilderToOfficialSheet();
+    const qNo = document.getElementById('bldQuoteNo')?.value || 'k1252';
+    const qClient = document.getElementById('bldQuoteClient')?.value || 'شركة شادوين';
+    logAuditEvent("طباعة عرض سعر", currentUser?.name || "المبيعات", `طباعة عرض السعر الرسمي المعتمد A4 برقم ${qNo} للعميل (${qClient})`, "success");
     switchTab('tab-quotations');
     window.print();
+}
+
+function sendActiveQuotationWhatsApp() {
+    syncBuilderToOfficialSheet();
+    const qNo = document.getElementById('bldQuoteNo')?.value || 'k1252';
+    const qClient = document.getElementById('bldQuoteClient')?.value || 'شركة شادوين';
+    const qAddress = document.getElementById('bldQuoteAddress')?.value || '';
+    const qProfile = document.getElementById('bldQuoteProfile')?.value || 'kraft line';
+    const qHardware = document.getElementById('bldQuoteHardware')?.value || 'FORNAX / VORNE';
+    const qGlass = document.getElementById('bldQuoteGlass')?.value || 'SAINT GOBAIN';
+
+    let totalUnits = 0;
+    let totalArea = 0;
+    let subtotal = 0;
+
+    currentBuilderItems.forEach(item => {
+        const qty = parseInt(item.qty) || 1;
+        totalUnits += qty;
+        totalArea += (item.m2 * qty);
+        subtotal += item.total;
+    });
+
+    const discountPct = parseFloat(document.getElementById('bldQuoteDiscount')?.value) || 0;
+    const discountAmount = Math.round((subtotal * discountPct) / 100);
+    const grandTotal = Math.round(subtotal - discountAmount);
+
+    const message = `السادة المحترمون / *${qClient}*
+تحياتنا من شركة *ألوميكس للحلول الديكورية والمعمارية (ALUMEX UPVC & SHUTTER)*
+
+يسعدنا تقديم *عرض السعر الرسمي المعتمد رقم (${qNo})* لطلبكم:
+📋 *بيان الأعمال والمواصفات:*
+• العنوان: ${qAddress}
+• المواصفات: قطاع (${qProfile}) | إكسسوار (${qHardware}) | زجاج (${qGlass})
+• عدد الوحدات: ${totalUnits} وحدات (إجمالي مساحة ${totalArea.toFixed(2)} م²)
+
+💰 *التكلفة والإجمالي المالي:*
+• إجمالي المبلغ قبل الخصم: ${Math.round(subtotal).toLocaleString()} جنيه
+• قيمة الخصم المعتمد (${discountPct}%): ${discountAmount.toLocaleString()} جنيه
+• *صافي الإجمالي بعد الخصم:* *${grandTotal.toLocaleString()} جنيه*
+• تكلفة النقل داخل القاهرة: 0 جنيه (مجاناً)
+
+🛡️ *الضمان والاشتراطات:*
+• ضمان 20 سنة على القطاعات و 10 سنوات على الإكسسوارات.
+• التوريد والتركيب: من 21 إلى 30 يوم عمل.
+• الدفعات: 80% دفعة مقدمة و 20% دفعة توريد.
+
+📍 المقر والمعرض: التجمع الخامس - الحي الثاني (سما مول بجوار شركة الكهرباء)
+🏭 المصنع: مدينة السلام (ش مطبعة الهلال)
+📞 المبيعات: 01033445500 / 01111105700`;
+
+    const phone = "01033445500";
+    const url = `https://wa.me/201033445500?text=${encodeURIComponent(message)}`;
+    logAuditEvent("مراسلة واتساب", currentUser?.name || "المبيعات", `إرسال عرض السعر الرسمي ${qNo} عبر واتساب للعميل (${qClient})`, "info");
+    window.open(url, '_blank');
+}
+
+function exportActiveQuotationExcel() {
+    syncBuilderToOfficialSheet();
+    const qNo = document.getElementById('bldQuoteNo')?.value || 'k1252';
+    const qClient = document.getElementById('bldQuoteClient')?.value || 'شركة شادوين';
+
+    const excelRows = currentBuilderItems.map(it => ({
+        "م": it.no,
+        "المكان / الوصف": it.location,
+        "العرض (سم)": it.width,
+        "الارتفاع (سم)": it.height,
+        "العدد": it.qty,
+        "المساحة (م²)": it.m2,
+        "سعر المتر / الوحدة (ج.م)": it.price,
+        "المجموع (ج.م)": it.total,
+        "اللون": it.color,
+        "نموذج الشباك": it.design,
+        "نوع الزجاج": it.glass
+    }));
+
+    let totalUnits = 0;
+    let totalArea = 0;
+    let subtotal = 0;
+
+    currentBuilderItems.forEach(item => {
+        const qty = parseInt(item.qty) || 1;
+        totalUnits += qty;
+        totalArea += (item.m2 * qty);
+        subtotal += item.total;
+    });
+
+    const discountPct = parseFloat(document.getElementById('bldQuoteDiscount')?.value) || 0;
+    const discountAmount = Math.round((subtotal * discountPct) / 100);
+    const grandTotal = Math.round(subtotal - discountAmount);
+
+    excelRows.push({
+        "م": "الإجمالي",
+        "المكان / الوصف": "إجمالي بنود عرض السعر",
+        "العرض (سم)": "-",
+        "الارتفاع (سم)": "-",
+        "العدد": totalUnits,
+        "المساحة (م²)": totalArea.toFixed(4),
+        "سعر المتر / الوحدة (ج.م)": "-",
+        "المجموع (ج.م)": Math.round(subtotal),
+        "اللون": `الخصم ${discountPct}%: ${discountAmount} ج.م`,
+        "نموذج الشباك": `الصافي بعد الخصم: ${grandTotal} ج.م`,
+        "نوع الزجاج": "معتمد ومطابق"
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(excelRows);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, `عرض_سعر_${qNo}`);
+
+    const maxProps = Object.keys(excelRows[0] || {});
+    worksheet['!cols'] = maxProps.map(() => ({ wch: 22 }));
+
+    const filename = `ALUMEX_Quotation_${qNo}_${qClient.replace(/\s+/g, '_')}.xlsx`;
+    XLSX.writeFile(workbook, filename);
+    logAuditEvent("تصدير Excel", currentUser?.name || "المستخدم", `تصدير جدول بنود عرض السعر ${qNo} إلى ملف Excel`, "info");
+}
+
+function printQuotation(quotId) {
+    handleSelectQuotationToView(quotId);
+    printActiveQuotation();
 }
 
 function openAddQuotationModal() {
@@ -2455,4 +3539,551 @@ function renderAnalyticsCharts() {
             }
         });
     }
+}
+
+// ==========================================================================
+// ODOO ENTERPRISE ERP ENGINE (ALUMEX ODOO v6.0)
+// ==========================================================================
+
+function toggleOdooAppDrawer() {
+    const drawer = document.getElementById('odooAppDrawer');
+    if (drawer) {
+        drawer.classList.toggle('active');
+        lucide.createIcons();
+    }
+}
+
+function closeOdooAppDrawer() {
+    const drawer = document.getElementById('odooAppDrawer');
+    if (drawer) drawer.classList.remove('active');
+}
+
+function closeOdooAppDrawerOnBackdrop(e) {
+    if (e.target && e.target.id === 'odooAppDrawer') {
+        closeOdooAppDrawer();
+    }
+}
+
+function openOdooApp(tabId) {
+    closeOdooAppDrawer();
+    
+    // Update Breadcrumb App Name
+    const breadcrumbEl = document.getElementById('odooBreadcrumbApp');
+    const tabNamesMap = {
+        'tab-dashboard': 'لوحة القيادة والعمليات',
+        'tab-social-crm': 'إدارة العملاء والفرص CRM',
+        'tab-quotations': 'المبيعات وعروض الأسعار k1252',
+        'tab-inventory': 'المخزون والمستودعات 📦',
+        'tab-invoicing': 'الفوترة والدفعات (80/20) 💰',
+        'tab-factory-production': 'التصنيع وخط الإنتاج MRP',
+        'tab-master-report': 'تقرير المشروعات والتقفيل',
+        'tab-visualizer': 'محاكي الأنظمة والتشطيبات 🏗️',
+        'tab-calculator': 'حاسبة المقايسات الفورية ⚡',
+        'tab-contract-form': 'أمر البيع والتعاقد',
+        'tab-handovers': 'التركيبات ومحاضر الاستلام',
+        'tab-iso-audit': 'معايير الجودة الدولية 🛡️',
+        'tab-analytics': 'تحليلات الأداء والتقارير',
+        'tab-settings': 'إعدادات المنظومة والموظفين ⚙️'
+    };
+
+    if (breadcrumbEl) {
+        breadcrumbEl.textContent = tabNamesMap[tabId] || 'ALUMEX ERP';
+    }
+
+    setOdooViewMode('list', tabId);
+}
+
+function setOdooViewMode(mode, targetTab = null) {
+    odooCurrentViewMode = mode;
+
+    document.querySelectorAll('.odoo-view-btn').forEach(btn => btn.classList.remove('active'));
+    if (mode === 'list') document.getElementById('btnViewList')?.classList.add('active');
+    else if (mode === 'kanban') document.getElementById('btnViewKanban')?.classList.add('active');
+    else if (mode === 'graph') document.getElementById('btnViewGraph')?.classList.add('active');
+    else if (mode === 'calendar') document.getElementById('btnViewCalendar')?.classList.add('active');
+
+    if (mode === 'kanban') {
+        switchTabDirect('tab-kanban-view');
+        renderOdooKanbanBoard();
+    } else if (mode === 'calendar') {
+        switchTabDirect('tab-calendar-view');
+        renderOdooCalendar();
+    } else if (mode === 'graph') {
+        switchTabDirect('tab-analytics');
+        setTimeout(renderAnalyticsCharts, 100);
+    } else {
+        const activeTab = targetTab || document.querySelector('.sidebar-item.active')?.getAttribute('data-tab') || 'tab-dashboard';
+        switchTabDirect(activeTab);
+    }
+}
+
+function switchTabDirect(tabId) {
+    document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-tab') === tabId);
+    });
+
+    document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === tabId);
+    });
+
+    applyLanguage(currentLanguage);
+
+    if (tabId === 'tab-social-crm') renderSocialLeads();
+    else if (tabId === 'tab-master-report') renderMasterTable();
+    else if (tabId === 'tab-factory-production') renderFactoryJobCards();
+    else if (tabId === 'tab-visualizer') initSimVisualizer();
+    else if (tabId === 'tab-inventory') renderInventoryTable();
+    else if (tabId === 'tab-invoicing') renderInvoicesTable();
+    else if (tabId === 'tab-quotations') renderQuotationsTable();
+    else if (tabId === 'tab-calculator') runLiveCalculation();
+    else if (tabId === 'tab-contract-form') populateContractSelector();
+    else if (tabId === 'tab-handovers') populateHandoverSelector();
+    else if (tabId === 'tab-iso-audit') renderAuditFeed();
+    else if (tabId === 'tab-analytics') setTimeout(renderAnalyticsCharts, 100);
+    else if (tabId === 'tab-dashboard') renderDashboardStats();
+    else if (tabId === 'tab-settings') renderSettingsView();
+
+    lucide.createIcons();
+}
+
+// ==========================================
+// ODOO KANBAN PIPELINE BOARD
+// ==========================================
+function renderOdooKanbanBoard() {
+    const container = document.getElementById('odooKanbanColumnsContainer');
+    if (!container) return;
+    container.innerHTML = '';
+
+    PIPELINE_STAGES.forEach(stage => {
+        const stageProjects = projects.filter(p => p.stage === stage.id);
+        const col = document.createElement('div');
+        col.className = 'odoo-kanban-col';
+
+        let cardsHtml = '';
+        if (stageProjects.length === 0) {
+            cardsHtml = '<div class="text-xs text-muted text-center py-4">لا توجد مشروعات بهذه المرحلة</div>';
+        } else {
+            stageProjects.forEach(p => {
+                cardsHtml += `
+                    <div class="odoo-kanban-card" onclick="openAdvanceStageModal('${p.id}')">
+                        <div class="flex justify-between items-center mb-1">
+                            <strong class="text-blue font-bold">${p.id}</strong>
+                            <span class="badge-neutral text-xs">${p.gov}</span>
+                        </div>
+                        <h4 class="font-bold text-navy mb-1" style="font-size:0.88rem;">${p.name}</h4>
+                        <div class="text-xs text-muted mb-2">
+                            <span>${p.product} (${p.color})</span> • <strong>${p.units}</strong>
+                        </div>
+                        <div class="flex justify-between items-center text-xs pt-2 border-t">
+                            <span class="text-muted">المسؤول: <strong class="text-navy">${p.salesRep}</strong></span>
+                            <span class="text-rose font-bold">${p.deliveryDate ? 'تسليم: ' + p.deliveryDate : '2026-09-01'}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        col.innerHTML = `
+            <div class="odoo-kanban-col-header">
+                <span class="text-navy font-bold">${stage.name}</span>
+                <span class="stage-pill ${stage.class}">${stageProjects.length}</span>
+            </div>
+            <div class="flex flex-col gap-2">
+                ${cardsHtml}
+            </div>
+        `;
+        container.appendChild(col);
+    });
+
+    lucide.createIcons();
+}
+
+// ==========================================
+// ODOO CALENDAR VIEW SCHEDULER
+// ==========================================
+function renderOdooCalendar() {
+    const container = document.getElementById('odooCalendarDaysContainer');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const daysOfWeek = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    daysOfWeek.forEach(d => {
+        const header = document.createElement('div');
+        header.className = 'odoo-calendar-day-header';
+        header.textContent = d;
+        container.appendChild(header);
+    });
+
+    // Generate 35 calendar cells for Aug/Sep 2026
+    for (let day = 1; day <= 35; day++) {
+        const dayNum = (day <= 31) ? day : (day - 31);
+        const cell = document.createElement('div');
+        cell.className = 'odoo-calendar-day-cell';
+        
+        let eventsHtml = '';
+        if (day === 2) {
+            eventsHtml += '<span class="odoo-calendar-event-pill">📋 تعاقد د. حسام ALX-102</span>';
+        } else if (day === 8) {
+            eventsHtml += '<span class="odoo-calendar-event-pill">📝 تعاقد م. أحمد ALX-103</span>';
+        } else if (day === 16) {
+            eventsHtml += '<span class="odoo-calendar-event-pill">🏭 تصنيع مصنع ALX-105</span>';
+        } else if (day === 25) {
+            eventsHtml += '<span class="odoo-calendar-event-pill">🚚 تسليم موقع د. ريهام</span>';
+        } else if (day === 30) {
+            eventsHtml += '<span class="odoo-calendar-event-pill" style="background:#fef3c7; color:#b45309; border-color:#f59e0b;">⭐ عرض سعر k1252 شادوين</span>';
+        }
+
+        cell.innerHTML = `
+            <div class="flex justify-between items-center text-xs font-bold text-muted mb-1">
+                <span>${dayNum}</span>
+                <span style="font-size:0.6rem;">${day <= 31 ? 'أغسطس' : 'سبتمبر'}</span>
+            </div>
+            ${eventsHtml}
+        `;
+        container.appendChild(cell);
+    }
+}
+
+// ==========================================
+// INVENTORY & STOCK MANAGEMENT APP
+// ==========================================
+function renderInventoryTable() {
+    const tbody = document.getElementById('inventoryTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    let totalValuation = 0;
+    let lowStockCount = 0;
+
+    inventoryData.forEach(item => {
+        const itemVal = item.qty * item.unitPrice;
+        totalValuation += itemVal;
+
+        const isLow = item.qty <= item.reorder;
+        if (isLow) lowStockCount++;
+
+        const statusBadge = isLow 
+            ? `<span class="stage-pill stage-5" style="background:#ffe4e6; color:#e11d48;">⚠️ بحاجة لإعادة طلب (Low Stock)</span>`
+            : `<span class="stage-pill stage-8" style="background:#ecfdf5; color:#059669;">✅ متوفر ومطابق (In Stock)</span>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><strong class="text-blue">${item.id}</strong></td>
+            <td><strong class="text-navy">${item.name}</strong></td>
+            <td><span class="badge-neutral">${item.category}</span> <small class="text-muted">(${item.location})</small></td>
+            <td><strong class="text-navy font-bold" style="font-size:0.95rem;">${item.qty.toLocaleString()}</strong></td>
+            <td>${item.unit}</td>
+            <td><span class="text-muted font-bold">${item.reorder} ${item.unit}</span></td>
+            <td>${formatPriceCurrency(item.unitPrice)}</td>
+            <td><strong class="text-green">${formatPriceCurrency(itemVal)}</strong></td>
+            <td>${statusBadge}</td>
+            <td class="no-print">
+                <div class="flex items-center gap-1">
+                    <button class="btn-primary btn-sm" onclick="openQuickStockIn('${item.id}')" title="إضافة رصيد">+ توريد</button>
+                    <button class="btn-secondary btn-sm" onclick="openQuickStockOut('${item.id}')" title="صرف للإنتاج">- صرف</button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    if (document.getElementById('invTotalValue')) document.getElementById('invTotalValue').textContent = formatPriceCurrency(totalValuation);
+    if (document.getElementById('invTotalSKUs')) document.getElementById('invTotalSKUs').textContent = `${inventoryData.length} أصناف نشطة`;
+    if (document.getElementById('invLowStockAlerts')) document.getElementById('invLowStockAlerts').textContent = `${lowStockCount} أصناف بحاجة للشراء`;
+
+    lucide.createIcons();
+}
+
+function openStockMoveModal(type = 'IN') {
+    document.getElementById('stockMoveType').value = type;
+    document.getElementById('stockMoveModalTitle').textContent = (type === 'IN') 
+        ? "إذن توريد وإضافة خامات للمستودع (Stock In)" 
+        : "إذن صرف خامات لخط الإنتاج والتصنيع (Stock Out)";
+
+    const select = document.getElementById('stockMoveItemSelect');
+    if (select) {
+        select.innerHTML = '';
+        inventoryData.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            opt.textContent = `${item.id} - ${item.name} (الرصيد: ${item.qty} ${item.unit})`;
+            select.appendChild(opt);
+        });
+    }
+
+    document.getElementById('stockMoveDate').value = new Date().toISOString().split('T')[0];
+    document.getElementById('stockMoveQty').value = '';
+    document.getElementById('stockMoveModal').classList.add('active');
+    lucide.createIcons();
+}
+
+function openQuickStockIn(itemId) {
+    openStockMoveModal('IN');
+    const select = document.getElementById('stockMoveItemSelect');
+    if (select) select.value = itemId;
+}
+
+function openQuickStockOut(itemId) {
+    openStockMoveModal('OUT');
+    const select = document.getElementById('stockMoveItemSelect');
+    if (select) select.value = itemId;
+}
+
+function closeStockMoveModal() {
+    document.getElementById('stockMoveModal').classList.remove('active');
+}
+
+function handleSaveStockMove(e) {
+    e.preventDefault();
+    const type = document.getElementById('stockMoveType').value;
+    const itemId = document.getElementById('stockMoveItemSelect').value;
+    const qty = parseFloat(document.getElementById('stockMoveQty').value) || 0;
+    const ref = document.getElementById('stockMoveRef').value.trim() || 'حركة يدوية';
+    const operator = document.getElementById('stockMoveOperator').value.trim() || 'أمين المخزن';
+
+    const item = inventoryData.find(i => i.id === itemId);
+    if (!item) return;
+
+    if (type === 'IN') {
+        item.qty += qty;
+        logAuditEvent("إذن إضافة مخزني", operator, `توريد وإضافة كمية (${qty} ${item.unit}) للصنف [${item.name}] - مرجع: ${ref}`, "success");
+        alert(`✅ تم إضافة (${qty} ${item.unit}) للصنف [${item.name}] بنجاح! الرصيد الجديد: ${item.qty} ${item.unit}`);
+    } else {
+        if (item.qty < qty) {
+            alert(`⚠️ تحذير: الرصيد المتاح حالياً (${item.qty} ${item.unit}) أقل من الكمية المطلوبة صرفها (${qty} ${item.unit}).`);
+            return;
+        }
+        item.qty -= qty;
+        logAuditEvent("إذن صرف مخزني", operator, `صرف كمية (${qty} ${item.unit}) من الصنف [${item.name}] لخط الإنتاج - مرجع: ${ref}`, "warning");
+        alert(`✅ تم صرف (${qty} ${item.unit}) من الصنف [${item.name}] بنجاح! الرصيد المتبقي: ${item.qty} ${item.unit}`);
+    }
+
+    closeStockMoveModal();
+    renderInventoryTable();
+}
+
+function exportInventoryToExcel() {
+    const excelRows = inventoryData.map(item => ({
+        "كود الصنف": item.id,
+        "اسم الخامة": item.name,
+        "التصنيف": item.category,
+        "الرصيد المتاح": item.qty,
+        "الوحدة": item.unit,
+        "حد إعادة الطلب": item.reorder,
+        "سعر الوحدة (ج.م)": item.unitPrice,
+        "إجمالي القيمة (ج.م)": item.qty * item.unitPrice,
+        "موقع التخزين": item.location,
+        "حالة الرصيد": item.qty <= item.reorder ? "نواقص (Low Stock)" : "متوفر ومطابق (In Stock)"
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(excelRows);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "مخزون_الخامات_المصنع");
+
+    const filename = `ALUMEX_Inventory_Stock_${new Date().toISOString().split('T')[0]}.xlsx`;
+    XLSX.writeFile(workbook, filename);
+    logAuditEvent("تصدير Excel", currentUser?.name || "المستخدم", "تصدير تقرير أرصدة وتقييم المخزون إلى Excel", "info");
+}
+
+// ==========================================
+// INVOICING & 80/20 PAYMENTS APP
+// ==========================================
+function renderInvoicesTable() {
+    const tbody = document.getElementById('invoicesTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    let totalInvoiced = 0;
+    let totalPaid = 0;
+    let totalDue = 0;
+    let paidCount = 0;
+
+    invoicesData.forEach(inv => {
+        totalInvoiced += inv.totalAmount;
+        totalPaid += inv.paidAmount;
+        totalDue += inv.dueBalance;
+        if (inv.status === 'PAID') paidCount++;
+
+        const statusBadge = inv.status === 'PAID'
+            ? `<span class="stage-pill stage-8">✅ مسدد بالكامل (Paid)</span>`
+            : `<span class="stage-pill stage-3">⏳ سداد جزئي (80% مسدد)</span>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><strong class="text-green font-bold">${inv.id}</strong></td>
+            <td><strong class="text-navy">${inv.clientName}</strong></td>
+            <td><span class="badge-neutral font-bold text-blue">${inv.orderRef}</span></td>
+            <td><strong class="text-navy font-bold">${formatPriceCurrency(inv.totalAmount)}</strong></td>
+            <td><span class="text-blue font-bold">${formatPriceCurrency(inv.paidAmount)}</span></td>
+            <td><span class="text-amber font-bold">${formatPriceCurrency(inv.dueBalance)}</span></td>
+            <td>${inv.date}</td>
+            <td><small class="text-muted font-bold">${inv.terms}</small></td>
+            <td>${statusBadge}</td>
+            <td class="no-print">
+                <div class="flex items-center gap-1">
+                    <button class="btn-primary btn-sm" onclick="printCustomerInvoice('${inv.id}')" title="طباعة الفاتورة الضريبية A4">
+                        <i data-lucide="printer"></i>
+                        <span>طباعة</span>
+                    </button>
+                    ${inv.dueBalance > 0 ? `<button class="btn-odoo-teal btn-sm" onclick="openQuickPayInvoice('${inv.id}')" title="تسجيل دفعة">+ سداد</button>` : ''}
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    if (document.getElementById('invTotalInvoiced')) document.getElementById('invTotalInvoiced').textContent = formatPriceCurrency(totalInvoiced);
+    if (document.getElementById('invTotalPaid')) document.getElementById('invTotalPaid').textContent = formatPriceCurrency(totalPaid);
+    if (document.getElementById('invTotalDue')) document.getElementById('invTotalDue').textContent = formatPriceCurrency(totalDue);
+    if (document.getElementById('invPaidInvoicesCount')) document.getElementById('invPaidInvoicesCount').textContent = `${paidCount} من ${invoicesData.length}`;
+
+    lucide.createIcons();
+}
+
+function openRegisterPaymentModal() {
+    const select = document.getElementById('payInvoiceSelect');
+    if (select) {
+        select.innerHTML = '';
+        invoicesData.forEach(inv => {
+            const opt = document.createElement('option');
+            opt.value = inv.id;
+            opt.textContent = `${inv.id} - ${inv.clientName} (المتبقي: ${inv.dueBalance.toLocaleString()} ج.م)`;
+            select.appendChild(opt);
+        });
+        if (invoicesData.length > 0) handleInvoiceSelectForPayment(invoicesData[0].id);
+    }
+
+    document.getElementById('payDateInput').value = new Date().toISOString().split('T')[0];
+    document.getElementById('registerPaymentModal').classList.add('active');
+    lucide.createIcons();
+}
+
+function openQuickPayInvoice(invId) {
+    openRegisterPaymentModal();
+    const select = document.getElementById('payInvoiceSelect');
+    if (select) {
+        select.value = invId;
+        handleInvoiceSelectForPayment(invId);
+    }
+}
+
+function handleInvoiceSelectForPayment(invId) {
+    const inv = invoicesData.find(i => i.id === invId);
+    if (!inv) return;
+    document.getElementById('payAmountInput').value = inv.dueBalance || Math.round(inv.totalAmount * 0.2);
+}
+
+function closeRegisterPaymentModal() {
+    document.getElementById('registerPaymentModal').classList.remove('active');
+}
+
+function handleSaveRegisterPayment(e) {
+    e.preventDefault();
+    const invId = document.getElementById('payInvoiceSelect').value;
+    const amount = parseFloat(document.getElementById('payAmountInput').value) || 0;
+    const payType = document.getElementById('payTypeSelect').value;
+    const method = document.getElementById('payMethodSelect').value;
+    const receiptRef = document.getElementById('payReceiptRef').value.trim() || `REC-${Date.now().toString().slice(-4)}`;
+
+    const inv = invoicesData.find(i => i.id === invId);
+    if (!inv) return;
+
+    inv.paidAmount += amount;
+    inv.dueBalance = Math.max(0, inv.totalAmount - inv.paidAmount);
+    if (inv.dueBalance === 0) inv.status = "PAID";
+
+    closeRegisterPaymentModal();
+    renderInvoicesTable();
+    logAuditEvent("تسجيل دفعة وسند قبض", currentUser?.name || "الخزينة", `تحصيل دفعة مالية بقيمة (${amount.toLocaleString()} ج.م) للفاتورة ${inv.id} (${inv.clientName}) - طريقة: ${method} - مرجع: ${receiptRef}`, "success");
+    alert(`🎉 تم اعتماد وتسجيل الدفعة المالية بنجاح!\nالمبلغ المحصل: ${amount.toLocaleString()} ج.م\nالرصيد المتبقي على العميل: ${inv.dueBalance.toLocaleString()} ج.م`);
+}
+
+function printCustomerInvoice(invId) {
+    const inv = invoicesData.find(i => i.id === invId) || invoicesData[0];
+    if (!inv) return;
+
+    document.getElementById('prtInvNumber').textContent = inv.id;
+    document.getElementById('prtInvDate').textContent = inv.date;
+    document.getElementById('prtInvOrderRef').textContent = inv.orderRef;
+    document.getElementById('prtInvClient').textContent = inv.clientName;
+    document.getElementById('prtInvAddress').textContent = inv.address;
+    document.getElementById('prtInvPhone').textContent = inv.phone;
+    document.getElementById('prtInvSalesRep').textContent = inv.salesRep;
+    document.getElementById('prtInvPaidAmount').textContent = formatPriceCurrency(inv.paidAmount);
+    document.getElementById('prtInvDueAmount').textContent = formatPriceCurrency(inv.dueBalance);
+
+    const wrapper = document.getElementById('printableInvoiceWrapper');
+    if (wrapper) wrapper.style.display = 'block';
+
+    logAuditEvent("طباعة فاتورة عميل", currentUser?.name || "الحسابات", `طباعة الفاتورة الضريبية الرسمية A4 للفاتورة ${inv.id} للعميل (${inv.clientName})`, "info");
+    openOdooApp('tab-invoicing');
+    window.print();
+}
+
+function exportInvoicesToExcel() {
+    const excelRows = invoicesData.map(inv => ({
+        "رقم الفاتورة": inv.id,
+        "اسم العميل": inv.clientName,
+        "رقم الموبايل": inv.phone,
+        "العنوان": inv.address,
+        "مرجع أمر البيع": inv.orderRef,
+        "مسؤول المبيعات": inv.salesRep,
+        "إجمالي الفاتورة (ج.م)": inv.totalAmount,
+        "الدفعة المقدمة 80%": inv.advance80,
+        "المسدد فعلياً": inv.paidAmount,
+        "المتبقي للتوريد 20%": inv.dueBalance,
+        "تاريخ الفاتورة": inv.date,
+        "موعد الاستحقاق": inv.dueDate,
+        "حالة الفاتورة": inv.status === 'PAID' ? "مسدد بالكامل (Paid)" : "سداد جزئي (Partial)"
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(excelRows);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "فواتير_العملاء_ALUMEX");
+
+    const filename = `ALUMEX_Customer_Invoices_${new Date().toISOString().split('T')[0]}.xlsx`;
+    XLSX.writeFile(workbook, filename);
+    logAuditEvent("تصدير Excel", currentUser?.name || "المستخدم", "تصدير جدول فواتير العملاء والدفعات إلى Excel", "info");
+}
+
+// ==========================================
+// UNIVERSAL SMART SEARCH & FILTERING
+// ==========================================
+function handleOdooUniversalSearch(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+        renderMasterTable();
+        renderQuotationsTable();
+        renderInventoryTable();
+        renderInvoicesTable();
+        return;
+    }
+
+    // Filter Master Projects Table
+    const projRows = document.querySelectorAll('#masterReportTableBody tr');
+    projRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+    });
+
+    // Filter Quotations Table
+    const quotRows = document.querySelectorAll('#quotationsTableBody tr');
+    quotRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+    });
+
+    // Filter Inventory Table
+    const invRows = document.querySelectorAll('#inventoryTableBody tr');
+    invRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+    });
+
+    // Filter Invoices Table
+    const invceRows = document.querySelectorAll('#invoicesTableBody tr');
+    invceRows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+    });
 }

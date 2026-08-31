@@ -63,9 +63,9 @@
                     <span id="landingThemeText">الوضع الليلي</span>
                 </button>
 
-                <button class="btn-primary" onclick="openLoginModal()">
-                    <i data-lucide="lock"></i>
-                    <span data-i18n="btnLoginPortal">🔐 تسجيل الدخول للمنظومة</span>
+                <button class="btn-primary" onclick="quickDirectLogin()">
+                    <i data-lucide="log-in"></i>
+                    <span data-i18n="btnLoginPortal">🔐 دخول المنظومة (ERP Portal)</span>
                 </button>
             </div>
         </header>
@@ -87,9 +87,9 @@
                 </p>
 
                 <div class="hero-actions">
-                    <button class="btn-hero-primary" onclick="openLoginModal()">
+                    <button class="btn-hero-primary" onclick="quickDirectLogin()">
                         <i data-lucide="log-in"></i>
-                        <span data-i18n="btnEnterSystem">دخول منظومة متابعة العمليات والمصنع (بوابة الفريق)</span>
+                        <span data-i18n="btnEnterSystem">دخول منظومة متابعة العمليات والمصنع (Odoo ERP) 🚀</span>
                     </button>
                     <a href="#productsSection" class="btn-hero-secondary">
                         <i data-lucide="sparkles"></i>
@@ -344,7 +344,7 @@
                         <label for="loginUsername">اسم المستخدم (Username)</label>
                         <div class="input-icon-wrap">
                             <i data-lucide="user"></i>
-                            <input type="text" id="loginUsername" class="form-control" placeholder="اسم المستخدم (مثل: admin, fathi...)" required autocomplete="username">
+                            <input type="text" id="loginUsername" class="form-control" value="admin" placeholder="اسم المستخدم (مثل: admin, fathi...)" autocomplete="username">
                         </div>
                     </div>
 
@@ -352,7 +352,7 @@
                         <label for="loginPassword">كلمة المرور (Password)</label>
                         <div class="input-icon-wrap" style="position:relative;">
                             <i data-lucide="lock"></i>
-                            <input type="password" id="loginPassword" class="form-control" placeholder="كلمة المرور..." required autocomplete="current-password">
+                            <input type="password" id="loginPassword" class="form-control" value="123" placeholder="كلمة المرور..." autocomplete="current-password">
                             <button type="button" class="btn-toggle-pw" onclick="togglePasswordVisibility('loginPassword', this)">
                                 <i data-lucide="eye" style="width:16px;height:16px;"></i>
                             </button>
@@ -364,9 +364,14 @@
                         <span id="loginErrorText">بيانات الدخول غير صحيحة، يرجى المحاولة مجدداً.</span>
                     </div>
 
-                    <button type="submit" class="btn-login-submit">
+                    <button type="submit" class="btn-login-submit mb-2">
                         <i data-lucide="log-in"></i>
                         <span>تسجيل الدخول للمنظومة</span>
+                    </button>
+
+                    <button type="button" class="btn-primary w-full py-2" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-weight: 800;" onclick="quickDirectLogin()">
+                        <i data-lucide="zap"></i>
+                        <span>⚡ دخول فوري كمدير عام (Admin Access)</span>
                     </button>
                 </form>
             </div>
@@ -374,7 +379,163 @@
     </div>
 
     <!-- ========================================================================== -->
-    <!-- 3. OPERATIONS TRACKING & CLOSING SYSTEM WITH SIDEBAR NAVIGATION -->
+    <!-- 3. ODOO ENTERPRISE ERP APP DRAWER & TOP NAVBAR (ALUMEX ODOO v6.0) -->
+    <!-- ========================================================================== -->
+    
+    <!-- Odoo Top Control Navbar -->
+    <header class="odoo-top-navbar no-print" id="odooTopNavbar" style="display: none;">
+        <div class="odoo-navbar-left">
+            <!-- Iconic 9-Dots App Switcher Button -->
+            <button class="odoo-app-switcher-btn" onclick="toggleOdooAppDrawer()" title="فتح شبكة تطبيقات أودو (Odoo App Launcher)">
+                <i data-lucide="grid" style="width: 22px; height: 22px;"></i>
+            </button>
+
+            <!-- Odoo Dynamic Breadcrumbs Navigation -->
+            <div class="odoo-breadcrumbs-nav">
+                <span class="odoo-breadcrumb-root" onclick="toggleOdooAppDrawer()">ALUMEX ERP</span>
+                <span class="odoo-breadcrumb-separator">/</span>
+                <span class="odoo-breadcrumb-current" id="odooBreadcrumbApp">المبيعات وعروض الأسعار</span>
+            </div>
+        </div>
+
+        <!-- Universal Search & Filters Bar -->
+        <div class="odoo-search-container">
+            <i data-lucide="search" style="width: 16px; height: 16px; color: #64748b;"></i>
+            <input type="text" id="odooUniversalSearch" class="odoo-search-input" placeholder="بحث ذكي في العملاء، المقايسات، الفواتير، والخامات..." oninput="handleOdooUniversalSearch(this.value)">
+            <span class="odoo-search-filter-pill">
+                <i data-lucide="filter" style="width: 12px; height: 12px;"></i>
+                <span>نشط</span>
+            </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- Odoo Multi-View Switchers -->
+            <div class="odoo-view-switchers">
+                <button class="odoo-view-btn active" id="btnViewList" onclick="setOdooViewMode('list')" title="عرض القائمة (List View)">
+                    <i data-lucide="list"></i>
+                    <span>قائمة</span>
+                </button>
+                <button class="odoo-view-btn" id="btnViewKanban" onclick="setOdooViewMode('kanban')" title="عرض الكانبان (Kanban Board)">
+                    <i data-lucide="kanban"></i>
+                    <span>كانبان</span>
+                </button>
+                <button class="odoo-view-btn" id="btnViewGraph" onclick="setOdooViewMode('graph')" title="عرض الرسوم البيانية (Graph View)">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>تحليلات</span>
+                </button>
+                <button class="odoo-view-btn" id="btnViewCalendar" onclick="setOdooViewMode('calendar')" title="عرض التقويم (Calendar View)">
+                    <i data-lucide="calendar"></i>
+                    <span>تقويم</span>
+                </button>
+            </div>
+
+            <!-- Currency Selector in Odoo Bar -->
+            <select id="currencySelector" class="form-control text-xs" style="width:auto; font-weight:bold; height: 32px; background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3);" onchange="handleCurrencyChange(this.value)">
+                <option value="EGP">EGP (ج.م) 🇪🇬</option>
+                <option value="USD">USD ($) 🇺🇸</option>
+                <option value="SAR">SAR (ر.س) 🇸🇦</option>
+                <option value="AED">AED (د.إ) 🇦🇪</option>
+                <option value="EUR">EUR (€) 🇪🇺</option>
+            </select>
+
+            <!-- Language Switcher -->
+            <button class="lang-toggle-btn" style="height: 32px; padding: 0.2rem 0.6rem;" onclick="toggleLanguage()" title="تبديل اللغة">
+                <i data-lucide="globe" style="width:14px;height:14px;"></i>
+                <span id="appLangText">EN 🇬🇧</span>
+            </button>
+
+            <!-- Theme Toggle -->
+            <button class="theme-toggle-btn" style="height: 32px; width: 32px;" onclick="toggleTheme()" title="تبديل الثيم">
+                <i data-lucide="moon" id="topThemeIcon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Odoo App Launcher Drawer Overlay -->
+    <div class="odoo-app-drawer-overlay no-print" id="odooAppDrawer" onclick="closeOdooAppDrawerOnBackdrop(event)">
+        <div class="odoo-drawer-header">
+            <h2>تطبيقات منظومة ALUMEX Enterprise ERP</h2>
+            <p>اختر التطبيق أو الموديول المطلوب لبدء إدارته مباشرة</p>
+        </div>
+
+        <div class="odoo-apps-grid">
+            <!-- App 1: CRM & Leads -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-social-crm')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                    <i data-lucide="share-2" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">العملاء و CRM</span>
+                <span class="odoo-app-badge" id="odooBadgeCRM">3</span>
+            </div>
+
+            <!-- App 2: Sales & Quotations -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-quotations')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #714B67 0%, #5d3b54 100%);">
+                    <i data-lucide="file-spreadsheet" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">المبيعات وعروض الأسعار</span>
+            </div>
+
+            <!-- App 3: Manufacturing & MRP -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-factory-production')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+                    <i data-lucide="factory" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">التصنيع وخط الإنتاج</span>
+            </div>
+
+            <!-- App 4: Inventory & Stock (NEW) -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-inventory')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #00A09D 0%, #008785 100%);">
+                    <i data-lucide="boxes" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">المخزون والمستودعات</span>
+            </div>
+
+            <!-- App 5: Invoicing & Accounting (NEW) -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-invoicing')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #10b981 0%, #047857 100%);">
+                    <i data-lucide="receipt" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">الفوترة والدفعات (80/20)</span>
+            </div>
+
+            <!-- App 6: Field Service & Install -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-handovers')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);">
+                    <i data-lucide="shield-check" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">التركيبات ومحاضر الاستلام</span>
+            </div>
+
+            <!-- App 7: Operations & Pipeline -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-dashboard')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);">
+                    <i data-lucide="layout-dashboard" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">لوحة القيادة والعمليات</span>
+            </div>
+
+            <!-- App 8: ISO & Standards -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-iso-audit')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);">
+                    <i data-lucide="shield" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">معايير الجودة والتدقيق</span>
+            </div>
+
+            <!-- App 9: Settings & HR -->
+            <div class="odoo-app-item" onclick="openOdooApp('tab-settings')">
+                <div class="odoo-app-icon-box" style="background: linear-gradient(135deg, #475569 0%, #334155 100%);">
+                    <i data-lucide="settings" style="width: 32px; height: 32px;"></i>
+                </div>
+                <span class="odoo-app-name">إعدادات المنظومة والموظفين</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================== -->
+    <!-- 4. OPERATIONS TRACKING & CLOSING SYSTEM WITH SIDEBAR NAVIGATION -->
     <!-- ========================================================================== -->
     <div class="app-layout-sidebar-wrap" id="appLayout" style="display: none;">
         
@@ -386,7 +547,7 @@
                     <img src="assets/logo.png" alt="Alumix" class="brand-logo-sidebar" onerror="this.src='logo.png'">
                     <div>
                         <h2 class="sidebar-brand-title">ألوميكس العالمية</h2>
-                        <span class="sidebar-brand-subtitle">ALUMEX Decor Solutions</span>
+                        <span class="sidebar-brand-subtitle">ALUMEX Odoo Enterprise v6.0</span>
                     </div>
                 </div>
 
@@ -401,44 +562,68 @@
 
                 <!-- Navigation Links List -->
                 <div class="sidebar-nav-section">
-                    <span class="sidebar-section-label">أقسام المنظومة والعمليات</span>
+                    <span class="sidebar-section-label">تطبيقات وموديولات Odoo ERP</span>
                     <ul class="sidebar-menu">
                         <li>
-                            <a class="sidebar-item active" data-tab="tab-dashboard" onclick="switchTab('tab-dashboard')">
+                            <a class="sidebar-item active" data-tab="tab-dashboard" onclick="openOdooApp('tab-dashboard')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="layout-dashboard"></i>
-                                    <span data-i18n="tabDashboard">لوحة التحكم وقمع العمليات</span>
+                                    <span data-i18n="tabDashboard">لوحة القيادة والعمليات</span>
                                 </div>
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-social-crm" onclick="switchTab('tab-social-crm')">
+                            <a class="sidebar-item" data-tab="tab-social-crm" onclick="openOdooApp('tab-social-crm')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="share-2"></i>
-                                    <span data-i18n="tabSocialCRM">السوشيال ميديا والسيلز CRM</span>
+                                    <span data-i18n="tabSocialCRM">العملاء والسيلز CRM</span>
                                 </div>
                                 <span class="sidebar-badge sidebar-badge-gold" id="badgeSocialLeads">0</span>
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-master-report" onclick="switchTab('tab-master-report')">
+                            <a class="sidebar-item" data-tab="tab-quotations" onclick="openOdooApp('tab-quotations')">
+                                <div class="sidebar-item-content">
+                                    <i data-lucide="file-spreadsheet"></i>
+                                    <span data-i18n="tabQuotations">المبيعات وعروض الأسعار</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-item" data-tab="tab-inventory" onclick="openOdooApp('tab-inventory')">
+                                <div class="sidebar-item-content">
+                                    <i data-lucide="boxes" style="color: var(--odoo-teal);"></i>
+                                    <span>المخزون والمستودعات 📦</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-item" data-tab="tab-invoicing" onclick="openOdooApp('tab-invoicing')">
+                                <div class="sidebar-item-content">
+                                    <i data-lucide="receipt" style="color: #10b981;"></i>
+                                    <span>الفوترة والدفعات (80/20) 💰</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-item" data-tab="tab-factory-production" onclick="openOdooApp('tab-factory-production')">
+                                <div class="sidebar-item-content">
+                                    <i data-lucide="factory"></i>
+                                    <span data-i18n="tabFactory">التصنيع وخط الإنتاج MRP</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="sidebar-item" data-tab="tab-master-report" onclick="openOdooApp('tab-master-report')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="clipboard-list"></i>
-                                    <span data-i18n="tabMasterReport">تقرير المتابعة والتقفيل</span>
+                                    <span data-i18n="tabMasterReport">تقرير المشروعات والتقفيل</span>
                                 </div>
                                 <span class="sidebar-badge" id="badgeTotalProjects">0</span>
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-factory-production" onclick="switchTab('tab-factory-production')">
-                                <div class="sidebar-item-content">
-                                    <i data-lucide="factory"></i>
-                                    <span data-i18n="tabFactory">أوامر تشغيل المصنع (10 محطات)</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="sidebar-item" data-tab="tab-visualizer" onclick="switchTab('tab-visualizer')">
+                            <a class="sidebar-item" data-tab="tab-visualizer" onclick="openOdooApp('tab-visualizer')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="sparkles"></i>
                                     <span data-i18n="tabVisualizer">محاكي الأنظمة والتشطيبات 🏗️</span>
@@ -446,7 +631,7 @@
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-calculator" onclick="switchTab('tab-calculator')">
+                            <a class="sidebar-item" data-tab="tab-calculator" onclick="openOdooApp('tab-calculator')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="calculator"></i>
                                     <span data-i18n="tabCalculator">حاسبة المقايسات الفورية ⚡</span>
@@ -454,50 +639,42 @@
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-quotations" onclick="switchTab('tab-quotations')">
-                                <div class="sidebar-item-content">
-                                    <i data-lucide="file-spreadsheet"></i>
-                                    <span data-i18n="tabQuotations">المقايسات وعروض الأسعار</span>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="sidebar-item" data-tab="tab-contract-form" onclick="switchTab('tab-contract-form')">
+                            <a class="sidebar-item" data-tab="tab-contract-form" onclick="openOdooApp('tab-contract-form')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="file-text"></i>
-                                    <span data-i18n="tabContracts">فورمة إخطار التعاقد</span>
+                                    <span data-i18n="tabContracts">أمر البيع والتعاقد</span>
                                 </div>
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-handovers" onclick="switchTab('tab-handovers')">
+                            <a class="sidebar-item" data-tab="tab-handovers" onclick="openOdooApp('tab-handovers')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="shield-check"></i>
-                                    <span data-i18n="tabHandovers">محاضر الاستلام والضمان</span>
+                                    <span data-i18n="tabHandovers">التركيبات ومحاضر الاستلام</span>
                                 </div>
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-iso-audit" onclick="switchTab('tab-iso-audit')">
+                            <a class="sidebar-item" data-tab="tab-iso-audit" onclick="openOdooApp('tab-iso-audit')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="shield"></i>
-                                    <span data-i18n="tabIsoAudit">معايير الجودة والتدقيق الأمني 🛡️</span>
+                                    <span data-i18n="tabIsoAudit">معايير الجودة والتدقيق 🛡️</span>
                                 </div>
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-analytics" onclick="switchTab('tab-analytics')">
+                            <a class="sidebar-item" data-tab="tab-analytics" onclick="openOdooApp('tab-analytics')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="bar-chart-3"></i>
-                                    <span data-i18n="tabAnalytics">تحليلات الأداء والمدد</span>
+                                    <span data-i18n="tabAnalytics">تحليلات الأداء والتقارير</span>
                                 </div>
                             </a>
                         </li>
                         <li>
-                            <a class="sidebar-item" data-tab="tab-settings" onclick="switchTab('tab-settings')">
+                            <a class="sidebar-item" data-tab="tab-settings" onclick="openOdooApp('tab-settings')">
                                 <div class="sidebar-item-content">
                                     <i data-lucide="settings"></i>
-                                    <span data-i18n="tabSettings">إعدادات المنظومة ⚙️</span>
+                                    <span data-i18n="tabSettings">إعدادات المنظومة والموظفين ⚙️</span>
                                 </div>
                             </a>
                         </li>
@@ -1032,71 +1209,301 @@
                 </section>
 
                 <!-- ========================================== -->
-                <!-- TAB: INTERACTIVE 3D PRODUCT VISUALIZER -->
+                <!-- TAB: INTERACTIVE 3D PRODUCT & WINDOW SIMULATOR -->
                 <!-- ========================================== -->
                 <section id="tab-visualizer" class="tab-pane">
                     <div class="visualizer-card no-print">
-                        <div class="panel-header" style="border:none; padding:0 0 1rem 0;">
+                        <div class="panel-header" style="border:none; padding:0 0 1.25rem 0;">
                             <div class="panel-title-wrap">
                                 <i data-lucide="sparkles" class="panel-icon text-blue"></i>
-                                <h3 class="panel-title">محاكي الأنظمة والتشطيبات التفاعلي (Interactive 3D Configurator)</h3>
+                                <div>
+                                    <h3 class="panel-title">المحاكي الهندسي التفاعلي ثلاثي الأبعاد لكافة أنظمة الشبابيك والأبواب (ALUMEX 3D Simulator)</h3>
+                                    <p class="text-xs text-muted">محاكاة واقعية للحركة الميكانيكية، زوايا الفتح، مواتير Somfy، عزل الصوت والحرارة، والألوان</p>
+                                </div>
                             </div>
-                            <span class="badge-neutral" style="background:#eff6ff; color:#2563eb; font-weight:bold;">مواتير Somfy الفرنسية الذكية</span>
+                            <div class="flex items-center gap-2">
+                                <span class="badge-neutral" style="background:#eff6ff; color:#2563eb; font-weight:800;">Kraftline UPVC • SAINT GOBAIN • Somfy RTS</span>
+                            </div>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                            <!-- Visualizer Stage -->
-                            <div class="visualizer-display-stage">
-                                <div class="window-simulator-frame" id="simWindowFrame">
-                                    <div class="shutter-top-box">SOMFY MOTORIZED SHUTTER</div>
-                                    <div class="shutter-curtain-slats" id="simShutterCurtain"></div>
-                                    <div class="window-glass-sash" id="simGlassSash">
-                                        <div class="window-handle-knob"></div>
+                        <!-- 1. Window System Types Selector Tabs -->
+                        <div class="sim-models-selector-grid mb-4">
+                            <button type="button" class="sim-model-btn active" onclick="switchSimModel('sliding-2', this)">
+                                <i data-lucide="split-square-horizontal"></i>
+                                <div>
+                                    <strong>جرار 2 ضلفة</strong>
+                                    <small>سحاب بسلك ناموس</small>
+                                </div>
+                            </button>
+                            <button type="button" class="sim-model-btn" onclick="switchSimModel('sliding-4', this)">
+                                <i data-lucide="gallery-horizontal"></i>
+                                <div>
+                                    <strong>جرار 4 ضلف بانوراما</strong>
+                                    <small>فتحات واسعة وفيلات</small>
+                                </div>
+                            </button>
+                            <button type="button" class="sim-model-btn" onclick="switchSimModel('casement-1', this)">
+                                <i data-lucide="door-open"></i>
+                                <div>
+                                    <strong>مفصلي درفة واحدة</strong>
+                                    <small>فتح 3D دوران 90°</small>
+                                </div>
+                            </button>
+                            <button type="button" class="sim-model-btn" onclick="switchSimModel('tilt-turn', this)">
+                                <i data-lucide="refresh-cw"></i>
+                                <div>
+                                    <strong>مفصلي قلاب 2 في 1</strong>
+                                    <small>تهوية علوية + فتح كامل</small>
+                                </div>
+                            </button>
+                            <button type="button" class="sim-model-btn" onclick="switchSimModel('top-hung', this)">
+                                <i data-lucide="arrow-up-right-square"></i>
+                                <div>
+                                    <strong>قلاب حمام ومطبخ</strong>
+                                    <small>تهوية مع خصوصية</small>
+                                </div>
+                            </button>
+                            <button type="button" class="sim-model-btn" onclick="switchSimModel('combo-shutter', this)">
+                                <i data-lucide="shield-check"></i>
+                                <div>
+                                    <strong>كومبو UPVC + شتر</strong>
+                                    <small>مواتير Somfy وريموت</small>
+                                </div>
+                            </button>
+                            <button type="button" class="sim-model-btn" onclick="switchSimModel('french-door', this)">
+                                <i data-lucide="columns"></i>
+                                <div>
+                                    <strong>باب بلكونة درفتين</strong>
+                                    <small>فرنسي مفصلي للخارج</small>
+                                </div>
+                            </button>
+                            <button type="button" class="sim-model-btn" onclick="switchSimModel('fixed-georgian', this)">
+                                <i data-lucide="grid"></i>
+                                <div>
+                                    <strong>ثابت جورجيان بار</strong>
+                                    <small>ديكور وزجاج عازل</small>
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- 2. Main Simulator Stage & Customizer Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            
+                            <!-- Left: Interactive Visual Display 3D Stage (Cols 7) -->
+                            <div class="lg:col-span-7">
+                                <div class="sim-stage-container" id="simEnvironmentStage">
+                                    
+                                    <!-- Environment & Lighting Controls Bar -->
+                                    <div class="sim-env-toolbar">
+                                        <div class="flex items-center gap-1">
+                                            <button type="button" class="sim-env-btn active" id="btnEnvDay" onclick="setSimEnvironment('day')" title="إضاءة نهارية مشمسة">
+                                                ☀️ نهار
+                                            </button>
+                                            <button type="button" class="sim-env-btn" id="btnEnvNight" onclick="setSimEnvironment('night')" title="إضاءة ليلية دافئة">
+                                                🌙 ليل
+                                            </button>
+                                            <button type="button" class="sim-env-btn" id="btnEnvRain" onclick="setSimEnvironment('rain')" title="محاكاة الأمطار وعزل المياه">
+                                                🌧️ أمطار
+                                            </button>
+                                        </div>
+
+                                        <!-- Dimensions Tag -->
+                                        <div class="sim-dimension-tag">
+                                            <span id="simDimDisplay">140 سم (عرض) × 120 سم (ارتفاع) • 1.68 م²</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- The Dynamic Window Frame Box -->
+                                    <div class="sim-viewport-perspective">
+                                        <div class="window-simulator-frame" id="simWindowFrame">
+                                            
+                                            <!-- Shutter Housing Top Box (Visible for Combo / Shutter models) -->
+                                            <div class="shutter-top-box" id="simShutterTopBox" style="display: none;">
+                                                <i data-lucide="shield" style="width: 14px; height: 14px; margin-left: 4px;"></i>
+                                                <span>SOMFY RTS MOTORIZED SHUTTER</span>
+                                            </div>
+
+                                            <!-- Shutter Slat Curtain -->
+                                            <div class="shutter-curtain-slats" id="simShutterCurtain"></div>
+
+                                            <!-- Flyscreen Mesh Layer (سلك الناموس) -->
+                                            <div class="sim-flyscreen-mesh" id="simFlyscreenMesh" style="display: none;"></div>
+
+                                            <!-- Inner Glass Sashes Container (Dynamic according to Model) -->
+                                            <div class="sim-sashes-container" id="simSashesContainer">
+                                                <!-- Dynamic Sashes Rendered via JS -->
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Live Action Status Banner -->
+                                    <div class="sim-action-status-banner">
+                                        <div class="flex items-center gap-2">
+                                            <span class="status-indicator-dot" id="simStatusDot"></span>
+                                            <span id="simStatusMessage" class="font-bold text-navy">الشباك في وضع الإغلاق والتأمين الكامل (عزل 100%)</span>
+                                        </div>
+                                        <span class="text-xs font-bold text-muted" id="simCurrentAngleText">نسبة الفتح: 0%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Live Interactive Motion Slider & Quick Action Buttons -->
+                                <div class="sim-controls-strip mt-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label class="text-xs font-bold text-navy flex items-center gap-1">
+                                            <i data-lucide="sliders" style="width:14px;height:14px;" class="text-blue"></i>
+                                            <span>التحكم في زاوية / مسافة حركة الفتح (0% - 100%):</span>
+                                        </label>
+                                        <span class="font-bold text-blue text-sm" id="simSliderValDisplay">0%</span>
+                                    </div>
+                                    <input type="range" id="simOpeningSlider" min="0" max="100" value="0" class="sim-range-slider" oninput="handleSimSliderMove(this.value)">
+
+                                    <div class="sim-action-quick-buttons mt-3">
+                                        <button type="button" class="btn-primary btn-sm" onclick="setSimOpeningDirect(100)">
+                                            <i data-lucide="maximize-2"></i>
+                                            <span>فتح كامل (100%)</span>
+                                        </button>
+                                        <button type="button" class="btn-secondary btn-sm" onclick="setSimOpeningDirect(0)">
+                                            <i data-lucide="lock"></i>
+                                            <span>إغلاق وقفل (0%)</span>
+                                        </button>
+                                        <button type="button" class="btn-outline btn-sm" id="btnSimTiltOption" onclick="toggleSimTiltMode()" style="display: none;">
+                                            <i data-lucide="refresh-cw"></i>
+                                            <span id="btnSimTiltText">وضع القلاب (Tilt) 🌬️</span>
+                                        </button>
+                                        <button type="button" class="btn-outline btn-sm" id="btnSimToggleFlyscreen" onclick="toggleSimFlyscreen()">
+                                            <i data-lucide="grid"></i>
+                                            <span id="btnFlyscreenText">سلك الناموس: متاح</span>
+                                        </button>
+                                        <button type="button" class="btn-secondary btn-sm" id="btnSimSomfyShutter" onclick="toggleSimShutter()">
+                                            <i data-lucide="shield"></i>
+                                            <span id="btnSimShutterText">إنزال شتر Somfy ⬇️</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic Acoustic & Thermal Insulation Meters -->
+                                <div class="sim-insulation-meters-card mt-3">
+                                    <h4 class="font-bold text-navy text-xs mb-2 flex items-center gap-1">
+                                        <i data-lucide="activity" style="width:14px;height:14px;" class="text-green"></i>
+                                        <span>مؤشرات كفاءة العزل الحية (Live Insulation Physics):</span>
+                                    </h4>
+                                    <div class="grid grid-cols-3 gap-3 text-center">
+                                        <div class="meter-box">
+                                            <span class="meter-label">عزل الصوت والضوضاء</span>
+                                            <div class="meter-bar-track">
+                                                <div class="meter-bar-fill" id="meterSoundFill" style="width: 95%; background:#10b981;"></div>
+                                            </div>
+                                            <span class="meter-value text-green font-bold" id="meterSoundVal">95% (عزل 40dB)</span>
+                                        </div>
+                                        <div class="meter-box">
+                                            <span class="meter-label">عزل الحرارة والشمس</span>
+                                            <div class="meter-bar-track">
+                                                <div class="meter-bar-fill" id="meterHeatFill" style="width: 98%; background:#0284c7;"></div>
+                                            </div>
+                                            <span class="meter-value text-blue font-bold" id="meterHeatVal">98% (U: 1.1 W/m²K)</span>
+                                        </div>
+                                        <div class="meter-box">
+                                            <span class="meter-label">عزل المياه والأتربة</span>
+                                            <div class="meter-bar-track">
+                                                <div class="meter-bar-fill" id="meterDustFill" style="width: 100%; background:#7c3aed;"></div>
+                                            </div>
+                                            <span class="meter-value text-purple font-bold" id="meterDustVal">100% (EPDM Seal)</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Controls & Options -->
-                            <div>
-                                <h4 class="font-bold text-navy mb-2">1. اختيار لون وتشطيب قطاع الـ UPVC:</h4>
-                                <div class="visualizer-palette-grid">
-                                    <button type="button" class="palette-swatch-btn active" onclick="setSimColor('#ffffff', 'أبيض كلاسيك ناصع', this)">
-                                        <span class="swatch-color-circle" style="background:#ffffff;"></span>
-                                        <span>أبيض كلاسيك</span>
-                                    </button>
-                                    <button type="button" class="palette-swatch-btn" onclick="setSimColor('#f5f5dc', 'بيج كافيه كريمي', this)">
-                                        <span class="swatch-color-circle" style="background:#f5f5dc;"></span>
-                                        <span>بيج كافيه</span>
-                                    </button>
-                                    <button type="button" class="palette-swatch-btn" onclick="setSimColor('#334155', 'رمادي مودرن أنثراسيت', this)">
-                                        <span class="swatch-color-circle" style="background:#334155;"></span>
-                                        <span>رمادي مودرن</span>
-                                    </button>
-                                    <button type="button" class="palette-swatch-btn" onclick="setSimColor('#5c3a21', 'خشابي ماهوجني ذهبي', this)">
-                                        <span class="swatch-color-circle" style="background:#5c3a21;"></span>
-                                        <span>خشابي ماهوجني</span>
-                                    </button>
+                            <!-- Right: Customizer Options & Technical Specs (Cols 5) -->
+                            <div class="lg:col-span-5 sim-customizer-panel">
+                                
+                                <!-- 1. Color Palette Swatches -->
+                                <div class="customizer-group mb-4">
+                                    <h4 class="customizer-group-title">
+                                        <span>1. لون وتشطيب قطاع Kraftline UPVC:</span>
+                                        <span class="text-blue font-bold text-xs" id="simSelectedColorLabel">أبيض كلاسيك ناصع</span>
+                                    </h4>
+                                    <div class="sim-palette-grid">
+                                        <button type="button" class="palette-swatch-btn active" onclick="setSimColor('#ffffff', 'أبيض كلاسيك ناصع (RAL 9016)', this)">
+                                            <span class="swatch-color-circle" style="background:#ffffff; border:1px solid #cbd5e1;"></span>
+                                            <span>أبيض ناصع</span>
+                                        </button>
+                                        <button type="button" class="palette-swatch-btn" onclick="setSimColor('#f5f5dc', 'بيج كافيه كريمي (RAL 1013)', this)">
+                                            <span class="swatch-color-circle" style="background:#f5f5dc; border:1px solid #cbd5e1;"></span>
+                                            <span>بيج كافيه</span>
+                                        </button>
+                                        <button type="button" class="palette-swatch-btn" onclick="setSimColor('#334155', 'رمادي أنثراسيت مودرن (RAL 7016)', this)">
+                                            <span class="swatch-color-circle" style="background:#334155;"></span>
+                                            <span>رمادي أنثراسيت</span>
+                                        </button>
+                                        <button type="button" class="palette-swatch-btn" onclick="setSimColor('#5c3a21', 'خشابي ماهوجني ذهبي (Golden Oak)', this)">
+                                            <span class="swatch-color-circle" style="background: linear-gradient(135deg, #78350f, #451a03);"></span>
+                                            <span>خشابي ماهوجني</span>
+                                        </button>
+                                        <button type="button" class="palette-swatch-btn" onclick="setSimColor('#3b2219', 'خشابي جوزي غامق (Dark Walnut)', this)">
+                                            <span class="swatch-color-circle" style="background: linear-gradient(135deg, #451a03, #291102);"></span>
+                                            <span>خشابي جوزي</span>
+                                        </button>
+                                        <button type="button" class="palette-swatch-btn" onclick="setSimColor('#18181b', 'أسود مط فاخر (Matte Black)', this)">
+                                            <span class="swatch-color-circle" style="background:#18181b;"></span>
+                                            <span>أسود مط</span>
+                                        </button>
+                                    </div>
                                 </div>
 
-                                <h4 class="font-bold text-navy mt-4 mb-2">2. تجربة الحركة الميكانيكية والتشغيل:</h4>
-                                <div class="flex items-center gap-3 mb-3">
-                                    <button class="btn-primary btn-sm" onclick="toggleSimWindowSash()">
-                                        <i data-lucide="maximize-2"></i>
-                                        <span id="btnSimSashText">فتح الشباك السحاب</span>
-                                    </button>
-                                    <button class="btn-secondary btn-sm" onclick="toggleSimShutter()">
-                                        <i data-lucide="shield"></i>
-                                        <span id="btnSimShutterText">إنزال شتر Somfy ⬇️</span>
-                                    </button>
+                                <!-- 2. Glass Selection (Saint-Gobain) -->
+                                <div class="customizer-group mb-4">
+                                    <h4 class="customizer-group-title">
+                                        <span>2. نوع ومعالجة الزجاج (Saint-Gobain Glass):</span>
+                                        <span class="text-blue font-bold text-xs" id="simSelectedGlassLabel">دبل شفاف 24مم</span>
+                                    </h4>
+                                    <div class="sim-glass-selector-grid">
+                                        <button type="button" class="sim-glass-btn active" onclick="setSimGlassType('clear', 'دبل شفاف نقي 24مم عازل', this)">
+                                            <div class="glass-preview-swatch clear-glass"></div>
+                                            <span>دبل شفاف نقي</span>
+                                        </button>
+                                        <button type="button" class="sim-glass-btn" onclick="setSimGlassType('blue', 'دبل عاكس أزرق رويال (Reflective Blue)', this)">
+                                            <div class="glass-preview-swatch blue-glass"></div>
+                                            <span>عاكس أزرق رويال</span>
+                                        </button>
+                                        <button type="button" class="sim-glass-btn" onclick="setSimGlassType('bronze', 'دبل عاكس برونز مانع للحرارة', this)">
+                                            <div class="glass-preview-swatch bronze-glass"></div>
+                                            <span>عاكس برونز</span>
+                                        </button>
+                                        <button type="button" class="sim-glass-btn" onclick="setSimGlassType('frosted', 'كريستال مسنفر مثلج للخصوصية', this)">
+                                            <div class="glass-preview-swatch frosted-glass"></div>
+                                            <span>كريستال مسنفر</span>
+                                        </button>
+                                        <button type="button" class="sim-glass-btn" onclick="setSimGlassType('georgian', 'دبل شفاف مع جورجيان بار داخلي', this)">
+                                            <div class="glass-preview-swatch georgian-glass"></div>
+                                            <span>جورجيان بار Grid</span>
+                                        </button>
+                                    </div>
                                 </div>
 
-                                <div class="p-3 bg-subtle border rounded text-xs text-muted mt-3">
-                                    <strong class="text-navy block mb-1">المواصفات المختارة حالياً في المحاكي:</strong>
-                                    • القطاع: <span id="simSelectedColorText" class="font-bold text-blue">أبيض كلاسيك ناصع</span> (سمك 70مم 5 غرف عزل).<br>
-                                    • الزجاج: دبل عازل للصوت 24مم مع غاز الأرجون.<br>
-                                    • الموتور: Somfy RTS فرنسي أصلي مع ريموت كنترول.
+                                <!-- 3. Technical Specifications Summary Card -->
+                                <div class="sim-specs-summary-card mb-3">
+                                    <div class="flex justify-between items-center mb-2 pb-2 border-b">
+                                        <h4 class="font-bold text-navy text-sm">📋 ملخص المواصفات الهندسية:</h4>
+                                        <span class="stage-pill stage-8 font-bold">ضمان 10 سنوات</span>
+                                    </div>
+                                    <ul class="sim-specs-list text-xs">
+                                        <li><strong>النظام المختار:</strong> <span id="specSystemName" class="text-blue font-bold">شباك جرار 2 ضلفة مع سلك سحاب</span></li>
+                                        <li><strong>قطاع الـ UPVC:</strong> <span id="specProfileName">Kraftline تركي 60مم (عزل كامل)</span></li>
+                                        <li><strong>الزجاج المعتمد:</strong> <span id="specGlassName">Saint-Gobain دبل شفاف 24مم</span></li>
+                                        <li><strong>الإكسسوار والمفصلات:</strong> <span>Fornax / Vorne أوروبية متعددة نقاط الغلق</span></li>
+                                        <li><strong>الموتور والشتر:</strong> <span id="specMotorName">بدون شتر (شباك منفصل)</span></li>
+                                        <li><strong>السعر التقديري للمتر:</strong> <strong class="text-green font-bold text-sm" id="specEstimatedPrice">4,250 ج.م / م²</strong></li>
+                                    </ul>
                                 </div>
+
+                                <!-- 4. Direct Transfer to Quotation Builder Action -->
+                                <button type="button" class="btn-primary w-full py-3" onclick="transferSimSpecsToQuotationBuilder()">
+                                    <i data-lucide="file-spreadsheet"></i>
+                                    <span>نقل هذه المواصفات لإنشاء عرض سعر فوري (Quotation) ⚡</span>
+                                </button>
                             </div>
+
                         </div>
                     </div>
                 </section>
@@ -1244,31 +1651,48 @@
                 <!-- ========================================== -->
                 <section id="tab-quotations" class="tab-pane">
                     
+                    <!-- Top Toolbar & List Card -->
                     <div class="panel-card mb-4 no-print">
                         <div class="panel-header">
                             <div class="panel-title-wrap">
                                 <i data-lucide="file-spreadsheet" class="panel-icon text-amber"></i>
-                                <h3 class="panel-title">المقايسات الفنية وعروض الأسعار المعتمدة للعملاء</h3>
+                                <h3 class="panel-title">المقايسات الفنية وعروض الأسعار المعتمدة (Alumix Quotations)</h3>
                             </div>
-                            <button class="btn-primary" onclick="openAddQuotationModal()">
-                                <i data-lucide="plus-circle"></i>
-                                <span>+ إنشاء مقايسة جديدة</span>
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <select id="quotationSelectDropdown" class="form-control text-xs font-bold" style="min-width: 300px;" onchange="handleSelectQuotationToView(this.value)">
+                                    <option value="k1252">⭐ k1252 - شركة شادوين (عرض السعر المعتمد 81,687 ج.م)</option>
+                                    <option value="QUOT-2026-01">QUOT-2026-01 - د. سحر المصري (شتر حماية)</option>
+                                    <option value="QUOT-2026-02">QUOT-2026-02 - أ. منى الشريف (شبابيك UPVC)</option>
+                                </select>
+                                <button class="btn-primary" onclick="printActiveQuotation()">
+                                    <i data-lucide="printer"></i>
+                                    <span>طباعة عرض السعر (A4 / PDF)</span>
+                                </button>
+                                <button class="btn-whatsapp" onclick="sendActiveQuotationWhatsApp()">
+                                    <i data-lucide="message-circle"></i>
+                                    <span>إرسال عبر WhatsApp 💬</span>
+                                </button>
+                                <button class="btn-secondary" onclick="exportActiveQuotationExcel()">
+                                    <i data-lucide="download"></i>
+                                    <span>تصدير Excel</span>
+                                </button>
+                            </div>
                         </div>
 
+                        <!-- Summary Table of Quotations in System -->
                         <div class="table-responsive">
                             <table class="data-table">
                                 <thead>
                                     <tr>
                                         <th>رقم المقايسة</th>
-                                        <th>اسم العميل</th>
-                                        <th>الهاتف والموقع</th>
-                                        <th>المسؤول</th>
-                                        <th>المنتج والمواصفات</th>
-                                        <th>الوحدات / الأمتار</th>
-                                        <th>تاريخ المقايسة</th>
+                                        <th>اسم العميل / الشركة</th>
+                                        <th>العنوان والموقع</th>
+                                        <th>المواصفات والقطاع</th>
+                                        <th>عدد الوحدات والمساحة</th>
+                                        <th>تاريخ العرض</th>
+                                        <th>الإجمالي الصافي</th>
                                         <th>حالة الاعتماد</th>
-                                        <th>طباعة المقايسة</th>
+                                        <th>عرض وتعديل</th>
                                     </tr>
                                 </thead>
                                 <tbody id="quotationsTableBody">
@@ -1278,80 +1702,418 @@
                         </div>
                     </div>
 
-                    <!-- Printable Quotation Sheet (Classic Luxury) -->
-                    <div class="p-4" id="quotationSheetWrapper">
-                        <div class="luxury-classic-paper quotation-paper" id="printableQuotationSheet">
-                            <div class="doc-header-classic">
-                                <div class="doc-header-right">
-                                    <img src="assets/logo.png" alt="Alumix Logo" class="brand-logo-print" onerror="this.src='logo.png'">
-                                    <div>
-                                        <span class="doc-company-title-main" id="prtQuotDocCompanyName">شركة ألوميكس للحلول الديكورية والمعمارية</span>
-                                        <span class="doc-company-subtitle">ALUMEX Decor Solutions • قطاع الدراسات والمقايسات</span>
-                                        <small style="color: #64748b; font-size: 0.72rem; display: block;" id="prtQuotDocAddress">المقر: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
-                                    </div>
-                                </div>
-                                <div class="doc-header-left">
-                                    <div class="doc-meta-item"><strong>رقم المقايسة:</strong> <span id="prtQuotNumber" class="text-amber font-bold">QUOT-2026-01</span></div>
-                                    <div class="doc-meta-item"><strong>التاريخ:</strong> <span id="prtQuotDate" class="text-navy font-bold">2026-08-25</span></div>
-                                    <div class="doc-meta-item"><strong>صلاحية العرض:</strong> <span>15 يوماً من تاريخه</span></div>
-                                </div>
+                    <!-- ======================================================= -->
+                    <!-- DYNAMIC QUOTATION BUILDER & EDITOR (محرر ومنشئ العروض) -->
+                    <!-- ======================================================= -->
+                    <div class="quote-builder-card no-print">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="builder-section-title" style="margin:0; border:none; padding:0;">
+                                <i data-lucide="edit-3" class="text-blue"></i>
+                                <span>أداة بناء وتعديل عرض السعر التفاعلي (Interactive Quotation Builder):</span>
                             </div>
-
-                            <div class="doc-form-grid">
-                                <div class="doc-field-cell"><strong>السيد العميل:</strong> <span id="prtQuotClientName">أ. فلان الفلاني</span></div>
-                                <div class="doc-field-cell"><strong>رقم الهاتف:</strong> <span id="prtQuotPhone">010XXXXXXXX</span></div>
-                                <div class="doc-field-cell"><strong>الموقع / العنوان:</strong> <span id="prtQuotLocation">القاهرة</span></div>
-                                <div class="doc-field-cell"><strong>مسؤول المبيعات:</strong> <span id="prtQuotSalesRep">أ. فتحي</span></div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" class="btn-secondary btn-sm" onclick="resetBuilderToBlank()" title="تفريغ كافة الحقول والبدء بعرض سعر جديد وفارغ">
+                                    <i data-lucide="file-plus-2"></i>
+                                    <span>🧹 تفريغ النموذج (عرض سعر فارغ جديد)</span>
+                                </button>
+                                <button type="button" class="btn-secondary btn-sm" onclick="loadSampleShadoweenQuotation()" title="استرجاع بيانات نموذج شركة شادوين k1252">
+                                    <i data-lucide="rotate-ccw"></i>
+                                    <span>⭐ تحميل نموذج k1252</span>
+                                </button>
+                                <button type="button" class="btn-primary btn-sm" onclick="saveCurrentBuilderQuotation()">
+                                    <i data-lucide="save"></i>
+                                    <span>💾 حفظ وتحديث عرض السعر</span>
+                                </button>
                             </div>
+                        </div>
 
-                            <table class="inspection-table mt-4">
+                        <!-- 1. Header Information Inputs -->
+                        <div class="builder-meta-grid">
+                            <div class="form-field">
+                                <label>رقم عرض السعر *</label>
+                                <input type="text" id="bldQuoteNo" class="form-control font-bold" value="k1252" oninput="syncBuilderToOfficialSheet()">
+                            </div>
+                            <div class="form-field">
+                                <label>التاريخ *</label>
+                                <input type="text" id="bldQuoteDate" class="form-control" value="30/8/2026" oninput="syncBuilderToOfficialSheet()">
+                            </div>
+                            <div class="form-field">
+                                <label>السادة (اسم العميل / الشركة) *</label>
+                                <input type="text" id="bldQuoteClient" class="form-control font-bold" value="شركة شادوين" oninput="syncBuilderToOfficialSheet()">
+                            </div>
+                            <div class="form-field">
+                                <label>العنوان والموقع التفصيلي</label>
+                                <input type="text" id="bldQuoteAddress" class="form-control" value="سيفورا عماره 28 الدور الارضي" oninput="syncBuilderToOfficialSheet()">
+                            </div>
+                            <div class="form-field">
+                                <label>الموضوع</label>
+                                <input type="text" id="bldQuoteSubject" class="form-control" value="اعمال ابواب و شبابيك UPVC" oninput="syncBuilderToOfficialSheet()">
+                            </div>
+                        </div>
+
+                        <!-- Specifications Inputs -->
+                        <div class="form-row-grid mb-3">
+                            <div class="form-field">
+                                <label>نوع القطاع (Profile)</label>
+                                <input type="text" id="bldQuoteProfile" class="form-control" value="kraft line" oninput="syncBuilderToOfficialSheet()">
+                            </div>
+                            <div class="form-field">
+                                <label>نوع الإكسسوار (Hardware)</label>
+                                <input type="text" id="bldQuoteHardware" class="form-control" value="FORNAX / VORNE" oninput="syncBuilderToOfficialSheet()">
+                            </div>
+                            <div class="form-field">
+                                <label>نوع الزجاج (Glass)</label>
+                                <input type="text" id="bldQuoteGlass" class="form-control" value="SAINT GOBAIN" oninput="syncBuilderToOfficialSheet()">
+                            </div>
+                        </div>
+
+                        <!-- 2. Dynamic Items Table in Builder -->
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-navy">جدول بنود المقاسات والمواصفات (يتم حساب المساحة والمجموع تلقائياً):</span>
+                            <button type="button" class="btn-success btn-sm" onclick="addBlankItemRow()">
+                                <i data-lucide="plus"></i>
+                                <span>+ إضافة بند جديد للجدول</span>
+                            </button>
+                        </div>
+
+                        <div class="builder-table-wrap">
+                            <table class="builder-table">
                                 <thead>
                                     <tr>
-                                        <th>م</th>
-                                        <th>بيان النظام والمواصفات الفنية المعتمدة</th>
-                                        <th>اللون ونوع الزجاج والمواتير</th>
-                                        <th>الكمية والوحدات</th>
-                                        <th>الحالة والاعتماد</th>
+                                        <th style="width: 35px;">م</th>
+                                        <th class="cell-med">المكان / الوصف</th>
+                                        <th class="cell-narrow">العرض (سم)</th>
+                                        <th class="cell-narrow">الارتفاع (سم)</th>
+                                        <th class="cell-narrow">العدد</th>
+                                        <th class="cell-narrow">المساحة (م²)</th>
+                                        <th class="cell-narrow">السعر (ج.م)</th>
+                                        <th class="cell-med">المجموع (ج.م)</th>
+                                        <th class="cell-narrow">اللون</th>
+                                        <th class="cell-wide">نموذج الشباك</th>
+                                        <th class="cell-wide">نوع الزجاج</th>
+                                        <th style="width: 45px;">حذف</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>1</td>
-                                        <td><strong id="prtQuotProduct">شبابيك وأبواب UPVC قطاع معزول</strong></td>
-                                        <td>أبيض كلاسيك / زجاج دبل عازل 24 مم / مواتير Somfy</td>
-                                        <td><strong id="prtQuotUnits">6 شبابيك</strong></td>
-                                        <td><span class="text-green font-bold" id="prtQuotStatus">معتمد وجاهز للتعاقد</span></td>
-                                    </tr>
+                                <tbody id="builderItemsTableBody">
+                                    <!-- Dynamic Rows generated by JS -->
                                 </tbody>
                             </table>
+                        </div>
 
-                            <div class="warranty-seal-box">
-                                <i data-lucide="award" class="warranty-seal-icon"></i>
-                                <div class="warranty-seal-text">
-                                    <h4>الضمان والاشتراطات الفنية المعتمدة من ألوميكس (ALUMEX Standards)</h4>
-                                    <p id="prtQuotWarrantyDesc">• ضمان 10 سنوات على قطاعات الـ UPVC ضد عيوب الصناعة وعزل الأتربة والماء.<br>• ضمان 5 سنوات على مواتير الشتر الفرنسية Somfy الأصلية.<br>• يشمل العرض التوريد والتركيب والتشغيل التام بالموقع بأيدي مهندسين وفنيين معتمدين.</p>
+                        <!-- 3. Financial Summary & Discount in Builder -->
+                        <div class="builder-footer-bar">
+                            <div class="flex items-center gap-3">
+                                <div class="form-field" style="width: 140px;">
+                                    <label>تكلفة النقل (ج.م)</label>
+                                    <input type="number" id="bldQuoteShipping" class="form-control" value="0" min="0" oninput="runBuilderLiveCalculations()">
+                                </div>
+                                <div class="form-field" style="width: 120px;">
+                                    <label>نسبة الخصم (%)</label>
+                                    <input type="number" id="bldQuoteDiscount" class="form-control" value="5" min="0" max="50" oninput="runBuilderLiveCalculations()">
                                 </div>
                             </div>
 
-                            <div class="doc-signatures-grid">
-                                <div class="doc-sign-box">
-                                    <div class="doc-sign-title">مسؤول المبيعات والدراسات</div>
-                                    <div class="sign-space">التوقيع: ...........................</div>
+                            <div class="builder-calc-summary-row">
+                                <div>الوحدات: <strong id="bldSumUnits" class="text-navy">10</strong></div>
+                                <div>المساحة: <strong id="bldSumArea" class="text-blue">21.29 م²</strong></div>
+                                <div>الإجمالي قبل الخصم: <strong id="bldSumSubtotal" class="text-navy">85,986 ج.م</strong></div>
+                                <div>قيمة الخصم: <strong id="bldSumDiscountAmount" class="text-rose">- 4,299 ج.م</strong></div>
+                                <div>الصافي النهائي: <strong id="bldSumGrandTotal" class="text-green font-bold text-base">81,687 ج.م</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ======================================================= -->
+                    <!-- OFFICIAL ALUMIX QUOTATION SHEET VIEW (المعاينة والطباعة) -->
+                    <!-- ======================================================= -->
+                    <div class="official-quotation-wrapper" id="officialQuotationSheetView">
+                        <div class="quote-sheet-inner">
+                            
+                            <!-- Centered Yellow Top Title Badge -->
+                            <div class="text-center">
+                                <div class="quote-top-title-banner">عرض سعـر</div>
+                            </div>
+
+                            <!-- Header Metadata Grid (Logo / Specs / Client Info) -->
+                            <div class="quote-meta-header-grid">
+                                <!-- Company Logo -->
+                                <div class="flex flex-col items-center justify-center">
+                                    <img src="assets/logo.png" alt="Alumix UPVC & SHUTTER" style="height: 55px; object-fit: contain;" onerror="this.src='logo.png'">
+                                    <span style="font-size: 0.65rem; font-weight: 800; color: #1e293b; letter-spacing: 0.5px; margin-top: 2px;">UPVC & SHUTTER</span>
                                 </div>
-                                <div class="doc-sign-box">
-                                    <div class="doc-sign-title">المدير الفني المعتمد</div>
-                                    <div class="sign-space">التوقيع: ...........................</div>
+
+                                <!-- Center Warning & Specs -->
+                                <div>
+                                    <div class="quote-specs-bar">
+                                        المواصفات: قطاع <strong>(kraft line)</strong> | اكسسوار <strong>(FORNAX / VORNE)</strong> | زجاج <strong>(SAINT GOBAIN)</strong>
+                                    </div>
+                                    <div class="quote-sub-warning-note">
+                                        الأسعار توريد وتركيب لشركتكم الموقرة وليست أسعار بيع للعميل
+                                    </div>
                                 </div>
-                                <div class="doc-sign-box">
-                                    <div class="doc-sign-title">موافقة واعتماد العميل</div>
-                                    <div class="sign-space">التوقيع: ...........................</div>
+
+                                <!-- Right Side Client Data Table -->
+                                <div>
+                                    <table class="quote-meta-data-table">
+                                        <tr>
+                                            <td class="quote-meta-lbl">التاريخ :</td>
+                                            <td class="quote-meta-val" id="dispQuoteDate">30/8/2026</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="quote-meta-lbl">الساده :</td>
+                                            <td class="quote-meta-val" id="dispQuoteClient">شركة شادوين</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="quote-meta-lbl">عرض سعر رقم :</td>
+                                            <td class="quote-meta-val"><strong class="text-blue" id="dispQuoteNumber">k1252</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="quote-meta-lbl">العنوان :</td>
+                                            <td class="quote-meta-val" id="dispQuoteAddress">سيفورا عماره 28 الدور الارضي</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="quote-meta-lbl">الموضوع :</td>
+                                            <td class="quote-meta-val" id="dispQuoteSubject">اعمال ابواب و شبابيك UPVC</td>
+                                        </tr>
+                                    </table>
                                 </div>
                             </div>
 
-                            <div class="doc-footer-classic-note">
-                                <span>ألوميكس للحلول الديكورية والمعمارية • ALUMEX Decor Solutions</span>
-                                <span id="prtQuotDocFooterHours">ساعات العمل: السبت إلى الخميس (10 ص - 6 م) • هاتف: 01012345678</span>
+                            <!-- Detailed 10-Item Quotation Table -->
+                            <div class="table-responsive" style="max-height: none; overflow: visible;">
+                                <table class="quote-official-table" id="quoteItemsTable">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 32px;">م<br><small>NO.</small></th>
+                                            <th>المكان / الوصف</th>
+                                            <th style="width: 60px;">العرض<br><small>WIDTH</small></th>
+                                            <th style="width: 60px;">الارتفاع<br><small>HEIGHT</small></th>
+                                            <th style="width: 45px;">العدد</th>
+                                            <th style="width: 75px;">المساحة<br><small>M2</small></th>
+                                            <th style="width: 65px;">السعر<br><small>PRICE</small></th>
+                                            <th style="width: 90px;">المجموع<br><small>TOTAL</small></th>
+                                            <th style="width: 50px;">اللون<br><small>COLOR</small></th>
+                                            <th>نموذج الشباك<br><small>DESIGN</small></th>
+                                            <th>الزجاج<br><small>GLASS</small></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="quoteItemsTableBody">
+                                        <!-- Row 1 -->
+                                        <tr>
+                                            <td>1</td>
+                                            <td><strong>ريسيبشن</strong></td>
+                                            <td>188.9</td>
+                                            <td>202.1</td>
+                                            <td>1</td>
+                                            <td>3.8177</td>
+                                            <td>4250</td>
+                                            <td>16225.093</td>
+                                            <td>بيج</td>
+                                            <td>جرار 2 ضلفه بالسلك</td>
+                                            <td>دبل شفاف + عاكس ابيض</td>
+                                        </tr>
+                                        <!-- Row 2 -->
+                                        <tr>
+                                            <td>2</td>
+                                            <td><strong>ريسيبشن</strong></td>
+                                            <td>195.9</td>
+                                            <td>157.7</td>
+                                            <td>1</td>
+                                            <td>3.0893</td>
+                                            <td>4250</td>
+                                            <td>13129.708</td>
+                                            <td>بيج</td>
+                                            <td>جرار 2 ضلفه بالسلك</td>
+                                            <td>دبل شفاف + عاكس ابيض</td>
+                                        </tr>
+                                        <!-- Row 3 -->
+                                        <tr>
+                                            <td>3</td>
+                                            <td><strong>ريسيبشن</strong></td>
+                                            <td>196.1</td>
+                                            <td>160.9</td>
+                                            <td>1</td>
+                                            <td>3.1552</td>
+                                            <td>4250</td>
+                                            <td>13409.808</td>
+                                            <td>بيج</td>
+                                            <td>جرار 2 ضلفه بالسلك</td>
+                                            <td>دبل شفاف + عاكس ابيض</td>
+                                        </tr>
+                                        <!-- Row 4 -->
+                                        <tr>
+                                            <td>4</td>
+                                            <td><strong>حمام 1</strong></td>
+                                            <td>70.4</td>
+                                            <td>74.6</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>3000</td>
+                                            <td>3000</td>
+                                            <td>بيج</td>
+                                            <td>مفصلى بسلك ثابت</td>
+                                            <td>سنجل كريستال</td>
+                                        </tr>
+                                        <!-- Row 5 -->
+                                        <tr>
+                                            <td>5</td>
+                                            <td><strong>مطبخ</strong></td>
+                                            <td>93.7</td>
+                                            <td>82.2</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>3500</td>
+                                            <td>3500</td>
+                                            <td>بيج</td>
+                                            <td>جرار 2 ضلفه بالسلك</td>
+                                            <td>سنجل كريستال</td>
+                                        </tr>
+                                        <!-- Row 6 -->
+                                        <tr>
+                                            <td>6</td>
+                                            <td><strong>غرفه 1</strong></td>
+                                            <td>142.6</td>
+                                            <td>108</td>
+                                            <td>1</td>
+                                            <td>1.5401</td>
+                                            <td>4250</td>
+                                            <td>6545.34</td>
+                                            <td>بيج</td>
+                                            <td>جرار 2 ضلفه بالسلك</td>
+                                            <td>دبل شفاف + عاكس ابيض</td>
+                                        </tr>
+                                        <!-- Row 7 -->
+                                        <tr>
+                                            <td>7</td>
+                                            <td><strong>حمام 2</strong></td>
+                                            <td>78.9</td>
+                                            <td>89.7</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>3000</td>
+                                            <td>3000</td>
+                                            <td>بيج</td>
+                                            <td>مفصلى بسلك ثابت</td>
+                                            <td>سنجل كريستال</td>
+                                        </tr>
+                                        <!-- Row 8 -->
+                                        <tr>
+                                            <td>8</td>
+                                            <td><strong>غرفه 2</strong></td>
+                                            <td>186.7</td>
+                                            <td>217</td>
+                                            <td>1</td>
+                                            <td>4.0514</td>
+                                            <td>4250</td>
+                                            <td>17218.408</td>
+                                            <td>بيج</td>
+                                            <td>جرار 2 ضلفه بالسلك</td>
+                                            <td>دبل شفاف + عاكس ابيض</td>
+                                        </tr>
+                                        <!-- Row 9 -->
+                                        <tr>
+                                            <td>9</td>
+                                            <td><strong>غرفة ماستر</strong></td>
+                                            <td>146.7</td>
+                                            <td>111.6</td>
+                                            <td>1</td>
+                                            <td>1.6372</td>
+                                            <td>4250</td>
+                                            <td>6957.981</td>
+                                            <td>بيج</td>
+                                            <td>جرار 2 ضلفه بالسلك</td>
+                                            <td>دبل شفاف + عاكس ابيض</td>
+                                        </tr>
+                                        <!-- Row 10 -->
+                                        <tr>
+                                            <td>10</td>
+                                            <td><strong>حمام ماستر</strong></td>
+                                            <td>67.1</td>
+                                            <td>76.7</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>3000</td>
+                                            <td>3000</td>
+                                            <td>بيج</td>
+                                            <td>مفصلى بسلك ثابت</td>
+                                            <td>سنجل كريستال</td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <!-- Total Row in Red -->
+                                        <tr class="quote-red-totals-row">
+                                            <td colspan="4" style="text-align: right; padding-right: 15px;">اجمالى عدد الوحدات :</td>
+                                            <td id="dispQuoteTotalUnits">10</td>
+                                            <td colspan="2" id="dispQuoteTotalArea">21.290903 m2</td>
+                                            <td colspan="4" style="font-size: 0.95rem;" id="dispQuoteSubtotalText">85986 جنيه (اجمالى المبلغ)</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
                             </div>
+
+                            <!-- Financial Summary & Discount Calculations -->
+                            <div class="quote-financial-boxes">
+                                <div class="quote-shipping-note">تكلفة نقل داخل القاهرة : 0 جنيه</div>
+                                <div>
+                                    <div class="quote-yellow-total-pill">الإجمالى: <span id="dispQuoteBeforeDiscount">85986</span> جنيه</div>
+                                </div>
+                                <div class="quote-discount-pill">خصم 5% : <span id="dispQuoteDiscountVal">4299</span> جنيه</div>
+                                <div>
+                                    <div class="quote-grand-total-banner" id="dispQuoteGrandTotalBanner">
+                                        الإجمالى بعد الخصم : 85986 - 4299 = 81687 جنيه
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notes, Delivery & Payment Terms -->
+                            <div class="quote-terms-box">
+                                <span class="font-bold text-navy block mb-2" style="font-size: 0.88rem; border-bottom: 1px dashed #d1d5db; padding-bottom: 3px;">
+                                    📝 ملاحظات واشتراطات التوريد والضمان (Terms & Conditions):
+                                </span>
+                                <ul>
+                                    <li>الجورجيا يتم احتسابها ب 120 جنيه للمتر الطولى ويتم اضافتها للحساب بعد تنفيذها حسب الشكل الذي يختاره العميل</li>
+                                    <li>ضمان 20 سنه على القطاعات و 10 سنوات على الاكسسوار ولا يوجد ضمان على الزجاج او عيوب الاستخدام</li>
+                                    <li><strong>التوريد والتركيب:</strong> من 21 - 30 يوم عمل تبدأ من استلام الدفعة المقدمة ورفع مقاسات التنفيذ النهائية</li>
+                                    <li><strong>الدفعات:</strong> دفعة مقدمة 80% ودفعة توريد 20%</li>
+                                    <li>الاسعار بالجنيه المصرى ولا تشمل ضريبة القيمه المضافه</li>
+                                </ul>
+                                <div class="quote-validity-dark-banner">
+                                    عرض السعر ساري لمدة يوم واحد فقط من تاريخه
+                                </div>
+                            </div>
+
+                            <!-- Official Footer Contact Grid -->
+                            <div class="quote-official-footer">
+                                <div class="quote-footer-col">
+                                    <div class="quote-footer-item">
+                                        <span>✉️</span>
+                                        <span>sales@alumixeg.com</span>
+                                    </div>
+                                    <div class="quote-footer-item">
+                                        <span>🌐</span>
+                                        <span>www.alumixeg.com</span>
+                                    </div>
+                                    <div class="quote-footer-item">
+                                        <span>📘</span>
+                                        <span>Alumix Egypt</span>
+                                    </div>
+                                </div>
+                                <div class="quote-footer-col">
+                                    <div class="quote-footer-item">
+                                        <span>📞</span>
+                                        <span>01033445500 / 01111105700</span>
+                                    </div>
+                                    <div class="quote-footer-item">
+                                        <span>🏢</span>
+                                        <span>الإدارة والمعرض : التجمع الخامس / الحي الثاني / سما مول بجوار شركة الكهرباء</span>
+                                    </div>
+                                    <div class="quote-footer-item">
+                                        <span>🏭</span>
+                                        <span>المصنع : ش مطبعة الهلال _ مدينة السلام</span>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 
@@ -1814,6 +2576,311 @@
                             <div class="chart-canvas-wrap chart-canvas-lg">
                                 <canvas id="chartSalesRepActivity"></canvas>
                             </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- ODOO APP: INVENTORY & RAW MATERIALS (المخزون) -->
+                <!-- ========================================== -->
+                <section id="tab-inventory" class="tab-pane">
+                    
+                    <!-- Inventory KPI Metrics Cards -->
+                    <div class="kpi-grid no-print mb-4">
+                        <div class="kpi-card card-teal">
+                            <div class="kpi-icon-wrap" style="background: rgba(0,160,157,0.15); color: var(--odoo-teal);"><i data-lucide="boxes"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">إجمالي تقييم المخزون</span>
+                                <h3 class="kpi-value" style="color: var(--odoo-teal);" id="invTotalValue">1,485,000 ج.م</h3>
+                                <span class="kpi-hint">خامات قطاعات، زجاج، مواتير، إكسسوار</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card card-purple">
+                            <div class="kpi-icon-wrap" style="background: rgba(113,75,103,0.15); color: var(--odoo-purple);"><i data-lucide="layers"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">أصناف الخامات النشطة (SKUs)</span>
+                                <h3 class="kpi-value" style="color: var(--odoo-purple);" id="invTotalSKUs">10 أصناف رئيسية</h3>
+                                <span class="kpi-hint">مستودع المصنع المركزي</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card card-rose">
+                            <div class="kpi-icon-wrap"><i data-lucide="alert-triangle"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">تنبيهات نقص الخامات</span>
+                                <h3 class="kpi-value text-rose" id="invLowStockAlerts">1 صنف بحاجة للشراء</h3>
+                                <span class="kpi-hint">وصلت لحد إعادة الطلب (Reorder)</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card card-green">
+                            <div class="kpi-icon-wrap"><i data-lucide="arrow-down-up"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">حركات التوريد والصرف</span>
+                                <h3 class="kpi-value text-green">14 حركة اليوم</h3>
+                                <span class="kpi-hint">صرف لخطوط الإنتاج والتصنيع</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Table Panel -->
+                    <div class="panel-card mb-4">
+                        <div class="panel-header">
+                            <div class="panel-title-wrap">
+                                <i data-lucide="boxes" class="panel-icon" style="color: var(--odoo-teal);"></i>
+                                <h3 class="panel-title">سجل أرصدة المخزون والمستودعات (ALUMEX Stock & Warehouses)</h3>
+                            </div>
+                            <div class="flex items-center gap-2 no-print">
+                                <button class="btn-odoo-teal btn-sm" onclick="openStockMoveModal('IN')">
+                                    <i data-lucide="plus-circle"></i>
+                                    <span>+ إذن إضافة خامات (Stock In)</span>
+                                </button>
+                                <button class="btn-odoo-primary btn-sm" onclick="openStockMoveModal('OUT')">
+                                    <i data-lucide="minus-circle"></i>
+                                    <span>- إذن صرف لخط الإنتاج (Stock Out)</span>
+                                </button>
+                                <button class="btn-secondary btn-sm" onclick="exportInventoryToExcel()">
+                                    <i data-lucide="download"></i>
+                                    <span>تصدير Excel</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>كود الصنف</th>
+                                        <th>اسم الخامة / المنتج</th>
+                                        <th>التصنيف والمستودع</th>
+                                        <th>الرصيد المتاح حالياً</th>
+                                        <th>الوحدة</th>
+                                        <th>حد الأمان (Reorder)</th>
+                                        <th>متوسط سعر الوحدة</th>
+                                        <th>إجمالي القيمة</th>
+                                        <th>حالة الرصيد</th>
+                                        <th class="no-print">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventoryTableBody">
+                                    <!-- Dynamic Inventory Items via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- ODOO APP: INVOICING & 80/20 PAYMENTS (الفوترة) -->
+                <!-- ========================================== -->
+                <section id="tab-invoicing" class="tab-pane">
+                    
+                    <!-- Invoicing KPI Metrics Cards -->
+                    <div class="kpi-grid no-print mb-4">
+                        <div class="kpi-card card-green">
+                            <div class="kpi-icon-wrap"><i data-lucide="receipt"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">إجمالي الفواتير الصادرة</span>
+                                <h3 class="kpi-value text-green" id="invTotalInvoiced">418,500 ج.م</h3>
+                                <span class="kpi-hint">فواتير أوامر البيع المعتمدة</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card card-blue">
+                            <div class="kpi-icon-wrap"><i data-lucide="wallet"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">الدفعات المقدمة المحصلة (80%)</span>
+                                <h3 class="kpi-value text-blue" id="invTotalPaid">334,800 ج.م</h3>
+                                <span class="kpi-hint">دفعة بدء التشغيل والتصنيع</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card card-amber">
+                            <div class="kpi-icon-wrap"><i data-lucide="clock"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">دفعات التوريد المتبقية (20%)</span>
+                                <h3 class="kpi-value text-amber" id="invTotalDue">83,700 ج.م</h3>
+                                <span class="kpi-hint">تستحق عند التسليم ومحضر الاستلام</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card card-purple">
+                            <div class="kpi-icon-wrap"><i data-lucide="check-circle-2"></i></div>
+                            <div class="kpi-content">
+                                <span class="kpi-label">فواتير مقفلة ومسددة</span>
+                                <h3 class="kpi-value text-purple" id="invPaidInvoicesCount">2 من 3</h3>
+                                <span class="kpi-hint">تم اعتماد محضر الضمان</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Invoices List Panel -->
+                    <div class="panel-card mb-4">
+                        <div class="panel-header">
+                            <div class="panel-title-wrap">
+                                <i data-lucide="receipt" class="panel-icon text-green"></i>
+                                <h3 class="panel-title">سجل الفواتير والدفعات المالية للعملاء (ALUMEX Customer Invoices)</h3>
+                            </div>
+                            <div class="flex items-center gap-2 no-print">
+                                <button class="btn-odoo-teal btn-sm" onclick="openRegisterPaymentModal()">
+                                    <i data-lucide="credit-card"></i>
+                                    <span>+ تسجيل دفعة جديدة (Register Payment)</span>
+                                </button>
+                                <button class="btn-secondary btn-sm" onclick="exportInvoicesToExcel()">
+                                    <i data-lucide="download"></i>
+                                    <span>تصدير Excel</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الفاتورة</th>
+                                        <th>السيد العميل / الشركة</th>
+                                        <th>مرجع عرض السعر / الأوردر</th>
+                                        <th>إجمالي الفاتورة</th>
+                                        <th>الدفعة المقدمة (80%)</th>
+                                        <th>المتبقي للتوريد (20%)</th>
+                                        <th>تاريخ الفاتورة</th>
+                                        <th>شروط السداد</th>
+                                        <th>حالة الفاتورة</th>
+                                        <th class="no-print">طباعة وإيصال</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoicesTableBody">
+                                    <!-- Dynamic Invoices via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Printable Odoo Tax Invoice Paper (A4 / PDF) -->
+                    <div class="p-4" id="printableInvoiceWrapper" style="display: none;">
+                        <div class="luxury-classic-paper contract-doc-paper" id="printableInvoiceSheet">
+                            <div class="doc-header-classic">
+                                <div class="doc-header-right">
+                                    <img src="assets/logo.png" alt="Alumix Logo" class="brand-logo-print" onerror="this.src='logo.png'">
+                                    <div>
+                                        <span class="doc-company-title-main">شركة ألوميكس للحلول الديكورية والمعمارية</span>
+                                        <span class="doc-company-subtitle">ALUMEX Decor Solutions • قطاع الحسابات والفوترة</span>
+                                        <small style="color: #64748b; font-size: 0.72rem; display: block;">المقر: التجمع الخامس - الحي الثاني (بجوار شركة الكهرباء)</small>
+                                    </div>
+                                </div>
+                                <div class="doc-header-left">
+                                    <div class="doc-meta-item"><strong>رقم الفاتورة:</strong> <span id="prtInvNumber" class="text-green font-bold">INV-2026-101</span></div>
+                                    <div class="doc-meta-item"><strong>التاريخ:</strong> <span id="prtInvDate" class="text-navy font-bold">2026-08-30</span></div>
+                                    <div class="doc-meta-item"><strong>أمر البيع:</strong> <span id="prtInvOrderRef" class="text-blue font-bold">k1252</span></div>
+                                </div>
+                            </div>
+
+                            <div class="doc-form-grid">
+                                <div class="doc-field-cell"><strong>السادة:</strong> <span id="prtInvClient">شركة شادوين</span></div>
+                                <div class="doc-field-cell"><strong>العنوان:</strong> <span id="prtInvAddress">سيفورا عمارة 28 الدور الأرضي</span></div>
+                                <div class="doc-field-cell"><strong>الهاتف:</strong> <span id="prtInvPhone">01033445500</span></div>
+                                <div class="doc-field-cell"><strong>المسؤول:</strong> <span id="prtInvSalesRep">أ. فتحي</span></div>
+                            </div>
+
+                            <table class="inspection-table mt-3">
+                                <thead>
+                                    <tr>
+                                        <th>م</th>
+                                        <th>بيان الأعمال والمواصفات المعتمدة</th>
+                                        <th>الكمية</th>
+                                        <th>سعر الوحدة</th>
+                                        <th>الإجمالي الصافي</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prtInvItemsBody">
+                                    <tr>
+                                        <td>1</td>
+                                        <td><strong>أعمال أبواب وشبابيك UPVC قطاع (kraft line) مع إكسسوار (FORNAX/VORNE) وزجاج (SAINT GOBAIN)</strong></td>
+                                        <td>10 وحدات (21.29 م²)</td>
+                                        <td>-</td>
+                                        <td><strong>81,687 ج.م</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="doc-form-grid mt-3">
+                                <div class="doc-field-cell" style="background: #eff6ff;">
+                                    <strong>الدفعة المقدمة المسددة (80%):</strong>
+                                    <span class="text-blue font-bold" id="prtInvPaidAmount">65,350 ج.م</span>
+                                </div>
+                                <div class="doc-field-cell" style="background: #fffbeb;">
+                                    <strong>دفعة التوريد المتبقية (20%):</strong>
+                                    <span class="text-amber font-bold" id="prtInvDueAmount">16,337 ج.م</span>
+                                </div>
+                            </div>
+
+                            <div class="warranty-seal-box mt-3">
+                                <i data-lucide="shield-check" class="warranty-seal-icon"></i>
+                                <div class="warranty-seal-text">
+                                    <h4>شروط السداد والضمان المعتمدة</h4>
+                                    <p>• دفعة مقدمة 80% عند التعاقد ودفعة توريد 20% عند الفحص والاستلام بالموقع.<br>• ضمان 20 سنة على القطاعات و 10 سنوات على الإكسسوارات.<br>• سداد الشيكات أو التحويل البنكي باسم شركة ألوميكس للحلول الديكورية والمعمارية.</p>
+                                </div>
+                            </div>
+
+                            <div class="doc-signatures-grid mt-4">
+                                <div class="doc-sign-box">
+                                    <div class="doc-sign-title">الإدارة المالية والحسابات</div>
+                                    <div class="sign-space">التوقيع والختم: ...........................</div>
+                                </div>
+                                <div class="doc-sign-box">
+                                    <div class="doc-sign-title">اعتماد المدير العام</div>
+                                    <div class="sign-space">التوقيع: ...........................</div>
+                                </div>
+                                <div class="doc-sign-box">
+                                    <div class="doc-sign-title">توقيع العميل المستلم</div>
+                                    <div class="sign-space">التوقيع: ...........................</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- ========================================== -->
+                <!-- ODOO KANBAN BOARD VIEW (عرض الكانبان التفاعلي) -->
+                <!-- ========================================== -->
+                <section id="tab-kanban-view" class="tab-pane">
+                    <div class="panel-card mb-4 no-print">
+                        <div class="panel-header">
+                            <div class="panel-title-wrap">
+                                <i data-lucide="kanban" class="panel-icon text-purple"></i>
+                                <h3 class="panel-title">لوحة كانبان المشروعات ومراحل العمليات (Odoo Kanban Pipeline)</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="btn-primary btn-sm" onclick="openAddLeadModal()">
+                                    <i data-lucide="plus-circle"></i>
+                                    <span>+ تسجيل مشروع جديد</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="odoo-kanban-board" id="odooKanbanColumnsContainer">
+                        <!-- Dynamic Kanban Columns generated by JS -->
+                    </div>
+                </section>
+
+                <!-- ========================================== -->
+                <!-- ODOO CALENDAR VIEW (تقويم المواعيد والتسليم) -->
+                <!-- ========================================== -->
+                <section id="tab-calendar-view" class="tab-pane">
+                    <div class="odoo-calendar-card no-print">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="panel-title-wrap">
+                                <i data-lucide="calendar" class="panel-icon text-blue"></i>
+                                <h3 class="panel-title">تقويم مواعيد المعاينات وتوريدات المصنع والتركيبات (Odoo Schedule)</h3>
+                            </div>
+                            <span class="badge-neutral font-bold" id="calCurrentMonthText">أغسطس / سبتمبر 2026</span>
+                        </div>
+
+                        <div class="odoo-calendar-grid" id="odooCalendarDaysContainer">
+                            <!-- Dynamic Calendar Days generated by JS -->
                         </div>
                     </div>
                 </section>
@@ -2517,6 +3584,134 @@
                     <button type="submit" class="btn-primary">
                         <i data-lucide="check"></i>
                         <span>حفظ وإصدار المقايسة</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: STOCK MOVE (إذن إضافة / صرف خامات) -->
+    <!-- ========================================== -->
+    <div id="stockMoveModal" class="modal-overlay no-print">
+        <div class="modal-card" style="max-width: 550px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <i data-lucide="boxes" class="modal-icon text-teal" style="color: var(--odoo-teal);"></i>
+                    <h3 class="modal-title" id="stockMoveModalTitle">إذن حركة مخزنية جديدة (Stock Movement)</h3>
+                </div>
+                <button class="modal-close-btn" onclick="closeStockMoveModal()"><i data-lucide="x"></i></button>
+            </div>
+            <form onsubmit="handleSaveStockMove(event)">
+                <input type="hidden" id="stockMoveType" value="IN">
+                <div class="modal-body">
+                    <div class="form-field mb-3">
+                        <label>اختيار الخامة أو الصنف المخزني *</label>
+                        <select id="stockMoveItemSelect" class="form-control font-bold" required>
+                            <!-- Dynamic Stock Items via JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-row-grid">
+                        <div class="form-field">
+                            <label>الكمية المدخلة / المصروفة *</label>
+                            <input type="number" step="0.1" id="stockMoveQty" class="form-control font-bold" required placeholder="مثال: 50">
+                        </div>
+                        <div class="form-field">
+                            <label>تاريخ الحركة *</label>
+                            <input type="date" id="stockMoveDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-grid">
+                        <div class="form-field">
+                            <label>رقم أمر الشغل / إذن المورد</label>
+                            <input type="text" id="stockMoveRef" class="form-control" placeholder="JOB-101 / توريد شحنة...">
+                        </div>
+                        <div class="form-field">
+                            <label>أمين المخزن / المهندس</label>
+                            <input type="text" id="stockMoveOperator" class="form-control" value="م. أيمن (أمين المخزن)">
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label>ملاحظات الحركة المخزنية</label>
+                        <input type="text" id="stockMoveNotes" class="form-control" placeholder="ملاحظات الجودة ومصدر الخامة...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeStockMoveModal()">إلغاء</button>
+                    <button type="submit" class="btn-odoo-teal">
+                        <i data-lucide="check"></i>
+                        <span>تأكيد وتسجيل الحركة المخزنية</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: REGISTER PAYMENT (تسجيل دفعة عميل) -->
+    <!-- ========================================== -->
+    <div id="registerPaymentModal" class="modal-overlay no-print">
+        <div class="modal-card" style="max-width: 560px;">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <i data-lucide="credit-card" class="modal-icon text-green"></i>
+                    <h3 class="modal-title">تسجيل وقبض دفعة مالية من العميل (Register Payment)</h3>
+                </div>
+                <button class="modal-close-btn" onclick="closeRegisterPaymentModal()"><i data-lucide="x"></i></button>
+            </div>
+            <form onsubmit="handleSaveRegisterPayment(event)">
+                <div class="modal-body">
+                    <div class="form-field mb-3">
+                        <label>اختيار الفاتورة / العميل *</label>
+                        <select id="payInvoiceSelect" class="form-control font-bold" required onchange="handleInvoiceSelectForPayment(this.value)">
+                            <!-- Dynamic Invoices via JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-row-grid">
+                        <div class="form-field">
+                            <label>نوع الدفعة *</label>
+                            <select id="payTypeSelect" class="form-control font-bold" required>
+                                <option value="ADVANCE_80">دفعة مقدمة تعاقد (80%)</option>
+                                <option value="DELIVERY_20">دفعة توريد وفحص نهائي (20%)</option>
+                                <option value="CUSTOM">دفعة مخصصة / نقدية</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>المبلغ المسدد (ج.م) *</label>
+                            <input type="number" id="payAmountInput" class="form-control font-bold" required placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row-grid">
+                        <div class="form-field">
+                            <label>طريقة السداد *</label>
+                            <select id="payMethodSelect" class="form-control">
+                                <option value="تحويل بنكي / فوري">تحويل بنكي / فوري (Bank Transfer)</option>
+                                <option value="شيك بنكي مقبول الدفع">شيك بنكي مقبول الدفع (Cheque)</option>
+                                <option value="نقداً بالخزينة">نقداً بالخزينة (Cash)</option>
+                                <option value="فودافون كاش / إنستاباي">إنستاباي / فودافون كاش (InstaPay)</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>تاريخ السداد *</label>
+                            <input type="date" id="payDateInput" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label>رقم إيصال السداد / مرجع التحويل</label>
+                        <input type="text" id="payReceiptRef" class="form-control" placeholder="REC-2026-081 / TR-88992...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeRegisterPaymentModal()">إلغاء</button>
+                    <button type="submit" class="btn-primary">
+                        <i data-lucide="check-circle"></i>
+                        <span>اعتماد وسند القبض المالي</span>
                     </button>
                 </div>
             </form>

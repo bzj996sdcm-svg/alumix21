@@ -749,7 +749,7 @@ body {
 }
 
 /* ==========================================================================
-   INTERACTIVE 3D PRODUCT VISUALIZER & CONFIGURATOR
+   INTERACTIVE 3D ARCHITECTURAL WINDOW & DOOR SIMULATOR
    ========================================================================== */
 .visualizer-card {
     background-color: var(--bg-card);
@@ -760,111 +760,436 @@ body {
     margin-bottom: 1.5rem;
 }
 
-.visualizer-display-stage {
-    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+/* 1. Window System Models Selector Tabs */
+.sim-models-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.65rem;
+}
+
+.sim-model-btn {
+    background-color: var(--bg-card-subtle);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: all 0.2s ease;
+}
+
+.sim-model-btn i {
+    width: 22px;
+    height: 22px;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.sim-model-btn strong {
+    font-size: 0.8rem;
+    font-weight: 800;
+    display: block;
+    line-height: 1.2;
+}
+
+.sim-model-btn small {
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    display: block;
+}
+
+.sim-model-btn:hover {
+    border-color: var(--brand-blue-border);
+    background-color: var(--bg-hover);
+}
+
+.sim-model-btn.active {
+    border-color: var(--brand-blue);
+    background-color: var(--brand-blue-light);
+    color: var(--brand-blue);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.sim-model-btn.active i {
+    color: var(--brand-blue);
+}
+
+/* 2. Simulator Display Stage */
+.sim-stage-container {
+    background: radial-gradient(circle at center, #1e293b 0%, #0b1120 100%);
     border-radius: var(--radius-lg);
-    padding: 2.5rem 1.5rem;
-    min-height: 420px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.25rem;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.6);
+    transition: background 0.4s ease;
+}
+
+.sim-stage-container.env-night {
+    background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+}
+
+.sim-stage-container.env-rain {
+    background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+}
+
+.sim-env-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.sim-env-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sim-env-btn:hover, .sim-env-btn.active {
+    background: rgba(37, 99, 235, 0.4);
+    border-color: #38bdf8;
+    color: #38bdf8;
+}
+
+.sim-dimension-tag {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #38bdf8;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+}
+
+/* 3D Viewport Perspective */
+.sim-viewport-perspective {
+    perspective: 1200px;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
-    overflow: hidden;
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+    padding: 1.5rem 0;
+    min-height: 360px;
+    z-index: 10;
 }
 
+/* Window Outer Master Frame */
 .window-simulator-frame {
     width: 320px;
-    height: 360px;
+    height: 340px;
     border: 18px solid #ffffff;
-    border-radius: 12px;
-    background-color: rgba(56, 189, 248, 0.15);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(56,189,248,0.1) 100%);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(255, 255, 255, 0.2);
     position: relative;
     display: flex;
     overflow: hidden;
     transition: all 0.35s ease;
 }
 
-/* Shutter housing box at top */
+/* Shutter Box Header */
 .shutter-top-box {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 44px;
+    height: 42px;
     background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
     border-bottom: 2px solid #0f172a;
-    z-index: 10;
+    z-index: 30;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #38bdf8;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
 
-/* Motorized shutter slats curtain */
+/* Shutter Slat Curtain */
 .shutter-curtain-slats {
     position: absolute;
-    top: 44px;
+    top: 42px;
     left: 0;
     right: 0;
     height: 0%;
-    background: repeating-linear-gradient(180deg, #475569, #475569 12px, #334155 12px, #334155 14px);
-    z-index: 8;
+    background: repeating-linear-gradient(180deg, #475569, #475569 11px, #334155 11px, #334155 13px);
+    z-index: 25;
     transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
 }
 
 .shutter-curtain-slats.closed {
-    height: calc(100% - 44px);
+    height: calc(100% - 42px);
 }
 
-.window-glass-sash {
+/* Flyscreen Layer */
+.sim-flyscreen-mesh {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2) 1px, transparent 1px, transparent 3px);
+    z-index: 15;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+/* Sashes Container & Dynamic Sash Elements */
+.sim-sashes-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+    z-index: 12;
+}
+
+.sim-sash-panel {
     flex: 1;
     height: 100%;
-    border: 8px solid rgba(255, 255, 255, 0.4);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(56, 189, 248, 0.08) 100%);
-    backdrop-filter: blur(2px);
+    border: 8px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(56, 189, 248, 0.08) 100%);
+    backdrop-filter: blur(1px);
     position: relative;
-    transition: transform 0.4s ease;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.15);
 }
 
-.window-glass-sash.open-slide {
+.sim-sash-panel.sliding-active {
     transform: translateX(65%);
 }
 
-.window-handle-knob {
+.sim-sash-panel.slide-4-left-active {
+    transform: translateX(-55%);
+}
+
+.sim-sash-panel.slide-4-right-active {
+    transform: translateX(55%);
+}
+
+.sim-sash-panel.casement-3d-open {
+    transform-origin: right center;
+    transform: rotateY(-75deg);
+}
+
+.sim-sash-panel.tilt-mode-active {
+    transform-origin: bottom center;
+    transform: rotateX(15deg);
+}
+
+.sim-sash-panel.top-hung-open {
+    transform-origin: top center;
+    transform: rotateX(40deg);
+}
+
+.sim-sash-panel.french-left-open {
+    transform-origin: left center;
+    transform: rotateY(70deg);
+}
+
+.sim-sash-panel.french-right-open {
+    transform-origin: right center;
+    transform: rotateY(-70deg);
+}
+
+/* Fornax Handle Knob */
+.sim-handle-knob {
     position: absolute;
     left: 8px;
     top: 50%;
-    width: 8px;
-    height: 28px;
+    transform: translateY(-50%);
+    width: 7px;
+    height: 32px;
     background: #ffffff;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
 }
 
-.visualizer-palette-grid {
+.sim-handle-knob.handle-open {
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+.sim-handle-knob.handle-tilt {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* Georgian Bar Grid inside Glass */
+.sim-georgian-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.sim-georgian-grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background: #e2e8f0;
+    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+.sim-georgian-h-bar {
+    width: 100%;
+    height: 4px;
+    background: #e2e8f0;
+    box-shadow: 0 0 2px rgba(0,0,0,0.3);
+}
+
+/* Status Banner at Bottom of Stage */
+.sim-action-status-banner {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    font-size: 0.78rem;
+    z-index: 20;
+}
+
+.status-indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+    display: inline-block;
+    box-shadow: 0 0 8px #10b981;
+}
+
+/* Motion Slider & Range Input */
+.sim-range-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--bg-card-subtle);
+    outline: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--border-color);
+}
+
+.sim-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--brand-blue);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.5);
+    border: 2px solid #ffffff;
+}
+
+.sim-action-quick-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Insulation Meters Styling */
+.sim-insulation-meters-card {
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+}
+
+.meter-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem;
+}
+
+.meter-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.meter-bar-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: 0.3rem;
+}
+
+.meter-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.meter-value {
+    font-size: 0.72rem;
+    display: block;
+}
+
+/* Customizer Right Panel Styling */
+.sim-customizer-panel {
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+}
+
+.customizer-group-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+}
+
+.sim-palette-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 0.75rem;
-    margin: 1.25rem 0;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
 }
 
 .palette-swatch-btn {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0.65rem 0.85rem;
-    border-radius: var(--radius-md);
-    background-color: var(--bg-card-subtle);
-    border: 2px solid transparent;
+    gap: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-color);
     cursor: pointer;
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--text-main);
     transition: all 0.2s ease;
@@ -881,11 +1206,97 @@ body {
 }
 
 .swatch-color-circle {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    border: 2px solid #cbd5e1;
     flex-shrink: 0;
+}
+
+/* Glass Selectors */
+.sim-glass-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.5rem;
+}
+
+.sim-glass-btn {
+    background-color: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.4rem;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.2s ease;
+}
+
+.sim-glass-btn:hover {
+    border-color: var(--brand-blue-border);
+}
+
+.sim-glass-btn.active {
+    border-color: var(--brand-blue);
+    background-color: var(--brand-blue-light);
+    color: var(--brand-blue);
+}
+
+.glass-preview-swatch {
+    width: 100%;
+    height: 22px;
+    border-radius: 3px;
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+.clear-glass {
+    background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(56,189,248,0.2) 100%);
+}
+
+.blue-glass {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+}
+
+.bronze-glass {
+    background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+}
+
+.frosted-glass {
+    background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+    backdrop-filter: blur(8px);
+}
+
+.georgian-glass {
+    background: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(56,189,248,0.2) 100%);
+    background-image: linear-gradient(to right, transparent 45%, #cbd5e1 45%, #cbd5e1 55%, transparent 55%),
+                      linear-gradient(to bottom, transparent 45%, #cbd5e1 45%, #cbd5e1 55%, transparent 55%);
+}
+
+/* Specs Summary Card */
+.sim-specs-summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+}
+
+.sim-specs-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.sim-specs-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 0.25rem;
 }
 
 /* ==========================================================================
@@ -2898,4 +3309,991 @@ th.sticky-first-col {
     .landing-nav-links {
         display: none;
     }
+}
+
+/* ==========================================================================
+   OFFICIAL ALUMIX QUOTATION SHEET (عرض السعر الرسمي المعتمد k1252)
+   ========================================================================== */
+.official-quotation-wrapper {
+    background-color: #ffffff;
+    max-width: 1050px;
+    margin: 0 auto;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    border-radius: 4px;
+    overflow: hidden;
+    color: #111827;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+}
+
+.quote-sheet-inner {
+    padding: 2.2rem 2.5rem 1.5rem 2.5rem;
+    background-color: #ffffff;
+    position: relative;
+}
+
+/* Yellow Header Pill */
+.quote-top-title-banner {
+    display: inline-block;
+    background-color: #ffeb3b;
+    color: #b71c1c;
+    font-size: 1.5rem;
+    font-weight: 900;
+    padding: 0.25rem 3.5rem;
+    border-radius: 4px;
+    text-align: center;
+    margin: 0 auto 1.25rem auto;
+    border: 1px solid #fbc02d;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.quote-meta-header-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr 180px;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.quote-meta-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+}
+
+.quote-meta-data-table td {
+    padding: 0.25rem 0.5rem;
+    vertical-align: middle;
+}
+
+.quote-meta-lbl {
+    font-weight: 800;
+    color: #1f2937;
+    white-space: nowrap;
+    text-align: right;
+}
+
+.quote-meta-val {
+    font-weight: 700;
+    color: #111827;
+    text-align: right;
+}
+
+.quote-specs-bar {
+    background-color: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-align: center;
+    color: #1f2937;
+    margin-bottom: 0.35rem;
+}
+
+.quote-sub-warning-note {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #dc2626;
+    text-align: center;
+    margin-bottom: 0.85rem;
+}
+
+/* Official 10-Items Table */
+.quote-official-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    text-align: center;
+    margin-bottom: 0.75rem;
+    border: 1px solid #000000;
+}
+
+.quote-official-table th {
+    background-color: #f3f4f6;
+    color: #111827;
+    font-weight: 800;
+    border: 1px solid #4b5563;
+    padding: 0.45rem 0.35rem;
+    line-height: 1.25;
+}
+
+.quote-official-table td {
+    border: 1px solid #6b7280;
+    padding: 0.35rem 0.35rem;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.quote-official-table tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.quote-red-totals-row {
+    background-color: #b91c1c !important;
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    font-size: 0.86rem !important;
+}
+
+.quote-red-totals-row td {
+    border: 1px solid #7f1d1d !important;
+    padding: 0.5rem !important;
+}
+
+/* Financial Highlights & Discount */
+.quote-financial-boxes {
+    margin: 0.85rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+}
+
+.quote-shipping-note {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.quote-yellow-total-pill {
+    background-color: #fff59d;
+    color: #b71c1c;
+    font-size: 1.25rem;
+    font-weight: 900;
+    padding: 0.3rem 1.5rem;
+    border-radius: 4px;
+    display: inline-block;
+    margin: 0 auto;
+    border: 1px solid #fbc02d;
+}
+
+.quote-discount-pill {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #047857;
+}
+
+.quote-grand-total-banner {
+    background: linear-gradient(90deg, #fff59d 0%, #ffeb3b 50%, #fff59d 100%);
+    color: #b71c1c;
+    font-size: 1.35rem;
+    font-weight: 900;
+    padding: 0.45rem 1.5rem;
+    border-radius: 4px;
+    border: 2px solid #f59e0b;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    display: block;
+    width: 100%;
+}
+
+/* Terms and Conditions Box */
+.quote-terms-box {
+    border: 1px solid #9ca3af;
+    background-color: #ffffff;
+    border-radius: 4px;
+    padding: 0.85rem 1.25rem;
+    margin: 0.85rem 0;
+    font-size: 0.8rem;
+    line-height: 1.65;
+}
+
+.quote-terms-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.quote-terms-box li {
+    position: relative;
+    padding-right: 1.25rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.quote-terms-box li::before {
+    content: "•";
+    position: absolute;
+    right: 0;
+    color: #b91c1c;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.quote-validity-dark-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 0.45rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+    letter-spacing: 0.3px;
+}
+
+/* Official Footer */
+.quote-official-footer {
+    background-color: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 0.75rem 1.25rem;
+    margin-top: 0.75rem;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 1rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+.quote-footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.quote-footer-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Print Overrides for Official Quotation */
+@media print {
+    .official-quotation-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .quote-sheet-inner {
+        padding: 0 !important;
+    }
+
+    .quote-top-title-banner {
+        background-color: #ffeb3b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .quote-red-totals-row {
+        background-color: #b91c1c !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .quote-grand-total-banner, .quote-yellow-total-pill {
+        background-color: #ffeb3b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .quote-validity-dark-banner {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* ==========================================================================
+   DYNAMIC QUOTATION BUILDER & EDITOR (محرر ومنشئ عروض الأسعار التفاعلي)
+   ========================================================================== */
+.quote-builder-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.builder-section-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.builder-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.builder-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+}
+
+.builder-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.builder-table th {
+    background-color: var(--bg-table-header);
+    color: var(--text-main);
+    font-weight: 800;
+    padding: 0.55rem 0.45rem;
+    border-bottom: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.builder-table td {
+    padding: 0.4rem 0.35rem;
+    border-bottom: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+    vertical-align: middle;
+    text-align: center;
+}
+
+.builder-table input, .builder-table select {
+    padding: 0.3rem 0.45rem;
+    font-size: 0.78rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    font-family: inherit;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.builder-table input:focus, .builder-table select:focus {
+    border-color: var(--brand-blue);
+}
+
+.builder-table .cell-narrow {
+    max-width: 65px;
+}
+
+.builder-table .cell-med {
+    min-width: 110px;
+}
+
+.builder-table .cell-wide {
+    min-width: 140px;
+}
+
+.builder-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.builder-calc-summary-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    background-color: var(--bg-card-subtle);
+    padding: 0.65rem 1.15rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   ODOO ENTERPRISE ERP FRAMEWORK & DESIGN SYSTEM (ALUMEX ODOO v6.0)
+   ========================================================================== */
+
+:root {
+    --odoo-purple: #714B67;
+    --odoo-purple-hover: #5d3b54;
+    --odoo-purple-light: #f5eff3;
+    --odoo-teal: #00A09D;
+    --odoo-teal-hover: #008785;
+    --odoo-teal-light: #e6f6f6;
+    --odoo-gold: #F0AD4E;
+    --odoo-dark: #2C3E50;
+    --odoo-bg-light: #f8fafc;
+    --odoo-card-border: #e2e8f0;
+    --odoo-font: 'Cairo', 'Tajawal', sans-serif;
+}
+
+/* Odoo Top Control Navbar */
+.odoo-top-navbar {
+    background-color: var(--odoo-purple);
+    color: #ffffff;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.odoo-navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+/* Iconic Odoo 9-Dots App Switcher Button */
+.odoo-app-switcher-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.odoo-app-switcher-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.05);
+}
+
+.odoo-breadcrumbs-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.odoo-breadcrumb-root {
+    color: #ffffff;
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+.odoo-breadcrumb-root:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.odoo-breadcrumb-separator {
+    opacity: 0.5;
+    font-size: 0.75rem;
+}
+
+.odoo-breadcrumb-current {
+    color: #ffffff;
+    font-weight: 900;
+}
+
+/* Odoo Universal Search & Filter Bar */
+.odoo-search-container {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 0.2rem 0.6rem;
+    width: 380px;
+    max-width: 100%;
+    color: #1e293b;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.odoo-search-input {
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.8rem;
+    width: 100%;
+    background: transparent;
+    padding: 0.2rem 0.4rem;
+}
+
+.odoo-search-filter-pill {
+    background-color: var(--odoo-purple-light);
+    color: var(--odoo-purple);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    white-space: nowrap;
+}
+
+/* Odoo Multi-View Switcher Controls */
+.odoo-view-switchers {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0,0,0,0.2);
+    padding: 0.15rem;
+    border-radius: var(--radius-md);
+}
+
+.odoo-view-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    padding: 0.3rem 0.55rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: all 0.15s ease;
+}
+
+.odoo-view-btn:hover {
+    color: #ffffff;
+    background: rgba(255,255,255,0.1);
+}
+
+.odoo-view-btn.active {
+    color: #ffffff;
+    background: var(--odoo-teal);
+    font-weight: 800;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Odoo App Launcher Drawer Overlay */
+.odoo-app-drawer-overlay {
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: none;
+    padding: 3rem 2rem;
+    overflow-y: auto;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.odoo-app-drawer-overlay.active {
+    display: block;
+}
+
+.odoo-drawer-header {
+    max-width: 1000px;
+    margin: 0 auto 2.5rem auto;
+    text-align: center;
+    color: #ffffff;
+}
+
+.odoo-drawer-header h2 {
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+}
+
+.odoo-drawer-header p {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+}
+
+.odoo-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 1.75rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.odoo-app-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem 1rem;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    position: relative;
+}
+
+.odoo-app-item:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    border-color: var(--odoo-teal);
+}
+
+.odoo-app-icon-box {
+    width: 62px;
+    height: 62px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+    color: #ffffff;
+}
+
+.odoo-app-name {
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.odoo-app-badge {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 900;
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-full);
+}
+
+/* Odoo Document Header Bar with Smart Buttons & Status Pipeline */
+.odoo-doc-action-bar {
+    background-color: #ffffff;
+    border: 1px solid var(--odoo-card-border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.odoo-action-buttons-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-odoo-primary {
+    background-color: var(--odoo-purple);
+    color: #ffffff;
+    border: 1px solid var(--odoo-purple);
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.15s ease;
+}
+
+.btn-odoo-primary:hover {
+    background-color: var(--odoo-purple-hover);
+}
+
+.btn-odoo-teal {
+    background-color: var(--odoo-teal);
+    color: #ffffff;
+    border: 1px solid var(--odoo-teal);
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.15s ease;
+}
+
+.btn-odoo-teal:hover {
+    background-color: var(--odoo-teal-hover);
+}
+
+/* Odoo Status Progress Pipeline Bar */
+.odoo-status-pipeline {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--odoo-card-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.odoo-stage-step {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    position: relative;
+    border-left: 1px solid var(--odoo-card-border);
+    background: transparent;
+    cursor: default;
+}
+
+[dir="ltr"] .odoo-stage-step {
+    border-left: none;
+    border-right: 1px solid var(--odoo-card-border);
+}
+
+.odoo-stage-step.active {
+    background-color: var(--odoo-purple);
+    color: #ffffff;
+    font-weight: 900;
+}
+
+.odoo-stage-step.completed {
+    background-color: var(--odoo-teal-light);
+    color: var(--odoo-teal);
+    font-weight: 800;
+}
+
+/* Odoo Smart Buttons (Top-right pill stats on document forms) */
+.odoo-smart-buttons-grid {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.odoo-smart-button {
+    background-color: #ffffff;
+    border: 1px solid var(--odoo-card-border);
+    border-radius: var(--radius-md);
+    padding: 0.45rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.76rem;
+    color: var(--odoo-dark);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: all 0.15s ease;
+}
+
+.odoo-smart-button:hover {
+    border-color: var(--odoo-purple);
+    background-color: var(--odoo-purple-light);
+    color: var(--odoo-purple);
+    transform: translateY(-1px);
+}
+
+.odoo-smart-btn-num {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--odoo-purple);
+}
+
+/* Odoo Chatter & Activity Log Component */
+.odoo-chatter-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--odoo-card-border);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+    overflow: hidden;
+}
+
+.odoo-chatter-header {
+    background-color: var(--bg-card-subtle);
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--odoo-card-border);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.odoo-chatter-body {
+    padding: 1rem;
+}
+
+.odoo-chatter-input-area {
+    display: none;
+    margin-bottom: 1rem;
+    padding: 0.85rem;
+    background-color: var(--bg-card-subtle);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.odoo-chatter-input-area.active {
+    display: block;
+}
+
+.odoo-activity-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.odoo-activity-item {
+    display: flex;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed var(--odoo-card-border);
+}
+
+.odoo-activity-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--odoo-purple);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.odoo-activity-content {
+    flex: 1;
+}
+
+.odoo-activity-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin-bottom: 0.2rem;
+}
+
+.odoo-activity-author {
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.odoo-activity-time {
+    color: var(--text-muted);
+}
+
+.odoo-activity-text {
+    font-size: 0.8rem;
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+/* Odoo Kanban View Grid */
+.odoo-kanban-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+}
+
+.odoo-kanban-col {
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--odoo-card-border);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.odoo-kanban-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.odoo-kanban-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.odoo-kanban-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: var(--odoo-purple);
+}
+
+/* Odoo Calendar View Layout */
+.odoo-calendar-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--odoo-card-border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.odoo-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.odoo-calendar-day-header {
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding: 0.35rem 0;
+}
+
+.odoo-calendar-day-cell {
+    background-color: var(--bg-card-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    min-height: 85px;
+    padding: 0.4rem;
+    font-size: 0.75rem;
+}
+
+.odoo-calendar-event-pill {
+    background-color: var(--odoo-purple-light);
+    color: var(--odoo-purple);
+    border: 1px solid var(--odoo-purple);
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin-top: 0.3rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
